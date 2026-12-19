@@ -7,7 +7,8 @@ import sharp from 'sharp'
 import research from '../data-research/remaining-22.json'
 import report from '../data-research/photo-cache-report.json'
 import { checkIds, checklist } from '../src/checklist'
-import { places, byId, rides, extras, overview, colors, levels } from '../src/places'
+import { places, byId, rides, extras, overview, colors, levels, coreIds } from '../src/places'
+import { scoreRamp } from '../src/theme'
 import { trip, sources, sessions, canRedeem, validPasses, lands } from '../src/trip'
 import { isScore, parseState, blank, redeem } from '../src/storage'
 
@@ -21,10 +22,16 @@ assert.equal(rides.length, 31)
 assert.equal(new Set(rides.map(r=>r.name)).size, 31)
 assert.equal(rides.filter(p=>p.scoreSource===sources.ranking).length, 18)
 assert.ok(rides.every(p=>p.scoreSource?.status==='verified' && p.scoreBasis))
-assert.equal(extras.filter(p=>p.kind==='rest' && p.source?.status==='verified').length, 2)
-assert.equal(extras.filter(p=>p.kind==='game' && p.source?.status==='verified').length, 3)
-assert.equal(byId.get('toss')?.status, 'unverified')
-assert.equal(byId.get('toss')?.source, undefined)
+const rests=extras.filter(p=>p.kind==='rest')
+assert.ok(rests.length>=4 && rests.every(p=>p.source?.status==='verified' && p.access && p.note))
+assert.ok(rests.some(p=>p.access==='anytime') && rests.some(p=>p.access==='showtime'))
+assert.match(byId.get('marvel-rest')!.note!,/09:30–20:45/)
+assert.equal(extras.filter(p=>p.kind==='game' && p.source?.status==='verified').length, 5)
+assert.equal(byId.get('toss')?.name, '史迪奇星球投投乐')
+assert.match(byId.get('toss')!.note!,/原名在营/)
+assert.match(byId.get('rocket')!.note!,/疑似更名待现场核实/)
+assert.equal(extras.filter(p=>p.kind==='photo').length, 9)
+assert.match(byId.get('town-photo')!.note!,/12\.23 周三不举行/)
 for (const p of places) {
   assert.ok(p.land in lands && p.x>=0 && p.y>=0 && p.x<=400 && p.y<=540, p.id)
   if (p.kind==='game') assert.ok(p.prize)
@@ -36,13 +43,36 @@ for (const ride of rides) {
   assert.ok(isScore(ride.defaultScore))
   assert.equal(ride.assets.length, 4)
   assert.deepEqual(ride.assets.map(a=>a.role), ['subject','sample','sample','sample'])
-  assert.equal(ride.tips.length, 5)
+  if (coreIds.has(ride.id)) assert.ok(ride.tips.length>=5)
+  else assert.equal(ride.tips.length, 5)
   for (const tip of ride.tips) if (tip.status==='verified') assert.ok(tip.source?.url && tip.text && tip.platform)
   for (const a of ride.assets) if (a.status==='verified') {
     assert.ok(a.localPath && a.sourceUrl && existsSync('public/' + a.localPath))
     assert.equal(new URL(a.sourceUrl).protocol, 'https:')
   }
 }
+// 核心 9 项：33VIP 8 项 + 热力追踪，全部 1 本体 + 3 样例离线真图，攻略按核实等级诚实标注
+const core9=rides.filter(r=>coreIds.has(r.id))
+assert.deepEqual(core9.map(r=>r.id).sort(),[...trip.passes.map(p=>p.placeId),'zoo'].sort())
+for (const p of core9) {
+  assert.equal(p.assets.filter(a=>a.status==='verified').length,4,p.id)
+  for (const a of p.assets) {
+    const record=report.images.find(v=>v.localPath===a.localPath)
+    assert.ok(record && record.sourceUrl===a.sourceUrl && record.placeId===p.id && a.credit && a.license && a.sourcePage,p.id)
+    if (a.role==='sample') assert.ok(a.composition)
+  }
+  for (const t of p.tips) {
+    if (t.status==='verified') assert.ok(t.text && t.platform && new URL(t.source!.url).protocol==='https:',p.id+t.topic)
+    else assert.ok(!t.text || t.confidence,p.id+t.topic)
+  }
+  assert.ok(p.tips.some(t=>t.status==='verified'),p.id)
+}
+for (const e of extras) for (const a of e.assets ?? []) {
+  assert.equal(a.status,'verified')
+  assert.ok(report.images.some(v=>v.localPath===a.localPath && v.sourceUrl===a.sourceUrl),e.id)
+}
+console.log('核心通过 ·',core9.length,'项 × 4 图 / 攻略',core9.reduce((n,p)=>n+p.tips.filter(t=>t.text).length,0),'条（已核实',
+  core9.reduce((n,p)=>n+p.tips.filter(t=>t.status==='verified').length,0),'条）/ 设施配图',extras.filter(e=>e.assets?.length).length,'处')
 const remaining=rides.filter(r=>r.id!=='zoo' && !trip.passes.some(pass=>pass.placeId===r.id))
 assert.equal(research.places.length,22)
 assert.deepEqual(new Set(research.places.map(p=>p.id)),new Set(remaining.map(p=>p.id)))
@@ -87,7 +117,8 @@ for (const a of report.images) {
 console.log('图片通过 ·',report.images.length,'张 JPEG /',report.totalBytes,'字节，已检查来源、尺寸及完整解码')
 const brightness = levels.map(n=>[1,3,5].map(i=>parseInt(colors[n].slice(i,i+2),16)).reduce((s,c)=>s+c,0))
 assert.ok(brightness.every((v,i)=>!i || v<brightness[i-1]))
-console.log('目录通过 · 8 园区 / 31 体验 / 124 图位 / 2 休息 / 3 已收录互动 + 1 待核')
+assert.ok(levels.every(n=>scoreRamp[n].fill===colors[n]))
+console.log('目录通过 · 8 园区 / 31 体验 / 124 图位 /',rests.length,'休息 / 5 互动 / 9 机位')
 assert.deepEqual(trip.passes.map(p=>p.placeId), ['soaring','rapids','tron','mine','pirates','pooh','peter','buzz'])
 assert.equal(validPasses.length, 7)
 assert.ok(trip.passes.every(p=>overview.has(p.placeId) && byId.get(p.placeId)?.kind==='ride'))
@@ -180,7 +211,7 @@ for(const raw of ['{','null','{}','[]',backup(multi).replace('2026-12-23','2026-
   backup(multi).replace('"id": "tron"','"id": "rapids"'),
   backup(multi).replace('"name": "午后出发"','"name": "我的路线"')]) assert.throws(()=>restore(raw))
 console.log('备份通过 · 完整导出导入 / 损坏 JSON、错误日期、异常评分、失效快通、无效方案拦截')
-assert.equal(checkIds.size,14)
+assert.equal(checkIds.size,15)
 assert.equal(checkIds.size,checklist.reduce((sum,c)=>sum+c.items.length,0))
 const checked={...multi,checked:[...checkIds]}
 assert.deepEqual(restore(backup(checked)),checked)
@@ -192,4 +223,4 @@ for (const value of [['identity','identity'],['missing'],null,{},'identity']) {
   previous.state.checked=value
   assert.throws(()=>restore(JSON.stringify(previous)))
 }
-console.log('随身清单通过 · 14 项 / 刷新与备份恢复 / 旧存档兼容 / 无效项拦截')
+console.log('随身清单通过 · 15 项 / 刷新与备份恢复 / 旧存档兼容 / 无效项拦截')

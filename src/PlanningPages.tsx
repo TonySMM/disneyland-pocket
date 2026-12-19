@@ -113,6 +113,12 @@ export function Activities({state,change}:Props) {
   return <>
     <div className="row"><h2>12 月 23 日 · 周三</h2><b className="text-xs">我要看 {selected.length} 场</b></div>
     <p className="fine">请按官方 App 当日日历填写上海时间。冬日烟花可能调整或取消，周年尾声与幻影秀请一并核对。</p>
+    <section className="notice winterNote" role="note">
+      <b>迪士尼小镇圣诞树亮灯礼 · 12.23 周三不举行</b>
+      <p>亮灯礼与圣诞集市只在每周五至周日及 12.24、12.31 举行。小镇地标圣诞树（10 周年装扮）12.1–2027.1.3 都能拍，离园顺路打卡即可，别专程等。
+        <a className="ref" href="https://www.sohu.com/a/1109789246_391486" target="_blank" rel="noopener noreferrer">出处 · 搜狐汇总</a></p>
+      <p>当日在园内：奇想花园「米奇魔法圣诞树亮灯礼」、米奇大街飞雪、雪宝城堡舞台演出照常列在官方冬日季节目中，场次以 App 为准。</p>
+    </section>
     <section className="panel planPanel">
       <FileLink name="ics" type="text/calendar" text={calendar(state)}>导出日历提醒 .ics · {ready} 场</FileLink>
       <p className="fine">仅导出勾选且已填时间的活动{selected.length>ready?'，还有 '+(selected.length-ready)+' 场待补时间':''}。导入 iPhone 日历后，请检查事件提醒和日历通知权限。修改后需重新导入，注意移除旧条目。</p>

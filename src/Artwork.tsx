@@ -69,6 +69,7 @@ const pines = (() => {
     if ([lakeNorth, bay, channel].some(l => insidePoly([x, y], l))) continue
     if (Math.abs(x - 194) < 13 && y > 250) continue
     if (x > 150 && x < 250 && y > 140 && y < 232) continue // 城堡
+    if (x > 168 && x < 230 && y > 100 && y <= 140) continue // 城堡尖顶上方留白
     if (x > 280 && y > 380 && y < 470) continue // 雷鸣山
     if (x > 286 && y < 66) continue // 动物城天际线
     if (out.some(([a, b]) => Math.hypot(a - x, b - y) < 11)) continue

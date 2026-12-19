@@ -84,7 +84,7 @@ header small{font-size:11px;margin-top:2px;color:var(--ice-100);opacity:.85;whit
 .filters button:nth-child(4)[aria-pressed=true] svg{color:var(--gold-700)}
 
 main,.mapBox{flex:1;min-height:0}
-main{overflow:auto;overscroll-behavior:contain;padding:12px 16px calc(104px + env(safe-area-inset-bottom));scrollbar-width:thin}
+main{overflow:auto;overscroll-behavior:contain;padding:12px 16px calc(112px + env(safe-area-inset-bottom));scrollbar-width:thin}
 .app[data-tab="地图"] main{padding-bottom:20px}
 
 /* —— 图例栏 —— */

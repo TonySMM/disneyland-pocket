@@ -27,13 +27,13 @@ export const used = (p: Place, state: UserState) => state.redemptions.some(r => 
 // 园区标牌：每区 3 个候选锚点（世界坐标），按避让结果择优。丝带用于六区，云朵用于动物城与玩具总动员。
 const signs: { land: Land; text: string; cloud?: boolean; at: P[] }[] = [
   { land: 'fantasy', text: '梦幻世界', at: [[178, 22], [232, 26], [150, 128]] },
-  { land: 'zoo', text: '疯狂动物城', cloud: true, at: [[346, 144], [362, 104], [300, 104]] },
+  { land: 'zoo', text: '疯狂动物城', cloud: true, at: [[346, 144], [352, 162], [362, 104], [300, 104]] },
   { land: 'toys', text: '玩具总动员', cloud: true, at: [[66, 24], [40, 92], [62, 164]] },
   { land: 'tomorrow', text: '明日世界', at: [[58, 358], [44, 184], [30, 300]] },
   { land: 'cove', text: '宝藏湾', at: [[366, 172], [368, 318], [302, 322]] },
   { land: 'gardens', text: '奇想花园', at: [[216, 370], [258, 262], [150, 374]] },
   { land: 'isle', text: '探险岛', at: [[342, 482], [300, 494], [258, 470], [366, 340]] },
-  { land: 'avenue', text: '米奇大街', at: [[150, 430], [236, 478], [190, 386]] },
+  { land: 'avenue', text: '米奇大街', at: [[150, 430], [128, 468], [236, 478], [190, 386]] },
 ]
 type Rect = { x: number; y: number; w: number; h: number; owner?: string; core?: boolean }
 const hit = (a: Rect, b: Rect) => Math.abs(a.x-b.x)*2 < a.w+b.w && Math.abs(a.y-b.y)*2 < a.h+b.h
@@ -132,7 +132,7 @@ export function ParkMap({ visible, state, open, passes, reveal, linking }: Props
     if (p.id === 'zoo') out.push({ x: cx-r-1, y: cy-r+1, w: 26, h: 26, owner: o })
     if (passes && canRedeem(p.id)) out.push({ x: cx+r-2, y: cy-r+2, w: 22, h: 16, owner: o })
     if (stop) out.push({ x: cx-r+2, y: cy+r-2, w: 24, h: 24, owner: o })
-    if (p.status === 'maintenance') out.push({ x: cx+r+12, y: cy+r-3, w: 46, h: 18, owner: o })
+    if (p.status === 'maintenance') out.push({ x: cx-r-14, y: cy+r-1, w: 46, h: 18, owner: o })
     if (p.kind === 'ride' && effective(p, state) === 5) out.push({ x: cx, y: cy-r-8, w: 14, h: 14, owner: o })
     return out
   })
@@ -140,7 +140,8 @@ export function ParkMap({ visible, state, open, passes, reveal, linking }: Props
   const ox = size.w/2 + view.x - 200*scale, oy = size.h/2 + view.y - 270*scale
   for (const c of [{ x: size.w-10-66, y: size.h-12-20, w: 136, h: 44 }, { x: 10+68, y: size.h-12-11, w: 140, h: 26 }])
     blocks.push({ ...c, x: c.x-ox, y: c.y-oy })
-  const placed: Rect[] = []
+  // 入口标签固定在下方正中，也登记为禁区
+  const placed: Rect[] = [{ x: 190*scale, y: 530*scale, w: 74, h: 24 }]
   const signPos = signs.map(s => {
     const w = textWidth(s.text, 12) + (s.cloud ? 26 : 34), h = s.cloud ? 24 : 22
     let best = s.at[0], score = Infinity

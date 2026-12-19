@@ -2,13 +2,16 @@ import { mkdir, readFile, readdir, realpath, writeFile, rename, lstat } from 'no
 import { resolve, join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import sharp from 'sharp'
-import { rides } from '../src/places'
+import { places } from '../src/places'
 
 const dry=process.argv.includes('--dry-run')
 const sourceDir=resolve('data-research')
 const root=resolve('public/photos')
 const report=join(sourceDir,'photo-cache-report.json')
-const known=new Set(rides.map(p=>p.id))
+// 游乐项目 + 休息 / 互动 / 机位都可以绑定离线图
+const known=new Set(places.map(p=>p.id))
+// core-verified.json 是调研原始包，已派生为 core-9.json，这里不重复读取
+const skip=new Set(['photo-cache-report.json','core-verified.json'])
 const hosts=new Set(['static.shanghaidisneyresort.com','upload.wikimedia.org','thumb.wikimedia.org'])
 type Item=Record<string,unknown>
 interface Job { rotate?:270; placeId:string; role:string; sourceUrl:string; sourcePage:string; author:string; license:string; licenseUrl:string; localPath:string }
@@ -44,7 +47,7 @@ function collect(input:unknown, fallback='') {
   const id=field(obj,'placeId','rideId','id','slug') || fallback
   if (!known.has(id)) {
     for (const [key,value] of Object.entries(obj)) if (known.has(key) ||
-      ['places','rides','attractions','projects','items','entries','data','core','images','photos','assets'].includes(key)) collect(value,key)
+      ['places','rides','attractions','projects','items','entries','data','core','images','photos','assets','extras'].includes(key)) collect(value,key)
     return
   }
   const images=obj.assets ?? obj.images ?? obj.photos ?? obj.imageAssets
@@ -94,7 +97,7 @@ async function exists(file:string) {
   } catch (e) { if ((e as NodeJS.ErrnoException).code==='ENOENT') return false; throw e }
 }
 for (const file of (await readdir(sourceDir)).sort()) {
-  if (!file.endsWith('.json') || file==='photo-cache-report.json') continue
+  if (!file.endsWith('.json') || skip.has(file)) continue
   if ((await lstat(join(sourceDir,file))).isSymbolicLink()) throw Error('拒绝读取链接 '+file)
   const before=jobs.size
   collect(JSON.parse(await readFile(join(sourceDir,file),'utf8')))

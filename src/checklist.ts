@@ -18,6 +18,7 @@ export const checklist = [
     ['coupon','核对优惠中心及套票券的门槛、日期和除外商品'],
     ['duffy','挑达菲前问能否挑脸，按现场规则核对款式和品相'],
     ['store','离园前查迪士尼小镇世界商店营业时间和库存，园内限定款先确认'],
+    ['town','迪士尼小镇圣诞树亮灯礼和集市 12.23 周三不举行（只在周五至周日及 12.24、12.31），树可以顺路拍，别专程等'],
   ]},
 ] as const
 export const checkIds:ReadonlySet<string> = new Set(checklist.flatMap(section=>section.items.map(([id])=>id)))

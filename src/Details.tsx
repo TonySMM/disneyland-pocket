@@ -54,8 +54,8 @@ function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
         <PhotoArtwork key={asset.id} asset={asset} label={name + label(index)}/>
         <p>{asset.composition ?? '机位、构图与光线待核实'}</p>
         <Credit asset={asset}/>
-        <div className="row"><button onClick={()=>setIndex((index+3)%4)}>上一张</button>
-          {index+1} / 4<button onClick={()=>setIndex((index+1)%4)}>下一张</button></div>
+        {assets.length>1 && <div className="row"><button onClick={()=>setIndex((index+assets.length-1)%assets.length)}>上一张</button>
+          {index+1} / {assets.length}<button onClick={()=>setIndex((index+1)%assets.length)}>下一张</button></div>}
       </div>
     </Dialog>}
   </>
@@ -80,7 +80,9 @@ export function Details({ p, state, change, close, toggleRoute }: {
       <div className="grow"><small>{lands[p.land]} · {statusName[p.status]}</small><h2><Name text={p.name}/></h2>
       <div className="chips">{p.id==='zoo' && <i className="chip rush">首冲</i>}{pass && !blocked && <i className="chip gold">快通</i>}
         {blocked && <i className="chip grey">维修中</i>}{p.kind==='ride' && <i className="chip">{p.height==='all'?'不限身高':'≥ '+p.height+'cm'}</i>}
-        {p.kind!=='ride' && <i className={'chip '+p.kind}>{p.kind==='rest'?'休息区':p.kind==='game'?'付费互动':'全园机位'}</i>}</div></div>
+        {p.kind!=='ride' && <i className={'chip '+p.kind}>{p.kind==='rest'?'休息区':p.kind==='game'?'付费互动':'全园机位'}</i>}
+        {p.kind!=='ride' && p.access && <i className="chip">{p.access==='anytime'?'随时可进':'按演出场次'}</i>}
+        {p.kind!=='ride' && p.limited && <i className="chip gold">{p.limited}限定</i>}</div></div>
       <button className="close" onClick={close} aria-label="关闭详情"><X size={21}/></button></div>
     {p.kind === 'ride' && <>
       <div className="row"><strong>想玩程度 · {score} 分 · {scoreName[score as Score]}</strong>
@@ -96,18 +98,26 @@ export function Details({ p, state, change, close, toggleRoute }: {
           pass ? blocked ? '维修失效 · 请向购票方协商换退' : used(p,state) ? '优速通已核销' : '优速通可用 · 待核销' : '套餐未包含'}</b></div>
       </div>
     </>}
+    {p.kind !== 'ride' && p.assets?.length && <><h3>{p.kind==='photo'?'机位实拍参考':'现场实拍'} <small>点图放大</small></h3>
+      <Gallery assets={p.assets} name={p.short}/></>}
     {p.kind === 'game' && <p className="notice">{p.source?'官网有条目':'待核实'} · 额外付费 · {p.prize}</p>}
     {p.note && <p className="notice">{p.note}</p>}
     <button className="primary" disabled={blocked} aria-pressed={inRoute} onClick={toggleRoute}><Route size={18}/>
       {blocked ? '停运期间不可加入路线' : inRoute ? '已加入路线 · 点击移除' : '加入我的路线'}{!inRoute && !blocked && <Plus size={16}/>}</button>
     {p.kind === 'ride' && <>
       <h3>现场取景参考 <small>1 本体 + 3 拍法 · 点图放大</small></h3><Gallery assets={p.assets} name={p.short}/>
-      <h3>{p.setting?'现场实用攻略':'小红书 / 抖音实操攻略'}</h3>
-      {p.setting && <p className="fine">游记只代表当次体验。分流、座次请听现场安排。</p>}
+      <h3>现场实用攻略</h3>
+      <p className="fine">{p.setting?'游记只代表当次体验。分流、座次请听现场安排。':
+        '小红书 / 抖音笔记需登录无法直接引用；每条按出处标注：● 已核实 · ◐ 部分核实 · ○ 待现场确认。'}</p>
       <section className="mantra"><b className="mantraHead"><i aria-hidden="true">✦</i>现场口诀</b>
-      {p.tips.map(t=><div key={t.topic} className={'tip '+t.status}><b>{t.topic}</b>
-        <span>{t.status==='verified' && t.text && t.source ? <>{t.text} <Reference source={t.source}/></>:'待核 · 暂无可靠来源'}</span>
-        <i className="dot" aria-label={t.status==='verified'?'已核实':'待现场确认'}/></div>)}</section>
+      {p.tips.map((t,i)=>{
+        const level=t.status==='verified'?'verified':t.confidence==='partial'?'partial':'pending'
+        return <div key={t.topic+i} className={'tip '+level+(i && p.tips[i-1].topic===t.topic?' cont':'')}>
+          <b>{i && p.tips[i-1].topic===t.topic ? '' : t.topic}</b>
+          <span>{t.text ? <>{level!=='verified' && <i className="unsure">{level==='partial'?'部分核实':'待现场确认'}</i>}{t.text}
+            {t.source && <> <Reference source={t.source}/></>}</> : '待核 · 暂无可靠来源'}</span>
+          <i className="dot" aria-label={level==='verified'?'已核实':level==='partial'?'部分核实':'待现场确认'}/></div>
+      })}</section>
     </>}
     <div className="sources"><Reference source={p.source}/>{p.kind==='ride' && <Reference source={p.scoreSource}/>}</div>
   </article></Dialog>

@@ -36,11 +36,13 @@ export interface Asset {
   composition?: string
 }
 export interface Tip {
-  topic: '入口与路口' | '左右选择' | '第一排与前排' | '避坑提醒' | '机位与光线'
+  topic: '入口与路口' | '左右选择' | '第一排与前排' | '单人通道与储物' | '避坑提醒' | '机位与光线'
   platform?: '小红书' | '抖音' | '官网' | '公开游记' | '公开攻略' | '实拍分析'
   text?: string
   source?: Source
   status: Verification
+  /** 未完全核实的线索：保留原文与出处，但界面标“待现场确认” */
+  confidence?: 'partial' | 'unverified'
 }
 export type Land = 'avenue' | 'gardens' | 'fantasy' | 'cove' | 'isle' | 'tomorrow' | 'toys' | 'zoo'
 export interface Point { x: number; y: number }
@@ -66,6 +68,11 @@ export interface Ride extends BasePlace {
 export interface Extra extends BasePlace {
   kind: 'rest' | 'game' | 'photo'
   prize?: string
+  /** 休息区：随时可进 vs 按演出场次 */
+  access?: 'anytime' | 'showtime'
+  /** 季节或周年限定提醒 */
+  limited?: string
+  assets?: Asset[]
 }
 export type Place = Ride | Extra
 export interface ShowSession {

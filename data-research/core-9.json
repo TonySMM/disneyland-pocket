@@ -1,0 +1,1378 @@
+{
+  "checkedOn": "2026-12-19",
+  "derivedFrom": "data-research/core-verified.json",
+  "places": [
+    {
+      "id": "soaring",
+      "name": "翱翔·飞越地平线",
+      "officialUrl": "https://www.shanghaidisneyresort.com/en/attractions/",
+      "heightText": "102 cm 或以上",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Soaring_Over_the_Horizon_%2829331767630%29.jpg/960px-Soaring_Over_the_Horizon_%2829331767630%29.jpg",
+          "localPath": "/photos/soaring/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(29331767630).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Soaring_Over_the_Horizon_%2828996611764%29.jpg/960px-Soaring_Over_the_Horizon_%2828996611764%29.jpg",
+          "localPath": "/photos/soaring/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(28996611764).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "外观/排队区实拍。可参考机位「探险岛山体远景」：站在探险岛步道上，用广角把人放在画面下三分之一，背后是雷鸣山/探险岛山体；冬天下午 3–4 点侧光最柔。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Soaring_Over_the_Horizon_%2828998323923%29.jpg/960px-Soaring_Over_the_Horizon_%2828998323923%29.jpg",
+          "localPath": "/photos/soaring/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(28998323923).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "竖构图实拍，适合手机全屏。可参考机位「项目入口建筑仰拍」：蹲低半身仰拍，把入口建筑的立面线条放进画面，人站在画面左右三分线上。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Soaring_Over_the_Horizon_%2829541314981%29.jpg/960px-Soaring_Over_the_Horizon_%2829541314981%29.jpg",
+          "localPath": "/photos/soaring/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(29541314981).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "场景细节实拍。可参考机位「室内排队区展陈」：排队区光线暗，关闪光灯，开夜景/人像模式，手机贴着扶栏防抖。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "进探险岛后跟着园区指示牌找项目入口，快通走入口处单独标出的尊享卡/优速通通道，以现场 CM（演职人员）引导为准。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "这是多排升降座椅的球幕飞行剧场。按同类 Soarin' 剧场的经验，中间区第一排最好：座椅升起后脚下没人挡，视角也最正。可以在分区闸口礼貌问 CM 能不能安排前排中间，不保证。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://www.disneyfoodblog.com/2021/04/04/the-best-and-worst-seats-on-each-ride-in-disneys-animal-kingdom/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网项目标签里没有单人通道，同行请一起排队。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "座椅升空后双脚悬空，鞋要穿牢；小包按现场要求放好。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "排队区在室内（官网标签 Indoor），冬天排起来比室外暖和。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "画面有俯冲和升降，晕 3D 的人可以盯画面中心、减少转头。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "探险岛山体远景：站在探险岛步道上，用广角把人放在画面下三分之一，背后是雷鸣山/探险岛山体；冬天下午 3–4 点侧光最柔。 姿势：回头看镜头、一只手扶帽檐。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(28996611764).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "项目入口建筑仰拍：蹲低半身仰拍，把入口建筑的立面线条放进画面，人站在画面左右三分线上。 姿势：侧身迈步、看向入口。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(28998323923).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "室内排队区展陈：排队区光线暗，关闪光灯，开夜景/人像模式，手机贴着扶栏防抖。 姿势：抬头看展品、自然抓拍。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Soaring_Over_the_Horizon_(29541314981).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "rapids",
+      "name": "雷鸣山漂流",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/roaring-rapids",
+      "heightText": "107 厘米或以上",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-roaring-rapids-01_tcm1874-102770.jpg",
+          "localPath": "/photos/rapids/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/roaring-rapids",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Shanghai_Disneyland_Roaring_Rapids.jpg/960px-Shanghai_Disneyland_Roaring_Rapids.jpg",
+          "localPath": "/photos/rapids/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_Roaring_Rapids.jpg",
+          "author": "Memm",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "composition": "雷鸣山实景。可参考机位「雷鸣山外景（停运也能拍）」：从探险岛步道远拍雷鸣山岩体和木桥，把人放在桥头，竖构图把整座山体收进去。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Roaring_Rapids_at_Shanghai_Disneyland.jpg/960px-Roaring_Rapids_at_Shanghai_Disneyland.jpg",
+          "localPath": "/photos/rapids/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Roaring_Rapids_at_Shanghai_Disneyland.jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "漂流实景"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/201706_Shanghai_Disneyland_Roaring_Rapids.jpg/960px-201706_Shanghai_Disneyland_Roaring_Rapids.jpg",
+          "localPath": "/photos/rapids/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:201706_Shanghai_Disneyland_Roaring_Rapids.jpg",
+          "author": "MNXANL",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "雷鸣山远景"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "停运期间不用安排进路线，地图上做灰显＋“维修中”标签。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/roaring-rapids",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "出发前一天在官方 App 再确认一次 12-23 是否还在维修，有没有提前恢复。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/roaring-rapids/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "雷鸣山外景（停运也能拍）：从探险岛步道远拍雷鸣山岩体和木桥，把人放在桥头，竖构图把整座山体收进去。 姿势：背对镜头望山、回眸。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_Roaring_Rapids.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        }
+      ]
+    },
+    {
+      "id": "tron",
+      "name": "创极速光轮－雪佛兰呈献",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/tron-lightcycle-power-run",
+      "heightText": "122厘米或以上",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-tron-lightcycle-power-run-01-new_tcm1874-114867.jpg",
+          "localPath": "/photos/tron/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/tron-lightcycle-power-run",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Tron_Lightcycle_Power_Run_at_Night.jpg/960px-Tron_Lightcycle_Power_Run_at_Night.jpg",
+          "localPath": "/photos/tron/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_at_Night.jpg",
+          "author": "M Town Citizen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "夜景天篷，蓝调构图参考。可参考机位「蓝调时刻流光天篷」：日落后 15–25 分钟，低机位仰拍，让天篷占画面上 2/3，人站在下方三分线上，用人像模式＋夜景模式。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/TRON_Lightcycle_Power_Run%2C_attraction_exterior.jpg/960px-TRON_Lightcycle_Power_Run%2C_attraction_exterior.jpg",
+          "localPath": "/photos/tron/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:TRON_Lightcycle_Power_Run,_attraction_exterior.jpg",
+          "author": "Jedi94",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "外观全景。可参考机位「光轮掠过瞬间」：站在明日世界步道能看到轨道的位置，连拍或用 1/1000s 快门，人放在画面一侧，留出光轮掠过的空间。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Tron_Lightcycles_Power_Run_%2829621185705%29.jpg/960px-Tron_Lightcycles_Power_Run_%2829621185705%29.jpg",
+          "localPath": "/photos/tron/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycles_Power_Run_(29621185705).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "竖构图实拍。可参考机位「明日世界金属曲线街景」：用 0.5x 超广角对着流线建筑的对角线，人站在线条汇聚点。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "明日世界最显眼的流线天篷下就是入口，快通走尊享卡通道。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://commons.wikimedia.org/wiki/Category:TRON_Lightcycle_Power_Run",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "座椅是摩托式前倾跨坐，第一排视野最空、冲出室外那段最震撼。可以向 CM 申请第一排，一般要多等一两轮。体型偏大的话，先在入口附近的样车（如果有）试坐。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网项目标签里没有单人通道，同行请一起排队。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/tron-lightcycle-power-run",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "社区普遍反馈：背包、松散物品要先放进项目入口的免费储物柜再排队；眼镜要固定，帽子、围巾必须收好。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "发射段会冲到室外天篷下，冬天风大、体感冷，暖宝宝贴在身上别贴手上。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "身高 122 cm 是全园最高门槛，同行两位成人不受影响。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/tron-lightcycle-power-run",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "蓝调时刻流光天篷：日落后 15–25 分钟，低机位仰拍，让天篷占画面上 2/3，人站在下方三分线上，用人像模式＋夜景模式。 姿势：抬手指向天篷、侧脸。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_at_Night.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "光轮掠过瞬间：站在明日世界步道能看到轨道的位置，连拍或用 1/1000s 快门，人放在画面一侧，留出光轮掠过的空间。 姿势：转头看光轮方向、做惊讶表情。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:TRON_Lightcycle_Power_Run,_attraction_exterior.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "明日世界金属曲线街景：用 0.5x 超广角对着流线建筑的对角线，人站在线条汇聚点。 姿势：走路抓拍、手插口袋。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Tron_Lightcycles_Power_Run_(29621185705).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        }
+      ]
+    },
+    {
+      "id": "mine",
+      "name": "七个小矮人矿山车",
+      "officialUrl": "https://www.shanghaidisneyresort.com/en/attractions/seven-dwarfs-mine-train/",
+      "heightText": "97 cm or Taller",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/en/system/images/shdr-att-seven-dwarfs-mine-train-01-new_tcm1871-114856.jpg",
+          "localPath": "/photos/mine/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/en/attractions/seven-dwarfs-mine-train/",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Seven_Dwarfs_Mine_Train_%2828995647754%29.jpg/960px-Seven_Dwarfs_Mine_Train_%2828995647754%29.jpg",
+          "localPath": "/photos/mine/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Seven_Dwarfs_Mine_Train_(28995647754).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "矿山外景。可参考机位「矿山车掠过山体」：在矿山外步道对着露天轨道段连拍，人放在前景虚化一侧，车从背后掠过。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Seven_Dwarfs_Mine_Train_%2829540430351%29.jpg/960px-Seven_Dwarfs_Mine_Train_%2829540430351%29.jpg",
+          "localPath": "/photos/mine/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Seven_Dwarfs_Mine_Train_(29540430351).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "矿山车细节。可参考机位「童话木屋前」：竖构图，人站在木屋门前，镜头平视略仰，色调调暖。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Shanghai_Mine_Train_Track.jpg/960px-Shanghai_Mine_Train_Track.jpg",
+          "localPath": "/photos/mine/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Mine_Train_Track.jpg",
+          "author": "Phlizz",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "轨道与山体。可参考机位「夜间矿洞灯光」：傍晚开灯后用夜景模式，人站在暖光一侧，让灯串形成背景光斑。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "在梦幻世界，矿山山体就是入口地标。有快通走快通；临时想再坐一次，可以走单人通道（官网有 Single Rider Line）。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/seven-dwarfs-mine-train/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "前排视野开阔，能看清矿洞宝石灯；后排俯冲时的“甩尾”感更强。想拍出好看的随车照片，前两排更好。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网标注有单人通道（Single Rider Line），不介意同伴分开坐时可用。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/seven-dwarfs-mine-train/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "是室外项目，帽子、眼镜容易被风吹走，上车前收进拉链包。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "室外项目（官网标签 Outdoor），冬天排队和乘坐都在风里，晚上体感更冷，建议白天坐。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "矿山车掠过山体：在矿山外步道对着露天轨道段连拍，人放在前景虚化一侧，车从背后掠过。 姿势：双手比耶举过头、配合车经过。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Seven_Dwarfs_Mine_Train_(28995647754).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "童话木屋前：竖构图，人站在木屋门前，镜头平视略仰，色调调暖。 姿势：手捧帽子、侧身微笑。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Seven_Dwarfs_Mine_Train_(29540430351).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "夜间矿洞灯光：傍晚开灯后用夜景模式，人站在暖光一侧，让灯串形成背景光斑。 姿势：仰头看灯、双手合十。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Mine_Train_Track.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "pirates",
+      "name": "加勒比海盗——沉落宝藏之战",
+      "officialUrl": "https://www.shanghaidisneyresort.com/en/attractions/",
+      "heightText": "81 cm or Taller",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Entrane_to_Pirates_of_the_Caribbean_Battle_for_the_Sunken_Treasure_at_Shanghai_Disneyland_Park.jpg/960px-Entrane_to_Pirates_of_the_Caribbean_Battle_for_the_Sunken_Treasure_at_Shanghai_Disneyland_Park.jpg",
+          "localPath": "/photos/pirates/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Entrane_to_Pirates_of_the_Caribbean_Battle_for_the_Sunken_Treasure_at_Shanghai_Disneyland_Park.jpg",
+          "author": "xiquinhosilva",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure_%28125445%29.jpg/960px-Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure_%28125445%29.jpg",
+          "localPath": "/photos/pirates/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure_(125445).jpg",
+          "author": "Riku Lu",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+          "composition": "项目外景（CC0）。可参考机位「海盗旗下」：仰拍，让海盗旗和桅杆占画面上半部分，人在下方，逆光时开 HDR。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/201806_Waiting_Area_of_Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure.jpg/960px-201806_Waiting_Area_of_Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure.jpg",
+          "localPath": "/photos/pirates/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:201806_Waiting_Area_of_Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure.jpg",
+          "author": "MNXANL",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "室内排队区。可参考机位「入口建筑全身照」：退后 6–8 m，竖构图拍全身，入口招牌留在头顶上方。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Shanghai_PotC_Flag.jpg/960px-Shanghai_PotC_Flag.jpg",
+          "localPath": "/photos/pirates/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_PotC_Flag.jpg",
+          "author": "User:Fred Cherrygarden",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "海盗旗构图参考。可参考机位「宝藏湾沉船/海盗船」：在宝藏湾水边，以 Siren's Revenge 海盗船为背景，人站在栏杆边。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "宝藏湾里挂海盗旗的大型建筑就是入口，快通走尊享卡通道。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://commons.wikimedia.org/wiki/File:Entrane_to_Pirates_of_the_Caribbean_Battle_for_the_Sunken_Treasure_at_Shanghai_Disneyland_Park.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "船体宽，中间排正对大型投影场景，视角最完整；前排偶尔会被水花溅到。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网项目标签里没有单人通道，同行请一起排队。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "手机拿稳，船上有小落差。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "室内项目，排队区也在室内，是冬天最好的避寒排队项目之一。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://magic-tips.app/zh/zhinan/shanghai-disney-resort/shanghai-disneyland-winter-guide",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "有大声响和黑暗场景（官网标签 Loud/Dark）。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "海盗旗下：仰拍，让海盗旗和桅杆占画面上半部分，人在下方，逆光时开 HDR。 姿势：单手叉腰、海盗式指向远方。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure_(125445).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "入口建筑全身照：退后 6–8 m，竖构图拍全身，入口招牌留在头顶上方。 姿势：迈步向前、回头。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:201806_Waiting_Area_of_Pirates_of_the_Caribbean_%E2%80%93_Battle_for_the_Sunken_Treasure.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "宝藏湾沉船/海盗船：在宝藏湾水边，以 Siren's Revenge 海盗船为背景，人站在栏杆边。 姿势：倚栏杆、看向船。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Shanghai_PotC_Flag.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        }
+      ]
+    },
+    {
+      "id": "pooh",
+      "name": "小熊维尼历险记",
+      "officialUrl": "https://www.shanghaidisneyresort.com/en/attractions/",
+      "heightText": "Any Height（无身高限制）",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/The_Many_Adventures_of_Winnie_the_Pooh_%2828995644354%29.jpg/960px-The_Many_Adventures_of_Winnie_the_Pooh_%2828995644354%29.jpg",
+          "localPath": "/photos/pooh/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(28995644354).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/The_Many_Adventures_of_Winnie_the_Pooh_%2828997339543%29.jpg/960px-The_Many_Adventures_of_Winnie_the_Pooh_%2828997339543%29.jpg",
+          "localPath": "/photos/pooh/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(28997339543).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "竖构图实拍。可参考机位「百亩森林故事书入口」：平视竖构图，人站在故事书/木牌旁，暖色调。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/The_Many_Adventures_of_Winnie_the_Pooh_%2829540431391%29.jpg/960px-The_Many_Adventures_of_Winnie_the_Pooh_%2829540431391%29.jpg",
+          "localPath": "/photos/pooh/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(29540431391).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "场景实拍。可参考机位「蜂蜜罐车厢」：排队快到站台时拍车厢颜色，手机放低，突出蜂蜜罐的圆润感。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/The_Many_Adventures_of_Winnie_the_Pooh_%2829621357505%29.jpg/960px-The_Many_Adventures_of_Winnie_the_Pooh_%2829621357505%29.jpg",
+          "localPath": "/photos/pooh/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(29621357505).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "场景实拍。可参考机位「维尼角色见面」：米奇大街偶尔有维尼、跳跳虎见面，等角色和她互动时连拍。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "在梦幻世界，离疯狂动物城很近，适合排在热力追踪之后顺路坐。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://wdwnt.com/2023/12/zootopia-added-shanghai-disney-resort-app-map/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "蜂蜜罐车厢里坐外侧，看场景更完整。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网项目标签里没有单人通道，同行请一起排队。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "节奏温和，适合排在两个刺激项目之间缓一缓。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "百亩森林故事书入口：平视竖构图，人站在故事书/木牌旁，暖色调。 姿势：抱臂歪头、模仿维尼。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(28997339543).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "蜂蜜罐车厢：排队快到站台时拍车厢颜色，手机放低，突出蜂蜜罐的圆润感。 姿势：双手捧脸。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(29540431391).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "维尼角色见面：米奇大街偶尔有维尼、跳跳虎见面，等角色和她互动时连拍。 姿势：拥抱、击掌。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:The_Many_Adventures_of_Winnie_the_Pooh_(29621357505).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        }
+      ]
+    },
+    {
+      "id": "peter",
+      "name": "小飞侠天空奇遇",
+      "officialUrl": "https://www.shanghaidisneyresort.com/en/attractions/peter-pans-flight/",
+      "heightText": "81 cm or Taller",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/en/system/images/shdr-att-peter-pans-flight-new-e_tcm1871-239155.jpg",
+          "localPath": "/photos/peter/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/en/attractions/peter-pans-flight/",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Peter_Pan%27s_Flight_%2828995521944%29.jpg/960px-Peter_Pan%27s_Flight_%2828995521944%29.jpg",
+          "localPath": "/photos/peter/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Peter_Pan%27s_Flight_(28995521944).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "入口实景。可参考机位「小飞侠喷泉」：以喷泉为前景，人站在后侧，用慢一点的快门（1/30s）拍出水流丝滑感。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Peter_Pan%27s_Flight_%2829330924230%29.jpg/960px-Peter_Pan%27s_Flight_%2829330924230%29.jpg",
+          "localPath": "/photos/peter/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Peter_Pan%27s_Flight_(29330924230).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "场景实拍。可参考机位「入口海盗船招牌」：竖构图仰拍招牌，人在左下三分点。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Peter_Pan%27s_Flight_fountain_%2829510671892%29.jpg/960px-Peter_Pan%27s_Flight_fountain_%2829510671892%29.jpg",
+          "localPath": "/photos/peter/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Peter_Pan%27s_Flight_fountain_(29510671892).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "喷泉机位参考。可参考机位「城堡侧影」：从梦幻世界一侧把城堡尖顶收进画面上方，人放在底部。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "梦幻世界城堡后方，快通走尊享卡通道。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://en.wikipedia.org/wiki/Shanghai_Disneyland",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "是悬挂式飞船，坐前排往下看伦敦夜景没有遮挡。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网项目标签里没有单人通道，同行请一起排队。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/peter-pans-flight/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "车厢小，两人并排挺挤，厚羽绒服可以先敞开拉链。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "小飞侠喷泉：以喷泉为前景，人站在后侧，用慢一点的快门（1/30s）拍出水流丝滑感。 姿势：单脚踮起、做飞翔姿势。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Peter_Pan%27s_Flight_(28995521944).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "实拍分析"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "入口海盗船招牌：竖构图仰拍招牌，人在左下三分点。 姿势：伸手指向天空。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Peter_Pan%27s_Flight_(29330924230).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "城堡侧影：从梦幻世界一侧把城堡尖顶收进画面上方，人放在底部。 姿势：回眸。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Peter_Pan%27s_Flight_fountain_(29510671892).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        }
+      ]
+    },
+    {
+      "id": "buzz",
+      "name": "巴斯光年星际营救",
+      "officialUrl": "https://www.shanghaidisneyresort.com/en/attractions/buzz-lightyear-planet-rescue/",
+      "heightText": "Any Height（无身高限制）",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/en/system/images/shdr-att-buzz-lightyear-new-c_tcm1871-239235.jpg",
+          "localPath": "/photos/buzz/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/en/attractions/buzz-lightyear-planet-rescue/",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Buzz_Lightyear_Planet_Rescue_%2828998292243%29.jpg/960px-Buzz_Lightyear_Planet_Rescue_%2828998292243%29.jpg",
+          "localPath": "/photos/buzz/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Buzz_Lightyear_Planet_Rescue_(28998292243).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "竖构图实拍。可参考机位「巴斯光年入口」：平视半身照，入口星际装饰做背景，冷色调可以调成冰蓝。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Buzz_Lightyear_Planet_Rescue_%2829541309371%29.jpg/960px-Buzz_Lightyear_Planet_Rescue_%2829541309371%29.jpg",
+          "localPath": "/photos/buzz/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Buzz_Lightyear_Planet_Rescue_(29541309371).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "场景实拍。可参考机位「排队区星球灯光」：暗光下关闪光灯，用夜景人像，霓虹光打在侧脸。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Buzz_Lightyear_Planet_Rescue_%2829541310141%29.jpg/960px-Buzz_Lightyear_Planet_Rescue_%2829541310141%29.jpg",
+          "localPath": "/photos/buzz/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Buzz_Lightyear_Planet_Rescue_(29541310141).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "场景实拍。可参考机位「比分截图」：出口如果有成绩显示屏，拍她和分数同框。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "明日世界，和创极速光轮在同一个园区，可以连着排。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "互动射击计分：按住扳机连发，瞄远处、会动的靶通常分更高；两人可以比赛。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网项目标签里没有单人通道，同行请一起排队。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/buzz-lightyear-planet-rescue/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "室内项目，冬天坐着暖和。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "巴斯光年入口：平视半身照，入口星际装饰做背景，冷色调可以调成冰蓝。 姿势：模仿巴斯光年“飞向宇宙”的手势。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Buzz_Lightyear_Planet_Rescue_(28998292243).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "排队区星球灯光：暗光下关闪光灯，用夜景人像，霓虹光打在侧脸。 姿势：手持星际枪道具姿势（徒手）。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Buzz_Lightyear_Planet_Rescue_(29541309371).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "比分截图：出口如果有成绩显示屏，拍她和分数同框。 姿势：举手比分数。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Buzz_Lightyear_Planet_Rescue_(29541310141).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "zoo",
+      "name": "疯狂动物城：热力追踪",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/zootopia-hot-pursuit",
+      "heightText": "81厘米或以上",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Shanghai_Zootopia_Hot_Pursuit.jpg/960px-Shanghai_Zootopia_Hot_Pursuit.jpg",
+          "localPath": "/photos/zoo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Zootopia_Hot_Pursuit.jpg",
+          "author": "Memm",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Zootopia_Shanghai_Disneyland_01.jpg/960px-Zootopia_Shanghai_Disneyland_01.jpg",
+          "localPath": "/photos/zoo/sample1.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Zootopia_Shanghai_Disneyland_01.jpg",
+          "author": "Martin Lewison",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "动物城街景（竖）。可参考机位「动物城天际线广告牌街」：竖构图仰拍，广告牌和楼体占上方 2/3；日光下拍细节，傍晚亮灯后更有氛围。"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Zootopia_Shanghai_Disneyland_02.jpg/960px-Zootopia_Shanghai_Disneyland_02.jpg",
+          "localPath": "/photos/zoo/sample2.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Zootopia_Shanghai_Disneyland_02.jpg",
+          "author": "Martin Lewison",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "动物城街景（竖）。可参考机位「冬日季动物城角色雪人」：蹲低和雪人齐高，人和雪人并排站，暖色调。"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Zootopia_Shanghai_Disneyland_03.jpg/960px-Zootopia_Shanghai_Disneyland_03.jpg",
+          "localPath": "/photos/zoo/sample3.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Zootopia_Shanghai_Disneyland_03.jpg",
+          "author": "Martin Lewison",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "动物城街景（竖）。可参考机位「热力追踪入口/警局门面」：平视半身照，警局招牌放在头顶上方。"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "text": "免排队入园后直奔疯狂动物城（就在梦幻世界旁边，在七个小矮人矿山车后面），这是全天唯一一个没有快通、必须靠早到的项目。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://wdwnt.com/2023/12/zootopia-added-shanghai-disney-resort-app-map/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "入口与路口",
+          "text": "Disney 官方提示：从尊享卡（快通）入口进的话，可能看不到完整的排队区场景（ZPD 警局剧情）。这次我们本来就走普通排队，正好能完整看一遍。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://disneyparknerds.com/shanghai-disneyland-zootopia-land/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "text": "是无轨警车，车厢会转向，每排视角都不同，坐前排能先看到场景。",
+          "status": "pending",
+          "confidence": "unverified"
+        },
+        {
+          "topic": "单人通道与储物",
+          "text": "官网标注有单人通道（Single Rider Line），不介意同伴分开坐时可用。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/zootopia-hot-pursuit",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "经常短暂停运：先看 App 里的状态，停了就先去附近的小熊维尼或小飞侠，App 提示恢复了再回来。",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/en/attractions/zootopia-hot-pursuit",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "官网"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "排队是全园最长的之一（攻略说平日 110–162 分钟，数据未经核实），所以开园 30 分钟内最值。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://post.smzdm.com/p/a3mo3rnn/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        },
+        {
+          "topic": "避坑提醒",
+          "text": "需要从轮椅转移到车上（Must transfer from wheelchair）。",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://en.wikipedia.org/wiki/Zootopia:_Hot_Pursuit",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "公开攻略"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "动物城天际线广告牌街：竖构图仰拍，广告牌和楼体占上方 2/3；日光下拍细节，傍晚亮灯后更有氛围。 姿势：边走边回头、单手比 V。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Zootopia_Shanghai_Disneyland_01.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "实拍分析"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "冬日季动物城角色雪人：蹲低和雪人齐高，人和雪人并排站，暖色调。 姿势：学雪人歪头、比心。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Zootopia_Shanghai_Disneyland_02.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "verified",
+          "platform": "实拍分析"
+        },
+        {
+          "topic": "机位与光线",
+          "text": "热力追踪入口/警局门面：平视半身照，警局招牌放在头顶上方。 姿势：敬礼（学朱迪）。",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Zootopia_Shanghai_Disneyland_03.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          },
+          "status": "pending",
+          "confidence": "partial"
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "plinko",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-partysaurus-plinko-hero_tcm1874-245661.jpg",
+          "localPath": "/photos/plinko/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/partysaurus-plinko",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        }
+      ]
+    },
+    {
+      "id": "rocket",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/buzz-game-16x9-20260602_tcm1874-290456.jpg",
+          "localPath": "/photos/rocket/subject.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/event/alien-rocket-launch",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考"
+        }
+      ]
+    },
+    {
+      "id": "castle-photo",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Shanghai_Disneyland_Castle_Night.jpg/960px-Shanghai_Disneyland_Castle_Night.jpg",
+          "localPath": "/photos/castle-photo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_Castle_Night.jpg",
+          "author": "Memm",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    {
+      "id": "snow-photo",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mickey_Avenue_%2828995477924%29.jpg/960px-Mickey_Avenue_%2828995477924%29.jpg",
+          "localPath": "/photos/snow-photo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Mickey_Avenue_(28995477924).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "id": "tree-photo",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Gardens_of_Imagination_%2828995478444%29.jpg/960px-Gardens_of_Imagination_%2828995478444%29.jpg",
+          "localPath": "/photos/tree-photo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Gardens_of_Imagination_(28995478444).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "id": "zoo-photo",
+      "reuse": "/photos/zoo/sample2.jpg"
+    },
+    {
+      "id": "tron-photo",
+      "reuse": "/photos/tron/sample1.jpg"
+    },
+    {
+      "id": "cove-photo",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Enchanted_Storybook_Castle_from_Shipwreck_Shore_%2829586820036%29.jpg/960px-Enchanted_Storybook_Castle_from_Shipwreck_Shore_%2829586820036%29.jpg",
+          "localPath": "/photos/cove-photo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Enchanted_Storybook_Castle_from_Shipwreck_Shore_(29586820036).jpg",
+          "author": "Jeremy Thompson from Los Angeles, California",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    {
+      "id": "toys-photo",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shanghai_Toy_Story_Land.jpg/960px-Shanghai_Toy_Story_Land.jpg",
+          "localPath": "/photos/toys-photo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Toy_Story_Land.jpg",
+          "author": "M Town Citizen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "id": "entry-photo",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Shanghai_Disneyland_Park_Main_Entry.jpg/960px-Shanghai_Disneyland_Park_Main_Entry.jpg",
+          "localPath": "/photos/entry-photo/subject.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_Park_Main_Entry.jpg",
+          "author": "Baycrest",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+        }
+      ]
+    }
+  ]
+}

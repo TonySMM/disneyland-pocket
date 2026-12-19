@@ -1,13 +1,14 @@
 import { Fragment } from 'react'
 import type { Land, Score } from './model'
+import { colors } from './places'
 
 // DISNEY_DESIGN_SPEC §1.2 评分五档：分越高越深，全部落在皇家蓝色相内。
 export const scoreRamp: Record<Score, { fill: string; fg: string; ring: string; ringW: number; sparkle?: boolean }> = {
-  1: { fill: '#E6EDF7', fg: '#0F1B3D', ring: '#E8D6B3', ringW: 1.5 },
-  2: { fill: '#B9CCE9', fg: '#0F1B3D', ring: '#FFFBF3', ringW: 1.5 },
-  3: { fill: '#7FA0D2', fg: '#0F1B3D', ring: '#FFFBF3', ringW: 2 },
-  4: { fill: '#3F63A9', fg: '#FFFFFF', ring: '#D8B76E', ringW: 2 },
-  5: { fill: '#1A2B5C', fg: '#FFFFFF', ring: '#C9A55A', ringW: 2.5, sparkle: true },
+  1: { fill: colors[1], fg: '#0F1B3D', ring: '#E8D6B3', ringW: 1.5 },
+  2: { fill: colors[2], fg: '#0F1B3D', ring: '#FFFBF3', ringW: 1.5 },
+  3: { fill: colors[3], fg: '#0F1B3D', ring: '#FFFBF3', ringW: 2 },
+  4: { fill: colors[4], fg: '#FFFFFF', ring: '#D8B76E', ringW: 2 },
+  5: { fill: colors[5], fg: '#FFFFFF', ring: '#C9A55A', ringW: 2.5, sparkle: true },
 }
 export const scoreName: Record<Score, string> = { 1: '顺路', 2: '可玩', 3: '推荐', 4: '强推', 5: '必玩' }
 
