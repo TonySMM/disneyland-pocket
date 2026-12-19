@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Image as ImageIcon, Maximize2, Plus, RotateCcw, Route, X } from 'lucide-react'
 import type { Asset, Place, Score, Source, UserState } from './model'
-import { colors, levels, statusName } from './places'
+import { levels, statusName } from './places'
+import { Name, scoreName, scoreRamp } from './theme'
 import { lands, passFor } from './trip'
 import { activePlan } from './planning'
 import { effective, used } from './Map'
@@ -25,25 +26,25 @@ function Dialog({ close, children, label, fullscreen = false }: {
   </dialog>
 }
 
-function Picture({ asset, label }: { asset: Asset; label: string }) {
+function Picture({ asset, label, small = false }: { asset: Asset; label: string; small?: boolean }) {
   const [attempt,setAttempt]=useState(0)
   const urls=[...new Set([asset.localPath,asset.sourceUrl].filter((url): url is string=>!!url))]
   const src=urls[attempt]
   if (asset.status==='verified' && src)
     return <img key={src} src={src} alt={label} referrerPolicy="no-referrer"
       onError={e=>{e.currentTarget.hidden=true;setAttempt(attempt+1)}}/>
-  return <span className="emptyPic"><ImageIcon size={23}/>{attempt || asset.status==='broken' ?
-    '待补齐实拍图 · 图片暂不可用' : '待补齐实拍图（阶段 4 填入）'}</span>
+  return <span className="emptyPic"><ImageIcon size={small?20:23}/>{attempt || asset.status==='broken' ?
+    small ? '暂不可用' : '待补齐实拍图 · 图片暂不可用' : small ? '待补齐' : '待补齐实拍图（阶段 4 填入）'}</span>
 }
 
 function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
   const [index, setIndex] = useState<number | null>(null)
-  const label = (i: number) => i ? '实拍样例 ' + i : '项目本体'
+  const label = (i: number) => i ? '拍法样例 ' + i : '项目本体'
   const asset = index !== null ? assets[index] : undefined
   return <>
     <div className="gallery">{assets.map((item,i)=>
       <button key={item.id} aria-label={'放大'+label(i)} onClick={()=>setIndex(i)}>
-        <b>{label(i)}</b><Maximize2 size={13}/><Picture asset={item} label={name + label(i)}/>
+        <b>{label(i)}</b><Maximize2 size={13}/><Picture asset={item} label={name + label(i)} small={i>0}/>
       </button>)}</div>
     {assets.some(a=>a.sourceUrl) && <div className="sources">{assets.map((a,i)=>a.sourceUrl &&
       <a key={a.id} className="ref" href={a.sourceUrl} target="_blank" rel="noreferrer">{label(i)} · {a.credit ?? '原始出处'} ↗</a>)}</div>}
@@ -74,12 +75,17 @@ export function Details({ p, state, change, close, toggleRoute }: {
     change({ ...state, scores })
   }
   return <Dialog label="项目详情" close={close}><article>
-    <div className="sheetHead row"><div><small>{lands[p.land]} · {statusName[p.status]}</small><h2>{p.name}</h2></div>
+    <div className="sheetHead row">{p.kind==='ride' && <b className={'medal'+(score===5?' top':'')+(blocked?' closed':'')} aria-hidden="true"
+      style={!blocked && score ? {background:scoreRamp[score as Score].fill,color:scoreRamp[score as Score].fg,boxShadow:`0 0 0 ${scoreRamp[score as Score].ringW}px ${scoreRamp[score as Score].ring}, 0 2px 6px #0f1b3d33`} : undefined}>{blocked?'修':score}</b>}
+      <div className="grow"><small>{lands[p.land]} · {statusName[p.status]}</small><h2><Name text={p.name}/></h2>
+      <div className="chips">{p.id==='zoo' && <i className="chip rush">首冲</i>}{pass && !blocked && <i className="chip gold">快通</i>}
+        {blocked && <i className="chip grey">维修中</i>}{p.kind==='ride' && <i className="chip">{p.height==='all'?'不限身高':'≥ '+p.height+'cm'}</i>}
+        {p.kind!=='ride' && <i className={'chip '+p.kind}>{p.kind==='rest'?'休息区':p.kind==='game'?'付费互动':'全园机位'}</i>}</div></div>
       <button className="close" onClick={close} aria-label="关闭详情"><X size={21}/></button></div>
     {p.kind === 'ride' && <>
-      <div className="row"><strong>想玩程度 · {score} 分</strong>
+      <div className="row"><strong>想玩程度 · {score} 分 · {scoreName[score as Score]}</strong>
         <button className="quiet" onClick={()=>setScore()}><RotateCcw size={14}/>恢复默认 {p.defaultScore} 分</button></div>
-      <div className="levels">{levels.map(n=><button key={n} style={{background: colors[n], color:n<3?'#103d6a':'white'}}
+      <div className="levels">{levels.map(n=><button key={n} className={n===5?'top':''} style={{background: scoreRamp[n].fill, color:scoreRamp[n].fg}}
         aria-label={n+' 分'} aria-pressed={score===n} onClick={()=>setScore(n)}>{n}{score===n&&<Check size={15}/>}</button>)}</div>
       <p className="fine">{state.scores[p.id]?'已用我的偏好':'当前为默认分'} · {p.scoreBasis}</p>
       <div className="rules">
@@ -94,10 +100,12 @@ export function Details({ p, state, change, close, toggleRoute }: {
     <button className="primary" disabled={blocked} aria-pressed={inRoute} onClick={toggleRoute}><Route size={18}/>
       {blocked ? '停运期间不可加入路线' : inRoute ? '已加入路线 · 点击移除' : '加入我的路线'}{!inRoute && !blocked && <Plus size={16}/>}</button>
     {p.kind === 'ride' && <>
-      <h3>现场取景参考</h3><Gallery assets={p.assets} name={p.short}/>
+      <h3>现场取景参考 <small>1 本体 + 3 拍法 · 点图放大</small></h3><Gallery assets={p.assets} name={p.short}/>
       <h3>小红书 / 抖音实操攻略</h3>
-      {p.tips.map(t=><div key={t.topic} className="tip"><b>{t.topic}</b>
-        <span>{t.status==='verified' && t.text && t.source ? <>{t.text} <Reference source={t.source}/></>:'待补齐 · 尚未核实'}</span></div>)}
+      <section className="mantra"><b className="mantraHead"><i aria-hidden="true">✦</i>现场口诀</b>
+      {p.tips.map(t=><div key={t.topic} className={'tip '+t.status}><b>{t.topic}</b>
+        <span>{t.status==='verified' && t.text && t.source ? <>{t.text} <Reference source={t.source}/></>:'待补齐 · 尚未核实'}</span>
+        <i className="dot" aria-label={t.status==='verified'?'已核实':'待现场确认'}/></div>)}</section>
     </>}
     <div className="sources"><Reference source={p.source}/>{p.kind==='ride' && <Reference source={p.scoreSource}/>}</div>
   </article></Dialog>

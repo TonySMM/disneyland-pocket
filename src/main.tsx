@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BookOpen, CalendarDays, Camera, Castle, Check, ChevronRight,
+import { BookOpen, CalendarDays, Camera, Check, ChevronRight,
   Gamepad2, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket,
   Armchair, RotateCcw, type LucideIcon } from 'lucide-react'
-import { byId, colors, levels, places, statusName } from './places'
+import { byId, levels, places, statusName } from './places'
+import { Name, scoreRamp, scoreName } from './theme'
 import { canRedeem, lands, sources, trip, validPasses } from './trip'
 import { blank, formatTime, key, parseState, redeem } from './storage'
 import { ParkMap, effective, used } from './Map'
@@ -14,6 +15,7 @@ import { Backup } from './Backup'
 import { activePlan, allowed, toggle } from './planning'
 import './styles.css'
 import './planning.css'
+import './disney-theme.css'
 
 const tabs = ['地图', '优速通', '路线', '活动', '攻略'] as const
 type Tab = typeof tabs[number]
@@ -70,19 +72,25 @@ function App() {
   const remaining = validPasses.length-state.redemptions.length
   const visible = places.filter(p=>p.kind==='ride' ? !filter.high || effective(p,state)>=4 : filter[p.kind])
   const passesPage = <>
-    <div className="passSummary"><Ticket size={32}/><div><small>{trip.packageName} · {trip.privileges.join(' + ')}</small>
-      <h2>剩余 {remaining} / {validPasses.length} 张可用</h2><p>已核销 {state.redemptions.length} 张　·　维修失效 1 张</p></div></div>
+    <div className="passSummary ticketCard">
+      <div className="ticketMain"><small>✦ {trip.packageName} · 尊享游园</small>
+        <strong className="ticketTitle">{trip.date.replaceAll('-', '.')} <em>{trip.weekday}</em></strong>
+        <ul>{trip.privileges.map(v=><li key={v}><Check size={12} strokeWidth={3}/>{v}</li>)}</ul>
+        <p>已核销 {state.redemptions.length} 张 · 维修失效 1 张</p></div>
+      <div className="ticketStub"><h2 aria-label={'剩余 '+remaining+' / '+validPasses.length+' 张可用'}><b>{remaining}</b><span>/ {validPasses.length}</span></h2><small>张可用</small></div>
+    </div>
     <p className="fine">点右侧勾选记录使用情况，再点可撤销。仅供本机记录，不会向园方核销。</p>
-    <button className="notice row w-full text-left" onClick={()=>open(byId.get('zoo'))}><b>热力追踪 · 无快通 · 推荐首冲</b><ChevronRight size={16}/></button>
+    <button className="notice rushNotice row w-full text-left" onClick={()=>open(byId.get('zoo'))}><i className="seal" aria-hidden="true">首冲</i><b className="grow">热力追踪 · 无快通 · 推荐首冲</b><ChevronRight size={16}/></button>
     <section className="panel">{[...validPasses, ...trip.passes.filter(p=>p.entitlement==='maintenance')].map(pass=>{
       const p = byId.get(pass.placeId)!
       const record = state.redemptions.find(r=>r.placeId===p.id)
       const lock = !canRedeem(p.id)
-      return <div className="passRow" key={p.id}>
-        <button className="text-left grow" onClick={()=>open(p)}><b>{p.name}</b>
+      return <div className={'passRow'+(lock?' locked':record?' used':'')} key={p.id}>
+        <button className="text-left grow" onClick={()=>open(p)}><b><Name text={p.name}/></b>
           <small>{lands[p.land]} · {lock?'维修失效 · 禁核销':record?'已核销 '+formatTime(record.redeemedAt):'待核销'}</small></button>
         <button className="tick" role="checkbox" aria-checked={!!record} aria-label={p.name+'核销'} disabled={lock}
           onClick={()=>change(redeem(state,p.id))}>{lock ? <LockKeyhole size={18}/> : record && <Check size={18}/>}</button>
+        {record && <i className="stamp" aria-hidden="true">已核销</i>}{lock && <i className="stamp lockStamp" aria-hidden="true">停运</i>}
       </div>
     })}</section>
     <h3>雷鸣山漂流 · 协商替换 / 退差备注</h3>
@@ -106,7 +114,7 @@ function App() {
       ['冬日保暖与饮水', '备好防风外套、手套和充电宝。等夜秀前先安排室内休息。免费直饮水点可查官方 App，餐厅能否提供免费冰水请现场询问。'],
       ['如何读地图', '双指捏合、双击空白或使用按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。休息、互动和机位独立显示。'],
       ['默认分从哪里来', '18 个乘坐项目参考 Disney Park Nerds 的推荐层级，从“必玩”到“排队短再玩”映射 5 至 1 分。其余 13 项结合公开体验评述和冬日适宜程度给出建议。每项出处见详情底部，分值不代表游客平均分或海报星级。'],
-    ].map(([title,body])=><section className="panel guide" key={title}><b>{title}</b><p>{body}</p></section>)}
+    ].map(([title,body])=><section className="panel guide" key={title}><b><i aria-hidden="true">✦</i>{title}</b><p>{body}</p></section>)}
     <h3>资料出处 · 2026-12-19 核对</h3>
     <div className="sources">{Object.values(sources).map(source=><Reference source={source} key={source.url}/>)}</div>
     <p className="fine">个人游园手册 · 非官方服务。点位为示意，开放情况与排队入口以现场为准。</p>
@@ -124,10 +132,10 @@ function App() {
       {visible.map(p=>{
         const n = effective(p,state)
         const locked = p.status==='maintenance'
-        return <button className="placeCard" key={p.id} data-place={p.id} data-score={n} onClick={()=>open(p)}
-          style={{background:locked?'#e5e9ec':n?colors[n]:'#fff',color:!locked && n>=3?'white':'#153157'}}>
-          <b className="grade">{locked?'修':n||<FlagIcon kind={p.kind}/>}</b>
-          <span className="grow text-left"><b>{p.name}</b><small>{lands[p.land]} · {p.id==='zoo'?'无快通 · 推荐首冲':locked?'停运维修':
+        const tone=n && !locked ? scoreRamp[n as keyof typeof scoreRamp] : undefined
+        return <button className={'placeCard'+(locked?' locked':'')+(p.kind!=='ride'?' '+p.kind:'')} key={p.id} data-place={p.id} data-score={n} onClick={()=>open(p)}>
+          <b className={'grade'+(n===5?' top':'')} style={tone?{background:tone.fill,color:tone.fg,boxShadow:`0 0 0 ${tone.ringW}px ${tone.ring}`}:undefined}>{locked?'修':n||<FlagIcon kind={p.kind}/>}</b>
+          <span className="grow text-left"><b><Name text={p.name}/></b><small>{lands[p.land]} · {p.id==='zoo'?'无快通 · 推荐首冲':locked?'停运维修':
             filter.passes && canRedeem(p.id) ? used(p,state)?'✓ 已核销':'优速通可用' : p.kind==='game'?'额外付费 · '+(p.source?'当日待核':'项目待核'):statusName[p.status]}</small></span>
           <ChevronRight size={18}/>
         </button>
@@ -136,15 +144,16 @@ function App() {
     </main> : <ParkMap visible={visible} open={pick} linking={linking} passes={filter.passes} reveal={filter.high} state={state}/>}
     <div className="legend">
       {!list && <button className="linkToggle" aria-pressed={linking} onClick={()=>{setLinking(!linking);setHint('')}}><Route size={16}/>{linking?'结束连线':'连线模式'}</button>}
-      <b>{list?'想玩程度':'评分'}</b><div className="swatches">{levels.map(n=><span key={n} style={{background:colors[n],color:n<3?'#14375f':'white'}}>{n}</span>)}</div>
+      <b>{list?'想玩程度':'评分'}</b><div className="swatches" title="分越高颜色越深">{levels.map(n=><span key={n} title={scoreName[n]} className={n===5?'top':''} style={{background:scoreRamp[n].fill,color:scoreRamp[n].fg}}>{n}</span>)}</div>
       <button className="switch" onClick={()=>setList(!list)}>{list?<MapIcon size={16}/>:<List size={17}/>}{list?'地图':'列表'} · {visible.filter(p=>p.kind==='ride').length}</button>
     </div>
   </>
-  return <div className="app">
-    <header><div className="logo"><Castle size={26}/><Snowflake size={12}/></div>
-      <div className="grow"><h1>{tab==='地图'?'上海迪士尼':tab}</h1><small>{trip.date.replaceAll('-', '.')} {trip.weekday} · 十周年冬日季</small></div>
+  return <div className="app" data-tab={tab}>
+    <header><div className="logo" aria-hidden="true"><b>10</b><small>WINTER</small><Snowflake size={10}/></div>
+      <div className="grow title"><h1>{tab==='地图'?'上海迪士尼 · 冬日导览':tab}</h1><small>10 周年 · {trip.date.slice(5).replace('-', '.')} {trip.weekday} · 奇幻冬日季</small></div>
       <button className="wallet" onClick={()=>navigate(tab==='优速通'?'地图':'优速通')}>
-        {tab==='优速通'?<><MapIcon size={17}/>地图</>:<><Ticket size={18}/>剩余 {remaining} 张</>}</button>
+        {tab==='优速通'?<><MapIcon size={17}/>地图</>:<><Ticket size={16}/>剩余 <b>{remaining}</b> 张</>}</button>
+      <span className="flakes" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</span>
     </header>
     {warning && <div role="alert" className="notice">存档无法读取或保存。本次修改仅暂存于当前页面。</div>}
     {tab==='地图' ? mapPage : <main ref={main} className="content">
@@ -152,7 +161,7 @@ function App() {
     </main>}
     <nav>{tabs.map((name,i)=>{
       const Icon = tabIcons[i]
-      return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>navigate(name)}><Icon size={22} strokeWidth={tab===name?2.5:1.9}/>{name}</button>
+      return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>navigate(name)}><span className="tabIcon"><Icon size={21} strokeWidth={tab===name?2.3:1.7}/></span>{name}</button>
     })}</nav>
     {detail && <Details p={detail} state={state} close={()=>open(undefined)} change={change}
       toggleRoute={()=>change(toggle(state,{ kind:'place',id:detail.id }))}/>}
