@@ -12,6 +12,7 @@ import { Details, Reference } from './Details'
 import type { Place, UserState } from './model'
 import { Activities, RoutePage, Summary } from './PlanningPages'
 import { Backup } from './Backup'
+import { GuideChecklist } from './GuideChecklist'
 import { activePlan, allowed, toggle } from './planning'
 import './styles.css'
 import './planning.css'
@@ -106,7 +107,7 @@ function App() {
     shows={()=>navigate('活动')}/>
   const activities = <Activities state={state} change={change}/>
   const guides = <>
-    <h2>行前与现场清单</h2>
+    <GuideChecklist state={state} change={change}/>
     <Backup state={state} commit={commit}/>
     {[
       ['入园与快通', '33VIP 包含免排队入园，具体入口、集合与核销方式请向购票方确认。不要据此推断可以提前入园。热力追踪不在套餐内。'],

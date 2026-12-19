@@ -2,7 +2,11 @@ import { activePlan, departure, removePlan, reorder, savePlan, stats, toggle, wa
 import { backup, restore } from '../src/storage'
 import { calendar, fold } from '../src/calendar'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
+import sharp from 'sharp'
+import research from '../data-research/remaining-22.json'
+import report from '../data-research/photo-cache-report.json'
+import { checkIds, checklist } from '../src/checklist'
 import { places, byId, rides, extras, overview, colors, levels } from '../src/places'
 import { trip, sources, sessions, canRedeem, validPasses, lands } from '../src/trip'
 import { isScore, parseState, blank, redeem } from '../src/storage'
@@ -39,6 +43,48 @@ for (const ride of rides) {
     assert.equal(new URL(a.sourceUrl).protocol, 'https:')
   }
 }
+const remaining=rides.filter(r=>r.id!=='zoo' && !trip.passes.some(pass=>pass.placeId===r.id))
+assert.equal(research.places.length,22)
+assert.deepEqual(new Set(research.places.map(p=>p.id)),new Set(remaining.map(p=>p.id)))
+for (const p of remaining) {
+  const r=research.places.find(r=>r.id===p.id)!
+  assert.deepEqual([p.name,p.land,p.height,p.defaultScore,p.scoreSource.url],[r.name,r.land,r.height,r.defaultScore,r.scoreSource])
+  assert.match(p.setting!,/^室[内外]/)
+  assert.equal(p.assets[0].status,'verified')
+  assert.equal(r.assets.length,4)
+  assert.equal(new Set(p.tips.map(t=>t.topic)).size,5)
+  assert.ok(p.tips.some(t=>t.status==='verified' && t.platform!=='实拍分析'))
+  for (const t of p.tips) if(t.status==='verified') assert.equal(new URL(t.source!.url).protocol,'https:')
+  for (const [i,a] of p.assets.entries()) {
+    assert.equal(r.assets[i].role,i?'sample'+i:'subject')
+    assert.equal(a.status,r.assets[i].status)
+    if(a.status==='pending') { assert.equal(a.localPath,null);assert.equal(a.sourceUrl,null);continue }
+    const record=report.images.find(v=>v.localPath===a.localPath)
+    assert.ok(record && a.sourcePage && a.credit && a.license)
+    assert.equal(record.sourceUrl,a.sourceUrl)
+    assert.equal(record.sourcePage,a.sourcePage)
+    assert.equal(record.author,a.credit)
+    assert.equal(record.license,a.license)
+    assert.equal(record.placeId,p.id)
+    assert.equal(record.role,r.assets[i].role)
+    assert.equal(record.httpStatus,200)
+    assert.match(record.contentType,/^image\//)
+    if(i) assert.ok(a.licenseUrl && a.composition)
+  }
+}
+assert.equal(new Set(report.images.map(a=>a.localPath)).size,report.images.length)
+assert.equal(report.totalBytes,report.images.reduce((sum,a)=>sum+a.bytes,0))
+for (const a of report.images) {
+  assert.match(a.localPath,/^\/photos\/[a-z0-9-]+\/(subject|sample[1-3])\.jpg$/)
+  const file='public'+a.localPath
+  assert.equal(statSync(file).size,a.bytes)
+  const image=sharp(file,{failOn:'error'})
+  const info=await image.metadata()
+  assert.deepEqual([info.format,info.width,info.height],['jpeg',a.width,a.height])
+  assert.ok(a.width<=960 && a.height<=1280)
+  await image.raw().toBuffer()
+}
+console.log('图片通过 ·',report.images.length,'张 JPEG /',report.totalBytes,'字节，已检查来源、尺寸及完整解码')
 const brightness = levels.map(n=>[1,3,5].map(i=>parseInt(colors[n].slice(i,i+2),16)).reduce((s,c)=>s+c,0))
 assert.ok(brightness.every((v,i)=>!i || v<brightness[i-1]))
 console.log('目录通过 · 8 园区 / 31 体验 / 124 图位 / 2 休息 / 3 已收录互动 + 1 待核')
@@ -134,3 +180,16 @@ for(const raw of ['{','null','{}','[]',backup(multi).replace('2026-12-23','2026-
   backup(multi).replace('"id": "tron"','"id": "rapids"'),
   backup(multi).replace('"name": "午后出发"','"name": "我的路线"')]) assert.throws(()=>restore(raw))
 console.log('备份通过 · 完整导出导入 / 损坏 JSON、错误日期、异常评分、失效快通、无效方案拦截')
+assert.equal(checkIds.size,14)
+assert.equal(checkIds.size,checklist.reduce((sum,c)=>sum+c.items.length,0))
+const checked={...multi,checked:[...checkIds]}
+assert.deepEqual(restore(backup(checked)),checked)
+const previous=JSON.parse(backup(multi))
+delete previous.state.checked
+assert.deepEqual(restore(JSON.stringify(previous)),multi)
+assert.deepEqual(parseState(JSON.stringify({...multi,checked:['identity','identity','missing',1]})).checked,['identity'])
+for (const value of [['identity','identity'],['missing'],null,{},'identity']) {
+  previous.state.checked=value
+  assert.throws(()=>restore(JSON.stringify(previous)))
+}
+console.log('随身清单通过 · 14 项 / 刷新与备份恢复 / 旧存档兼容 / 无效项拦截')

@@ -1,3 +1,4 @@
+import report from './data-research/photo-cache-report.json'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -13,7 +14,11 @@ export default defineConfig({
     writeBundle({dir},bundle) {
       if (!dir) throw Error('缺少生产目录')
       const files=[...Object.keys(bundle).filter(f=>!f.endsWith('.map')),
-        'icon.svg','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png']
+        'icon.svg','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png',
+        ...report.images.map(({localPath})=>{
+          if (!/^\/photos\/[a-z0-9-]+\/(subject|sample[123])\.jpg$/.test(localPath)) throw Error('缓存路径异常')
+          return localPath.slice(1)
+        })]
       const template=readFileSync('scripts/sw.template.js','utf8')
       const version=createHash('sha256').update(template)
       for (const file of files) version.update(file).update(readFileSync(join(dir,file)))

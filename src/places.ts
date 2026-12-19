@@ -1,3 +1,4 @@
+import research from '../data-research/remaining-22.json'
 import type { Extra, Land, Place, Ride, Score, Source, Tip } from './model'
 import { sources } from './trip'
 
@@ -21,16 +22,23 @@ function ride(id: string, name: string, short: string, land: Land, x: number, y:
   height: Ride['height'], rank?: Score, note?: string): Ride {
   const [defaultScore, scoreSource, scoreBasis] = rank
     ? [rank, sources.ranking, '参考乘坐项目公开推荐排序'] as const : review[id]
+  const local = research.places.find(p=>p.id===id)
   return {
     id, name, short, land, x, y, height, kind: 'ride', note,
     status: id === 'rapids' ? 'maintenance' : 'unverified',
     source: id === 'rapids' ? sources.rapids : sources.rides,
-    defaultScore, scoreSource, scoreBasis,
-    assets: Array.from({ length: 4 }, (_, i) => ({
-      id: id + '-' + i, role: i ? 'sample' : 'subject',
-      localPath: null, sourceUrl: null, status: 'pending',
-    })),
-    tips: topics.map(topic => ({ topic, status: 'pending' })),
+    defaultScore, scoreSource, scoreBasis:local?.scoreBasis ?? scoreBasis, setting:local?.setting,
+    assets: Array.from({ length: 4 }, (_, i) => {
+      const a=local?.assets[i]
+      return {
+        id: id + '-' + i, role: i ? 'sample' : 'subject',
+        localPath:a?.localPath ?? null, sourceUrl:a?.sourceUrl ?? null,
+        status:a?.status==='verified'?'verified':'pending',
+        credit:a?.author, sourcePage:a?.sourcePage, license:a?.license, licenseUrl:a && 'licenseUrl' in a ? a.licenseUrl : undefined,
+        composition:a && 'composition' in a ? a.composition : undefined,
+      }
+    }),
+    tips: local ? local.tips as Tip[] : topics.map(topic => ({ topic, status: 'pending' })),
   }
 }
 

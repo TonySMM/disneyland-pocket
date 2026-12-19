@@ -31,7 +31,7 @@ export function Backup({state,commit}:{state:UserState;commit:(next:UserState)=>
   }
   return <section className="panel planPanel">
     <b>本机数据备份</b>
-    <p className="fine">将评分、核销、备注、所有路线、活动时间与收藏存入“文件”。更换浏览器、清缓存或添加到主屏幕前请先备份。</p>
+    <p className="fine">将随身清单、评分、核销、备注、所有路线、活动时间与收藏存入“文件”。更换浏览器、清缓存或添加到主屏幕前请先备份。</p>
     <div className="actions">
       <FileLink name="json" type="application/json" text={backup(state)}>导出 JSON</FileLink>
       <button disabled={reading} onClick={()=>input.current?.click()}><Upload size={16}/>导入备份</button>
@@ -42,7 +42,7 @@ export function Backup({state,commit}:{state:UserState;commit:(next:UserState)=>
     }}/>
     {pending && <div className="notice">
       <b>确认覆盖本机记录？</b>
-      <p>备份含 {pending.plans.length} 套路线、{pending.redemptions.length} 张已核销、{Object.values(pending.shows).filter(s=>s.watch).length} 场收藏。将替换全部现有数据。</p>
+      <p>备份含 {pending.checked.length} 项已勾选清单、{pending.plans.length} 套路线、{pending.redemptions.length} 张已核销、{Object.values(pending.shows).filter(s=>s.watch).length} 场收藏。将替换全部现有数据。</p>
       <div className="actions"><button onClick={()=>setPending(undefined)}>取消</button>
         <button onClick={()=>{
           setNotice(commit(pending)?'已成功恢复备份。':'本机存储不可用，原始记录已保留。')

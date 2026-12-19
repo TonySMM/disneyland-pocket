@@ -1,5 +1,6 @@
-import { memo } from 'react'
-import type { Land } from './model'
+import { memo, useState } from 'react'
+import { Image as ImageIcon } from 'lucide-react'
+import type { Asset, Land } from './model'
 import { places } from './places'
 import { landTone } from './theme'
 
@@ -316,3 +317,16 @@ export const Artwork = memo(function Artwork() {
     </g>
   </svg>
 })
+
+// 地图和详情共用游玩目录。图片组件只在用户打开详情时挂载：先读离线缓存，失败再回退原始图源。
+export function PhotoArtwork({ asset, label, small = false }: { asset: Asset; label: string; small?: boolean }) {
+  const [attempt,setAttempt]=useState(0)
+  const local=asset.localPath && import.meta.env.BASE_URL+asset.localPath.replace(/^\//,'')
+  const urls=[...new Set([local,asset.sourceUrl].filter((url): url is string=>!!url))]
+  const src=urls[attempt]
+  if (asset.status==='verified' && src)
+    return <img key={src} src={src} alt={label} loading="lazy" decoding="async" referrerPolicy="no-referrer"
+      onError={e=>{e.currentTarget.hidden=true;setAttempt(attempt+1)}}/>
+  return <span className="emptyPic"><ImageIcon size={small?20:23}/>{attempt || asset.status==='broken' ?
+    small ? '暂不可用' : '待补齐实拍图 · 图片暂不可用' : small ? '待补齐' : '待补齐实拍图'}</span>
+}

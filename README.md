@@ -1,6 +1,6 @@
 # Disneyland
 
-为 2026-12-23 上海迪士尼行程制作的私人游园手册。阶段 1–3 使用 React、TypeScript、Tailwind CSS、Vite 和项目内绘制的 SVG 示意图，无需 API 密钥。
+为 2026-12-23 上海迪士尼行程制作的私人游园手册。阶段 1–4A 使用 React、TypeScript、Tailwind CSS、Vite 和项目内绘制的 SVG 示意图，无需 API 密钥。
 
 ## 在本机运行
 
@@ -34,15 +34,27 @@ npm run preview -- --host 127.0.0.1 --port 4184 --strictPort
 - 活动页按上海时间填写 12 月 23 日实际开场时间，可修改提前量并勾选「我要看」。路线中的活动和收藏活动共同参与冲突检测，两个页面均会显示提醒。考虑出发至开场窗口、路线顺序、步行上限和 15 分钟缓冲，不假设演出时长。若同一晚会有多个环节，注意按官方当日安排取舍。
 - 只有勾选且已填时间的活动会导出。打开下载的 .ics 并在系统日历中添加事件，核对时区、开场时间、提醒与通知权限。若浏览器只提供文件预览，可在支持导入日历附件的客户端中打开。网页不发送后台通知，已导入事件不会自动同步。
 - 「攻略 → 本机数据备份」可下载 JSON，或先预检后确认覆盖。仅接受本行程导出的 v2 备份，异常文件不会覆盖原数据。清理浏览器缓存、换设备或换网址前，先把备份另存到“文件”。
-- 应用壳仅在生产构建启用 Service Worker。首次访问需要联网和 HTTPS（本机环回地址可用），打开成功后可在断网状态重新加载。应用更新后关闭旧标签再打开。只缓存编译产物和图标，另按需缓存访问过的同源 `photos/` 图片，远端图片不保证离线可用。
+- 应用壳仅在生产构建启用 Service Worker。首次访问需要联网和 HTTPS（本机环回地址可用），打开成功后可在断网状态重新加载。应用更新后关闭旧标签再打开。首次联网预缓存编译产物、图标和图片报告中的全部照片。完成后可断网试开项目，只有外部来源链接和远端备用图需要联网。
 
 ## 文件与核验边界
 
 - `src/model.ts` 定义数据结构，`src/trip.ts` 保存出处、套餐及候选场次，`src/places.ts` 维护点位和评级，`src/storage.ts` 处理核销和存档。资料链接可在攻略页直接打开。
 - 18 项乘坐体验按公开推荐层级换算，其余 13 项参考公开测评及冬日适宜性给出编辑建议。官网目录有 33 条，动物城出入口不计入 31 项体验。
 - `src/Artwork.tsx` 与 `src/Map.tsx` 使用统一 400 × 540 示意坐标。点位和道路不作精确导航，史迪奇投投乐仅展示待核线索。两处室内休息点需按演出场次入场。
-- `src/Details.tsx` 按本地图、远端出处和待补提示依次降级，并保留出处链接和灯箱。阶段 4 再将核验过的图片放入 `public/photos/`，填写 localPath、sourceUrl、status 及作者信息，核验入口、左右、前排和拍照技巧。本轮 124 个图位全部待补齐。
+- `src/Artwork.tsx` 的 PhotoArtwork 组件按本地图片、来源直链、待补提示依次降级。`src/Details.tsx` 展示灯箱、构图提示、作者和许可。公开游记里的个人体验不代表项目固定规则。
 - `src/planning.ts` 与 `src/PlanningPages.tsx` 处理路线、提前量和冲突，`src/calendar.ts` 输出含 Asia/Shanghai 与 VALARM 的日历，`src/Backup.tsx` 处理备份界面，`scripts/sw.template.js` 在构建时注入版本和预缓存清单。阶段 5 仍需受控 HTTPS 与 iPhone 实机导入及通知验证。
+
+## 阶段 4A 图片与清单
+
+`data-research/remaining-22.json` 记录 33VIP 与热力追踪以外 22 个项目。官网目录核对名称、分区、身高与环境，创界的室内属性另引展厅攻略。分数为参考公开评价的行程建议。42 条已核实提示中含 15 条基于实拍的构图分析，未确认的入场分流、座位及其他提示保留待核。尚无可靠的小红书或抖音原帖时，直接标注实际游记或攻略来源。
+
+- 22 张官方本体图和 35 张 Wikimedia Commons 样例图共 6,963,234 字节。剩余 31 个实拍位待补齐，核心 9 项由独立任务处理。官方图未见开放授权，仅供本次私人行程使用，不公开发布。Commons 图保留原作者、文件页和许可，缩小转 JPEG，抱抱龙样例 2 另做方向校正。
+- `npm run cache-images -- --dry-run` 仅列出图位。`npm run cache-images` 读取 `data-research/*.json`，跳过报告及已缓存的同源照片，核对响应和解码后写入 `public/photos/<placeId>/<role>.jpg`。来源变更或文件异常时拒绝覆盖，先核查再处理。缓存结果、原始和本地字节数、许可见 [缓存报告](data-research/photo-cache-report.json)。
+- 后续 `core-verified.json` 可用 `places` 数组，每项使用 `id` 或 `placeId`，`assets` 中填 `role`（subject、sample1 至 sample3）、`status`（verified）、`sourceUrl`、`sourcePage`、`author`、`license` 与适用的 `licenseUrl`。仅接收白名单 HTTPS 图片，不跟随跳转。更新后重新构建生产版以刷新离线缓存。
+- 攻略页含 14 个可勾选项，按三组统计。本机存档和 JSON 备份含勾选结果，阶段 3 旧版备份恢复时清单初始为空。
+- Orca 393 × 852 生产预览首次加载后断网刷新，57 张图片均可解码。抽查两个项目、实拍放大、清单刷新与备份覆盖恢复。此为浏览器离线模拟，iOS 真机仍待验证。
+
+[小飞象](docs/preview/details-photo.png) · [放大构图](docs/preview/lightbox-photo.png) · [抱抱龙](docs/preview/details-rex.png) · [方向校正](docs/preview/lightbox-rex.png) · [攻略来源](docs/preview/details-tips.png) · [勾选清单](docs/preview/guide-checklist.png) · [路线全称](docs/preview/routes-title.png)
 
 ## 阶段 3 验收
 

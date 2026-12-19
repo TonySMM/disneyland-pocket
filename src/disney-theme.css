@@ -143,3 +143,29 @@
 .tip.verified .dot{background:var(--sage-600);border-color:var(--sage-600)}
 .tip.pending .dot{background:linear-gradient(90deg,var(--amber-500) 50%,transparent 50%);border-color:var(--amber-500)}
 .sheet .notice{background:var(--paper-100);border-color:var(--paper-300);color:var(--ink-600)}
+
+/* ============ 阶段 4 合体：随身清单 / 图片出处 / 路线长名 ============ */
+.tasks>.row:first-child{align-items:baseline;margin:2px 0 4px}
+.tasks>.row:first-child strong{font-family:var(--latin);font-size:16px;color:var(--gold-700);white-space:nowrap}
+.tasks .panel{padding:12px 14px 4px;border-left:3px solid var(--gold-400)}
+.tasks .panel>.row{padding-bottom:6px}
+.tasks .panel>.row b{font-family:var(--serif);color:var(--royal-800);font-size:15px}
+.tasks .panel>.row small{font-family:var(--latin);font-size:14px;color:var(--gold-700);font-weight:700}
+.tasks label{display:flex;align-items:center;gap:11px;min-height:44px;line-height:1.5;padding:8px 0;cursor:pointer;border-top:1px dashed var(--paper-300);font-size:14px}
+.tasks input{flex:none;appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border-radius:7px;border:1.5px solid var(--gold-500);background:var(--paper-50);display:grid;place-items:center;transition:background-color var(--dur-2)}
+.tasks input:checked{background:var(--royal-800);border-color:var(--royal-800)}
+.tasks input:checked:after{content:"";width:6px;height:11px;margin-top:-2px;border:solid var(--gold-300);border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.tasks input:focus-visible{outline:2.5px solid var(--gold-500);outline-offset:2px}
+.tasks input:checked+span{color:var(--ink-400);text-decoration:line-through;text-decoration-color:var(--gold-500)}
+.stop .fullRideName{display:block;font-size:11px;line-height:1.5;color:var(--ink-600);text-wrap:balance}
+.photoSources,.photoCredit{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.photoSources{color:var(--ink-600);margin-top:6px}
+.photoSources summary{line-height:44px;color:var(--royal-600);cursor:pointer;font-weight:600}
+.photoSources p{margin:0 0 10px}
+.photoCredit a{text-decoration:underline;text-decoration-color:var(--gold-400);text-underline-offset:3px}
+.lightContent .photoCredit a{color:var(--gold-300)}
+.lightContent img{width:100%}
+.mantra .tip{align-items:baseline;padding:9px 0;line-height:1.6}
+.mantra .tip span{text-align:left;font-size:13px}
+.mantra .tip .ref{min-height:28px}
+.mantra .tip .dot{align-self:center}

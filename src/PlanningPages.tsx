@@ -89,7 +89,8 @@ export function RoutePage({state,change,map,list,open,shows}:Props & {
       const used=state.redemptions.some(r=>r.placeId===stop.id)
       return <div className="panel stop" key={stop.kind+stop.id}>
         <b className={'num'+(p?.id==='zoo'?' rush':'')}>{i+1}</b>
-        <button className="grow text-left" onClick={()=>p ? open(p) : shows()}><b>{p ? <Name text={p.name}/> : s?.name}</b>
+        <button className="grow text-left" onClick={()=>p ? open(p) : shows()}><b>{p ? p.id==='pirates' ? p.short : <Name text={p.name}/> : s?.name}</b>
+          {p?.id==='pirates' && <small className="fullRideName"><Name text={p.name}/></small>}
           <small>{p ? lands[p.land]+(canRedeem(p.id)?used?' · 已核销':' · 优速通':p.id==='zoo'?' · 无快通首冲':'') :
             choice.at?choice.at+' 开场 · '+departure(choice.at,choice.lead)+' 出发':'场次待核对'}</small></button>
         <button disabled={!i} aria-label="上移" onClick={()=>move(i,-1)}><ArrowUp size={17}/></button>

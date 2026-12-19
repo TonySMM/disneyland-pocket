@@ -2,10 +2,11 @@ import type { Score, UserState, RouteStop } from './model'
 import { rides } from './places'
 import { allowed, validTime } from './planning'
 import { canRedeem, sessions, trip } from './trip'
+import { checkIds } from './checklist'
 
 export const key = 'disneyland:' + trip.date
 export const blank = (): UserState => ({
-  schemaVersion: 2, scores: {}, redemptions: [], notes: [], draft: '',
+  schemaVersion: 2, scores: {}, redemptions: [], notes: [], draft: '', checked:[],
   activeId: 'default', plans: [{id:'default', name:'我的路线', stops:[]}],
   shows: Object.fromEntries(sessions.map(s=>[s.id, {at:s.at ?? '',watch:false,lead:s.leadMinutes}])),
 })
@@ -55,6 +56,9 @@ export function parseState(raw: string | null) {
   }
   if (!ids.has(saved.activeId)) throw Error('当前路线不存在')
   state.activeId=saved.activeId
+  if (Array.isArray(saved.checked)) {
+    state.checked=[...new Set<string>(saved.checked.filter((id:unknown)=>typeof id==='string' && checkIds.has(id)))]
+  }
   for (const {id} of sessions) {
     const item=saved.shows?.[id]
     if (!item || (item.at!=='' && !validTime(item.at)) || typeof item.watch!=='boolean'
@@ -79,6 +83,8 @@ export function restore(raw: string): UserState {
   const data=JSON.parse(raw)
   if (data?.app!=='disneyland-pocket' || data.date!==trip.date || data.state?.schemaVersion!==2)
     throw Error('备份版本或行程日期不匹配')
+  // 兼容阶段 3 的 v2 备份，旧文件没有随身清单字段。
+  if (!Object.hasOwn(data.state,'checked')) data.state.checked=[]
   const next=parseState(JSON.stringify(data.state))
   if (!same(data.state,next)) throw Error('备份中含无效记录')
   return next
