@@ -173,7 +173,7 @@ function FlagIcon({kind}:{kind:Place['kind']}) {
   return <Icon size={16}/>
 }
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(()=> {
+  navigator.serviceWorker.register(import.meta.env.BASE_URL+'sw.js', { scope: import.meta.env.BASE_URL }).catch(()=> {
     const notice=document.createElement('p')
     notice.className='offlineError'
     notice.textContent='离线准备失败，请联网刷新后再试。'

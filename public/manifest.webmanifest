@@ -1,13 +1,13 @@
 {
-  "name": "上海迪士尼 · 冬日游园手册",
+  "name": "上海迪士尼 · 10 周年冬日导览",
   "short_name": "冬日游园",
   "lang": "zh-CN",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f8fc",
-  "theme_color": "#f9fcff",
+  "background_color": "#FBF4E6",
+  "theme_color": "#16264F",
   "icons": [
     { "src": "./icon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "./icon-192.png", "type": "image/png", "sizes": "192x192" },

@@ -6,8 +6,12 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+// 默认相对路径（本地 / 任意子目录都能打开）；GitHub Pages 构建时传 PAGES_BASE=/disneyland-pocket/
+const base = process.env.PAGES_BASE ?? './'
+if (base !== './' && !/^\/([a-z0-9-]+\/)*$/.test(base)) throw Error('PAGES_BASE 需形如 /disneyland-pocket/')
+
 export default defineConfig({
-  base: './',
+  base,
   plugins: [react(), tailwindcss(), {
     name: 'offline-shell',
     apply: 'build',
