@@ -1,5 +1,7 @@
 import research from '../data-research/remaining-22.json'
 import core from '../data-research/core-9.json'
+import gap from '../data-research/gap-fill-22.json'
+import playbook from '../data-research/playbook-tips.json'
 import type { Asset, Extra, Land, Place, Ride, Score, Source, Tip } from './model'
 import { sources } from './trip'
 
@@ -20,14 +22,33 @@ const review: Record<string, [Score, Source, string]> = {
   splash: [1, sources.splash, '亲子戏水为主，冬日优先级低'],
 }
 interface RawAsset { role: string; status: string; localPath: string | null; sourceUrl: string | null
-  author?: string; sourcePage?: string; license?: string; licenseUrl?: string; composition?: string }
+  author?: string; sourcePage?: string; license?: string; licenseUrl?: string; composition?: string; isOfficialPromo?: boolean }
 const toAsset = (id: string, i: number, a?: RawAsset): Asset => ({
   id: id + '-' + i, role: i ? 'sample' : 'subject',
   localPath: a?.localPath ?? null, sourceUrl: a?.sourceUrl ?? null,
   status: a?.status === 'verified' ? 'verified' : 'pending',
   credit: a?.author, sourcePage: a?.sourcePage, license: a?.license, licenseUrl: a?.licenseUrl || undefined,
   composition: a?.composition,
+  promo: a?.isOfficialPromo || undefined,
 })
+// gap-fill-22.json 补齐其余 22 项的 31 个空样例图位：partial 归属推定在构图说明后标注
+const fillFor = (id: string, role: string): RawAsset | undefined => {
+  const f = gap.fills.find(v => v.placeId === id && v.role === role)
+  return f && { role, status: 'verified', localPath: f.suggestedLocalPath, sourceUrl: f.sourceUrl, author: f.author,
+    sourcePage: f.sourcePage, license: f.license, licenseUrl: f.licenseUrl,
+    composition: f.note + (f.verificationStatus === 'partial' ? '（归属推定）' : ''), isOfficialPromo: f.isOfficialPromo }
+}
+const topicOrder: Tip['topic'][] = ['入口与路口', '左右选择', '第一排与前排', '单人通道与储物', '避坑提醒', '机位与光线']
+// 速查手册（POSE_AND_QUEUE_PLAYBOOK.md）的社区要点并入对应项目，按话题排序；同话题已有“待核”空条时被替换
+function withPlaybook(id: string, tips: Tip[]) {
+  const extra = playbook.tips.filter(t => t.placeId === id).map(({ placeId: _, ...t }) => t as Tip)
+  if (!extra.length) return tips
+  const filled = new Set(extra.map(t => t.topic))
+  return [...tips.filter(t => t.text || !filled.has(t.topic)), ...extra]
+    .map((t, i) => [t, i] as const)
+    .sort(([a, i], [b, j]) => topicOrder.indexOf(a.topic) - topicOrder.indexOf(b.topic) || i - j)
+    .map(([t]) => t)
+}
 // 核心 9 项（33VIP 8 项 + 热力追踪）来自 core-9.json，由 core-verified.json 派生；其余 22 项来自 remaining-22.json。
 export const coreIds = new Set(core.places.map(p => p.id))
 function ride(id: string, name: string, short: string, land: Land, x: number, y: number,
@@ -42,8 +63,11 @@ function ride(id: string, name: string, short: string, land: Land, x: number, y:
     status: id === 'rapids' ? 'maintenance' : 'unverified',
     source: id === 'rapids' ? sources.rapids : sources.rides,
     defaultScore, scoreSource, scoreBasis:local?.scoreBasis ?? scoreBasis, setting:local?.setting,
-    assets: Array.from({ length: 4 }, (_, i) => toAsset(id, i, raw?.assets[i])),
-    tips: raw ? raw.tips : topics.map(topic => ({ topic, status: 'pending' })),
+    assets: Array.from({ length: 4 }, (_, i) => {
+      const a = raw?.assets[i]
+      return toAsset(id, i, a?.status === 'verified' ? a : fillFor(id, i ? 'sample' + i : 'subject') ?? a)
+    }),
+    tips: withPlaybook(id, raw ? raw.tips : topics.map(topic => ({ topic, status: 'pending' }))),
   }
 }
 
@@ -114,10 +138,10 @@ export const extras: Extra[] = ([
   // —— 付费互动摊位 ——
   { id: 'plinko', name: '派对恐龙对对乐', short: '对对乐', land: 'toys', x: 32, y: 62, kind: 'game',
     status: 'unverified', source: sources.games, prize: '奖品以现场展示为准',
-    note: '官网标注“可能收取额外费用”，具体金额官网未写。' },
+    note: '官网标注“可能收取额外费用”，具体金额官网未写；参考价约 30 元/局（约 3 年前视频，待现场核）。投牌类：5 枚里要有 4 枚进有效洞。' },
   { id: 'hamm', name: '火腿金币钓钓乐', short: '钓钓乐', land: 'toys', x: 89, y: 81, kind: 'game',
     status: 'unverified', source: sources.hamm, prize: '神秘奖品，款式以现场为准',
-    note: '官网摘要：需先领预约等候卡，每张卡最多买 5 张游戏券。' },
+    note: '官网摘要：需先领预约等候卡，每张卡最多买 5 张游戏券；参考价约 30 元/局（待现场核）。玩过 100+ 局的作者说攻略基本没用、出大奖看机器，每人最多 3 局。' },
   { id: 'rocket', name: '三眼仔冲冲火箭（页面现为巴斯光年主题）', short: '冲冲火箭', land: 'toys', x: 60, y: 72, kind: 'game',
     status: 'unverified', source: official('官网 · 三眼仔冲冲火箭', 'event/alien-rocket-launch'), prize: '奖品以实际情况为准',
     note: '疑似更名待现场核实：页面标题仍是“三眼仔冲冲火箭”，正文标题已显示“巴斯光年冲冲冲”，配图日期 2026-06-02。官网摘要：游戏券 30 元/张，先领预约等候卡，每卡限购 5 张。' },

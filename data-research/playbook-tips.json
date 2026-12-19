@@ -1,0 +1,228 @@
+{
+  "checkedOn": "2026-12-19",
+  "derivedFrom": "docs/POSE_AND_QUEUE_PLAYBOOK.md",
+  "legend": "verified=社区原帖实抓(🟢)；pending+partial=搜索摘要或单一来源(🟡)",
+  "tips": [
+    {
+      "placeId": "soaring",
+      "topic": "第一排与前排",
+      "text": "听安全须知时看脚下的排号，不是“1”就等下一轮；坐后排会看到前排的脚在头顶晃。",
+      "source": {
+        "title": "去哪儿网友 · 飞越地平线",
+        "url": "https://touch.travel.qunar.com/poi/10068505",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "soaring",
+      "topic": "左右选择",
+      "text": "排在第 1 排的队尾，进场后刚好坐正中间；偏边坐，高楼画面会显得斜。",
+      "source": {
+        "title": "去哪儿网友 · 飞越地平线",
+        "url": "https://touch.travel.qunar.com/poi/10068505",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "soaring",
+      "topic": "避坑提醒",
+      "text": "有攻略说烟花一结束马上去排，可降到约 30 分钟。",
+      "source": {
+        "title": "新浪旅游 · 排队时段（搜索摘要）",
+        "url": "https://travel.sina.cn/2026-07-11/detail-inihmerc8282198.d.html",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    },
+    {
+      "placeId": "tron",
+      "topic": "单人通道与储物",
+      "text": "身上不能带任何东西：放进出发点的收纳小车或门口储物柜。",
+      "source": {
+        "title": "携程游记 · 创极速光轮",
+        "url": "https://gs.ctrip.com/html5/you/travels/2/4093460.html",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "tron",
+      "topic": "单人通道与储物",
+      "text": "2026-07 攻略说有单人通道，排队约减半，但同伴要分开坐。官方页未标注。",
+      "source": {
+        "title": "新浪 · 单人通道清单（搜索摘要）",
+        "url": "https://www.sina.cn/news/article/niktust0823496.html",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    },
+    {
+      "placeId": "tron",
+      "topic": "避坑提醒",
+      "text": "跪趴式摩托：腿窝有杠固定，护背压住，手握车把。",
+      "source": {
+        "title": "携程游记 · 创极速光轮",
+        "url": "https://gs.ctrip.com/html5/you/travels/2/4093460.html",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "tron",
+      "topic": "机位与光线",
+      "text": "起步加速段有自动摄像，记得微笑。",
+      "source": {
+        "title": "携程游记 · 创极速光轮",
+        "url": "https://gs.ctrip.com/html5/you/travels/2/4093460.html",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "pirates",
+      "topic": "第一排与前排",
+      "text": "在码头闸口跟工作人员说想坐第一排，一般会安排；地上的数字就是排号。",
+      "source": {
+        "title": "去哪儿网友 · 加勒比海盗",
+        "url": "https://touch.travel.qunar.com/comment/19712656",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "pirates",
+      "topic": "左右选择",
+      "text": "每艘船右边下船、左边上船。",
+      "source": {
+        "title": "去哪儿网友 · 加勒比海盗",
+        "url": "https://touch.travel.qunar.com/comment/19712656",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "pirates",
+      "topic": "机位与光线",
+      "text": "快结束时有个小俯冲，抬头看——自动相机拍第一排最清楚。",
+      "source": {
+        "title": "去哪儿网友 · 加勒比海盗",
+        "url": "https://touch.travel.qunar.com/comment/19712656",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "pirates",
+      "topic": "避坑提醒",
+      "text": "出口屏幕显示每船合影，可手机贴近翻拍；打印价格以现场为准。",
+      "source": {
+        "title": "去哪儿网友 · 加勒比海盗",
+        "url": "https://touch.travel.qunar.com/comment/19712656",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "mine",
+      "topic": "第一排与前排",
+      "text": "排队时可以跟工作人员提出坐第一排。",
+      "source": {
+        "title": "去哪儿 · 矿山车前排（搜索摘要）",
+        "url": "https://touch.travel.qunar.com/bookElement/7672840/3494097-2",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    },
+    {
+      "placeId": "peter",
+      "topic": "避坑提醒",
+      "text": "上海版约 5 分钟，四人座悬挂飞船，伦敦段模型更大。",
+      "source": {
+        "title": "magic-tips · 小飞侠（搜索摘要）",
+        "url": "https://magic-tips.app/zh/faxian/shanghai-disney-resort/youlesheshii/peter-pans-flight",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    },
+    {
+      "placeId": "pooh",
+      "topic": "避坑提醒",
+      "text": "有攻略说中午巡游时室内项目排队减半。",
+      "source": {
+        "title": "新浪旅游 · 排队时段（搜索摘要）",
+        "url": "https://travel.sina.cn/2026-07-11/detail-inihmerc8282198.d.html",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    },
+    {
+      "placeId": "buzz",
+      "topic": "避坑提醒",
+      "text": "高分技巧：瞄准机器人身上的“Z”，越隐蔽的 Z 分越高。",
+      "source": {
+        "title": "去哪儿游记 · 巴斯光年（搜索摘要）",
+        "url": "https://touch.travel.qunar.com/youji/7736512",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    },
+    {
+      "placeId": "rapids",
+      "topic": "避坑提醒",
+      "text": "如果开放：入口雨衣 10 元现金、质量一般，最好自带厚雨衣；多半只湿上半身。",
+      "source": {
+        "title": "去哪儿游记 · 雷鸣山与入园",
+        "url": "https://touch.travel.qunar.com/youji/7672840",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "verified",
+      "platform": "公开游记"
+    },
+    {
+      "placeId": "rapids",
+      "topic": "避坑提醒",
+      "text": "有报道说 2025–26 冬季也在维修、2 月 4 日才重开，12.23 大概率玩不到。",
+      "source": {
+        "title": "腾讯新闻 · 雷鸣山冬季维修（搜索摘要）",
+        "url": "https://news.qq.com/rain/a/20260120A063UV00",
+        "checkedOn": "2026-12-19",
+        "status": "verified"
+      },
+      "status": "pending",
+      "confidence": "partial"
+    }
+  ]
+}

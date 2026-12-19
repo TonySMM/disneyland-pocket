@@ -12,7 +12,7 @@ const report=join(sourceDir,'photo-cache-report.json')
 const known=new Set(places.map(p=>p.id))
 // core-verified.json 是调研原始包，已派生为 core-9.json，这里不重复读取
 const skip=new Set(['photo-cache-report.json','core-verified.json'])
-const hosts=new Set(['static.shanghaidisneyresort.com','upload.wikimedia.org','thumb.wikimedia.org'])
+const hosts=new Set(['static.shanghaidisneyresort.com','upload.wikimedia.org','thumb.wikimedia.org','live.staticflickr.com'])
 type Item=Record<string,unknown>
 interface Job { rotate?:270; placeId:string; role:string; sourceUrl:string; sourcePage:string; author:string; license:string; licenseUrl:string; localPath:string }
 interface CacheRecord extends Job { bytes:number; width:number; height:number; checkedAt:string; httpStatus:number; contentType:string; originalBytes:number }
@@ -21,7 +21,9 @@ const field=(obj:Item,...keys:string[])=>keys.map(k=>obj[k]).find(v=>typeof v===
 function add(placeId:string, raw:unknown, index:number, hint='') {
   if (!raw || typeof raw!=='object') return
   const item=raw as Item
-  if (item.status!=='verified' && item.verified!==true && item.verification!=='verified') return
+  // gap-fill-22.json 用 verificationStatus：verified 与 partial（归属推定）都缓存，界面另行标注
+  if (item.status!=='verified' && item.verified!==true && item.verification!=='verified'
+    && !['verified','partial'].includes(item.verificationStatus as string)) return
   const sourceUrl=field(item,'thumbnailUrl','thumbUrl','downloadUrl','imageUrl','sourceUrl','url','src')
   if (!sourceUrl) throw Error(placeId+' 的已核实图片缺少 URL')
   const url=new URL(sourceUrl)
@@ -47,7 +49,7 @@ function collect(input:unknown, fallback='') {
   const id=field(obj,'placeId','rideId','id','slug') || fallback
   if (!known.has(id)) {
     for (const [key,value] of Object.entries(obj)) if (known.has(key) ||
-      ['places','rides','attractions','projects','items','entries','data','core','images','photos','assets','extras'].includes(key)) collect(value,key)
+      ['places','rides','attractions','projects','items','entries','data','core','images','photos','assets','extras','fills'].includes(key)) collect(value,key)
     return
   }
   const images=obj.assets ?? obj.images ?? obj.photos ?? obj.imageAssets
@@ -66,7 +68,7 @@ async function download(job:Job) {
   const res=await fetch(job.sourceUrl,{redirect:'error',signal:AbortSignal.timeout(35000),
     headers:{'User-Agent':'DisneylandPocket/0.4 (personal offline travel guide)','Accept':'image/jpeg,image/png,image/webp'}})
   const type=(res.headers.get('content-type')??'').split(';')[0].trim().toLowerCase()
-  const max=12*1024*1024
+  const max=16*1024*1024
   if (res.status!==200 || !['image/jpeg','image/png','image/webp'].includes(type) || !res.body || Number(res.headers.get('content-length'))>max) {
     await res.body?.cancel()
     throw Error('HTTP '+res.status+' / '+type+' 或文件过大')
@@ -77,13 +79,13 @@ async function download(job:Job) {
     const {done,value}=await reader.read()
     if (done) break
     length+=value.byteLength
-    if (length>max) { await reader.cancel();throw Error('原图超过 12 MiB') }
+    if (length>max) { await reader.cancel();throw Error('原图超过 16 MiB') }
     chunks.push(value)
   }
   const raw=Buffer.concat(chunks)
-  const encoded=await sharp(raw,{limitInputPixels:40000000,failOn:'error'}).rotate(job.rotate)
+  const encoded=await sharp(raw,{limitInputPixels:80000000,failOn:'error'}).rotate(job.rotate)
     .resize({width:960,height:1280,fit:'inside',withoutEnlargement:true})
-    .jpeg({quality:82,mozjpeg:true}).toBuffer({resolveWithObject:true})
+    .jpeg({quality:raw.length>3*1024*1024?78:82,mozjpeg:true}).toBuffer({resolveWithObject:true})
   const {width,height}=encoded.info
   if (Math.min(width,height)<140) throw Error('图片过小')
   const record:CacheRecord={...job,bytes:encoded.data.length,width,height,contentType:type,

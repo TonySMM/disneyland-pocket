@@ -34,6 +34,8 @@ export interface Asset {
   license?: string
   licenseUrl?: string
   composition?: string
+  /** 官方宣传图（摆拍），区别于游客实拍 */
+  promo?: boolean
 }
 export interface Tip {
   topic: '入口与路口' | '左右选择' | '第一排与前排' | '单人通道与储物' | '避坑提醒' | '机位与光线'

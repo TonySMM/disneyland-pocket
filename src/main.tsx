@@ -13,6 +13,7 @@ import type { Place, UserState } from './model'
 import { Activities, RoutePage, Summary } from './PlanningPages'
 import { Backup } from './Backup'
 import { GuideChecklist } from './GuideChecklist'
+import { QuickCard } from './QuickCard'
 import { activePlan, allowed, toggle } from './planning'
 import './styles.css'
 import './planning.css'
@@ -107,6 +108,7 @@ function App() {
     shows={()=>navigate('活动')}/>
   const activities = <Activities state={state} change={change}/>
   const guides = <>
+    <QuickCard/>
     <GuideChecklist state={state} change={change}/>
     <Backup state={state} commit={commit}/>
     {[

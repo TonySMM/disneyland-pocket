@@ -179,3 +179,24 @@
 .winterNote b{font-family:var(--serif);color:var(--vermilion-600);font-size:14.5px;display:block;margin-bottom:4px}
 .winterNote p{margin:4px 0;font-size:12.5px;line-height:1.7}
 .winterNote .ref{min-height:0;font-size:12px}
+
+/* 图源分类：官方图 / 官方宣传图 vs 游客实拍；CC BY-ND 原比例不裁切 */
+.gallery img.noCrop,.lightContent img.noCrop{object-fit:contain;background:var(--royal-900)}
+.kindTag{position:absolute;left:7px;bottom:7px;z-index:1;font-style:normal;font-size:9.5px;font-weight:700;line-height:16px;padding:0 6px;border-radius:999px;
+  background:rgba(94,140,108,.92);color:#fff}
+.kindTag.official{background:rgba(22,38,79,.86);color:var(--gold-300)}
+.kindLine{color:var(--ice-100);opacity:.75;font-size:11px;margin-top:-6px}
+
+/* 攻略页 · 12.23 现场速查口诀 */
+.quickCard{border-color:var(--gold-500);border-left:3px solid var(--vermilion-600);padding:4px 14px 10px;background:var(--paper-50) radial-gradient(120% 60% at 100% 0,var(--gold-200),transparent 55%)}
+.quickCard summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;cursor:pointer;list-style:none}
+.quickCard summary::-webkit-details-marker{display:none}
+.quickCard summary b{font-family:var(--serif);color:var(--royal-800);font-size:16px;display:flex;gap:6px;align-items:center}
+.quickCard summary b i{font-style:normal;color:var(--gold-500)}
+.quickCard summary small{font-size:11px;color:var(--gold-700)}
+.quickCard ul{list-style:none;margin:0;padding:0}
+.quickCard li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--paper-300);font-size:13px;line-height:1.6;color:var(--ink-600)}
+.quickCard li b{flex:none;width:64px;font-family:var(--serif);color:var(--royal-800)}
+.quickFacts li:first-child b{color:var(--vermilion-600)}
+.quickCard .ref{min-height:0;font-size:12px}
+.quickHead{margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--gold-700);letter-spacing:.04em}

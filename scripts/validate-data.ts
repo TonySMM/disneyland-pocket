@@ -87,8 +87,8 @@ for (const p of remaining) {
   for (const t of p.tips) if(t.status==='verified') assert.equal(new URL(t.source!.url).protocol,'https:')
   for (const [i,a] of p.assets.entries()) {
     assert.equal(r.assets[i].role,i?'sample'+i:'subject')
-    assert.equal(a.status,r.assets[i].status)
-    if(a.status==='pending') { assert.equal(a.localPath,null);assert.equal(a.sourceUrl,null);continue }
+    // remaining-22 的空位由 gap-fill-22 补齐：原为 pending 的图位现在必须是 verified
+    assert.equal(a.status,'verified',p.id+i)
     const record=report.images.find(v=>v.localPath===a.localPath)
     assert.ok(record && a.sourcePage && a.credit && a.license)
     assert.equal(record.sourceUrl,a.sourceUrl)
@@ -99,10 +99,18 @@ for (const p of remaining) {
     assert.equal(record.role,r.assets[i].role)
     assert.equal(record.httpStatus,200)
     assert.match(record.contentType,/^image\//)
-    if(i) assert.ok(a.licenseUrl && a.composition)
+    if(i) assert.ok(a.composition && (a.license.startsWith('©') || a.licenseUrl),p.id+i)
   }
 }
 assert.equal(new Set(report.images.map(a=>a.localPath)).size,report.images.length)
+// 124 / 124：31 个体验 × 4 图全部有离线文件，且各自独立（无重复图位）
+const allRide=rides.flatMap(r=>r.assets)
+assert.equal(allRide.filter(a=>a.status==='verified' && a.localPath && existsSync('public'+a.localPath)).length,124)
+assert.equal(new Set(allRide.map(a=>a.localPath)).size,124)
+assert.equal(new Set(allRide.map(a=>a.sourceUrl)).size,124)
+assert.equal(allRide.filter(a=>a.promo).length,18)
+for (const a of allRide) if (a.license?.includes('ND')) assert.ok(!report.images.find(v=>v.localPath===a.localPath)?.rotate)
+console.log('满配通过 · 124 / 124 图位离线可用 · 官方宣传图',allRide.filter(a=>a.promo).length,'张 · CC BY-ND',allRide.filter(a=>a.license?.includes('ND')).length,'张未旋转裁切')
 assert.equal(report.totalBytes,report.images.reduce((sum,a)=>sum+a.bytes,0))
 for (const a of report.images) {
   assert.match(a.localPath,/^\/photos\/[a-z0-9-]+\/(subject|sample[1-3])\.jpg$/)

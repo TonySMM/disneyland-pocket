@@ -1,4 +1,4 @@
-import { PhotoArtwork } from './Artwork'
+import { PhotoArtwork, photoKind } from './Artwork'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Maximize2, Plus, RotateCcw, Route, X } from 'lucide-react'
 import type { Asset, Place, Score, Source, UserState } from './model'
@@ -42,6 +42,7 @@ function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
     <div className="gallery">{assets.map((item,i)=>
       <button key={item.id} aria-label={'放大'+label(i)} onClick={()=>setIndex(i)}>
         <b>{label(i)}</b><Maximize2 size={13}/><PhotoArtwork asset={item} label={name + label(i)} small={i>0}/>
+        {photoKind(item) && <i className={'kindTag'+(item.license?.startsWith('©')?' official':'')}>{photoKind(item)}</i>}
       </button>)}</div>
     {assets.some(a=>a.sourceUrl) && <details className="photoSources">
       <summary>图片出处与许可 · 个人离线参考</summary>
@@ -53,7 +54,7 @@ function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
         <div className="row"><b>{name} · {label(index)}</b><button className="close" aria-label="关闭预览" onClick={()=>setIndex(null)}><X/></button></div>
         <PhotoArtwork key={asset.id} asset={asset} label={name + label(index)}/>
         <p>{asset.composition ?? '机位、构图与光线待核实'}</p>
-        <Credit asset={asset}/>
+        <Credit asset={asset}/>{photoKind(asset) && <small className="kindLine">{photoKind(asset)}{asset.license?.includes('ND')?' · 禁止演绎，原图等比显示':''}</small>}
         {assets.length>1 && <div className="row"><button onClick={()=>setIndex((index+assets.length-1)%assets.length)}>上一张</button>
           {index+1} / {assets.length}<button onClick={()=>setIndex((index+1)%assets.length)}>下一张</button></div>}
       </div>

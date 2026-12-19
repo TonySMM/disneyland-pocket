@@ -327,8 +327,12 @@ export function PhotoArtwork({ asset, label, small = false }: { asset: Asset; la
   const urls=[...new Set([local,asset.sourceUrl].filter((url): url is string=>!!url))]
   const src=urls[attempt]
   if (asset.status==='verified' && src)
+    // CC BY-ND（禁止演绎）只等比缩放展示，不裁切
     return <img key={src} src={src} alt={label} loading="lazy" decoding="async" referrerPolicy="no-referrer"
+      className={asset.license?.includes('ND') ? 'noCrop' : undefined}
       onError={e=>{e.currentTarget.hidden=true;setAttempt(attempt+1)}}/>
   return <span className="emptyPic"><ImageIcon size={small?20:23}/>{attempt || asset.status==='broken' ?
     small ? '暂不可用' : '待补齐实拍图 · 图片暂不可用' : small ? '待补齐' : '待补齐实拍图'}</span>
 }
+
+export const photoKind = (a: Asset) => a.promo ? '官方宣传图' : a.license?.startsWith('©') ? '官方图' : a.sourceUrl ? '游客实拍' : ''
