@@ -1,0 +1,89 @@
+export type Score = 1 | 2 | 3 | 4 | 5
+export type Status = 'open' | 'maintenance' | 'seasonal_closed' | 'unverified'
+export type Verification = 'verified' | 'pending' | 'broken'
+export interface Source {
+  title: string
+  url: string
+  checkedOn: string
+  status: Verification
+}
+export interface Trip {
+  date: string
+  zone: 'Asia/Shanghai'
+  weekday: string
+  seasons: string[]
+  packageName: string
+  privileges: string[]
+  passes: Pass[]
+}
+export interface Pass {
+  placeId: string
+  posterHeight: string
+  entitlement: 'valid' | 'maintenance' | 'replaced' | 'refunded'
+  replacementPlaceId?: string
+}
+export interface Redemption { placeId: string; redeemedAt: string }
+export interface Asset {
+  id: string
+  role: 'subject' | 'sample'
+  localPath: string | null
+  sourceUrl: string | null
+  status: Verification
+  credit?: string
+  composition?: string
+}
+export interface Tip {
+  topic: '入口与路口' | '左右选择' | '第一排与前排' | '避坑提醒' | '机位与光线'
+  platform?: '小红书' | '抖音'
+  text?: string
+  source?: Source
+  status: Verification
+}
+export type Land = 'avenue' | 'gardens' | 'fantasy' | 'cove' | 'isle' | 'tomorrow' | 'toys' | 'zoo'
+export interface Point { x: number; y: number }
+interface BasePlace extends Point {
+  id: string
+  name: string
+  short: string
+  land: Land
+  status: Status
+  source?: Source
+  note?: string
+}
+export interface Ride extends BasePlace {
+  kind: 'ride'
+  height: number | 'all'
+  defaultScore: Score
+  scoreSource: Source
+  scoreBasis: string
+  assets: Asset[]
+  tips: Tip[]
+}
+export interface Extra extends BasePlace {
+  kind: 'rest' | 'game' | 'photo'
+  prize?: string
+}
+export type Place = Ride | Extra
+export interface ShowSession {
+  id: string
+  name: string
+  date: string
+  at: string | null
+  venue: string
+  leadMinutes: number
+  status: Verification
+  source: Source
+}
+export type RouteStop = { kind: 'place'; id: string } | { kind: 'show'; id: string }
+export interface Plan { id: string; name: string; stops: RouteStop[] }
+export interface ShowChoice { at: string; watch: boolean; lead: number }
+export interface UserState {
+  schemaVersion: 2
+  scores: Record<string, Score>
+  redemptions: Redemption[]
+  notes: { placeId: string; at: string; text: string }[]
+  draft: string
+  plans: Plan[]
+  activeId: string
+  shows: Record<string, ShowChoice>
+}
