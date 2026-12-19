@@ -123,3 +123,20 @@ article{padding:0 18px calc(22px + env(safe-area-inset-bottom))}
 .lightContent button{min-height:44px}
 @media(max-width:365px){.filters button{font-size:10px;gap:1px}.filters{padding-inline:6px}.legend{gap:6px;padding-inline:9px}.swatches span{width:19px}.wallet{font-size:11px;padding-inline:8px}header{gap:8px;padding-inline:10px}.pinText{font-size:10px}.areaNames{font-size:11px}}
 @media(max-height:710px){.pinText{font-size:10px;padding:0 3px}.marker{height:29px;width:29px}.legend{padding-block:5px}.zoomGroup{bottom:26px}}
+.tasks .row strong,.tasks .row small{color:var(--blue);font-size:13px}
+.tasks .panel{padding-block:12px 6px}
+.tasks .panel .row{padding-bottom:7px}
+.tasks label{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1.5;padding:8px 0;cursor:pointer;border-top:1px solid var(--line)}
+.tasks input{flex:none;width:20px;height:20px;accent-color:var(--blue)}
+.tasks input:checked+span{color:var(--muted);text-decoration:line-through}
+.stop .fullRideName{display:block;font-size:11px;line-height:1.5;text-wrap:balance;overflow-wrap:anywhere}
+.photoSources,.photoCredit{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.photoSources{color:var(--muted)}
+.photoSources summary{line-height:44px;color:var(--blue);cursor:pointer}
+.photoSources p{margin:0 0 10px}
+.photoCredit a{text-decoration:underline;text-underline-offset:3px}
+.tip{align-items:baseline;padding:8px 0;line-height:1.6}
+.tip>b{flex:none}
+.tip span{max-width:72%}
+.tip .ref{min-height:30px}
+.lightContent img{width:100%}

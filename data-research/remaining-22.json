@@ -1,0 +1,1882 @@
+{
+  "checkedOn": "2026-12-19",
+  "places": [
+    {
+      "id": "rex",
+      "name": "抱抱龙冲天赛车",
+      "land": "toys",
+      "height": 120,
+      "defaultScore": 3,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 值得体验",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-rexs-racer-new-c_tcm1874-239337.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/rex/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/20180606%E6%8A%B1%E6%8A%B1%E9%BE%99%E5%86%B2%E5%A4%A9%E8%B5%9B%E8%BD%A6.jpg/960px-20180606%E6%8A%B1%E6%8A%B1%E9%BE%99%E5%86%B2%E5%A4%A9%E8%B5%9B%E8%BD%A6.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:20180606%E6%8A%B1%E6%8A%B1%E9%BE%99%E5%86%B2%E5%A4%A9%E8%B5%9B%E8%BD%A6.jpg",
+          "author": "MasaneMiyaPA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "站在玩具总动员大路取广角，沿彩灯看向橙色 U 形轨道。这张是远景，不是上车入口。",
+          "localPath": "/photos/rex/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Rex%E2%80%99s_Racer%2C_Shanghai_Disneyland_%2853854711247%29.jpg/960px-Rex%E2%80%99s_Racer%2C_Shanghai_Disneyland_%2853854711247%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Rex%E2%80%99s_Racer,_Shanghai_Disneyland_(53854711247).jpg",
+          "author": "Martin Lewison",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "用竖构图收进橙色轨道的弧度，在步道外侧等车身升到高处。",
+          "localPath": "/photos/rex/sample2.jpg",
+          "rotate": 270
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "verified",
+          "text": "有游客感觉中间排较缓、末排更刺激。想坐中排可在分组时询问，排位由现场安排。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://k.sina.com.cn/article_1622983150_60bcc1ee01900ml9m.html",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "体验时间短，游记建议想玩就趁早排。容易晕车要留意来回俯冲。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "站在玩具总动员大路取广角，沿彩灯看向橙色 U 形轨道。这张是远景，不是上车入口。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:20180606%E6%8A%B1%E6%8A%B1%E9%BE%99%E5%86%B2%E5%A4%A9%E8%B5%9B%E8%BD%A6.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dumbo",
+      "name": "小飞象",
+      "land": "gardens",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 有空顺路玩",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-dumbo-flying-elephant-hero-new_tcm1874-114851.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/dumbo/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Dumbo_the_Flying_Elephant_%2829331972100%29.jpg/960px-Dumbo_the_Flying_Elephant_%2829331972100%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Dumbo_the_Flying_Elephant_(29331972100).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "从围栏外横拍，让飞象与远处的城堡同框，留意象鼻和塔尖别重叠。",
+          "localPath": "/photos/dumbo/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Dumbo_the_Flying_Elephant_%2829331973230%29.jpg/960px-Dumbo_the_Flying_Elephant_%2829331973230%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Dumbo_the_Flying_Elephant_(29331973230).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "对准旋转中心，等飞象升高分散后连拍，天空留在画面上半部。",
+          "localPath": "/photos/dumbo/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Dumbo_the_Flying_Elephant_%2829541311161%29.jpg/960px-Dumbo_the_Flying_Elephant_%2829541311161%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Dumbo_the_Flying_Elephant_(29541311161).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "竖幅拍正面，红色支架向上汇聚，中心装饰落在上半部。",
+          "localPath": "/photos/dumbo/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "坐骑会持续绕圈，怕晕先在场外围观。升高时可以看城堡。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "从围栏外横拍，让飞象与远处的城堡同框，留意象鼻和塔尖别重叠。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Dumbo_the_Flying_Elephant_(29331972100).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "carousel",
+      "name": "幻想曲旋转木马",
+      "land": "gardens",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 有空顺路玩",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-fantasia-carousel-b-new_tcm1874-239286.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/carousel/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Fantasia_Carousel_%28125439%29.jpg/960px-Fantasia_Carousel_%28125439%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Fantasia_Carousel_(125439).jpg",
+          "author": "Riku Lu",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "composition": "在水面另一侧横拍，给倒影留出下半幅，避开正午反光。",
+          "localPath": "/photos/carousel/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Fantasia_Carousel_%2828998208983%29.jpg/960px-Fantasia_Carousel_%2828998208983%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Fantasia_Carousel_(28998208983).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "用树枝框住旋转木马金顶，远处城堡塔尖放在旁边。",
+          "localPath": "/photos/carousel/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fantasia_Carousel_%2829587497746%29.jpg/960px-Fantasia_Carousel_%2829587497746%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Fantasia_Carousel_(29587497746).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "夜间从对岸拍蓝色屋顶与灯光倒影，按亮处测光。",
+          "localPath": "/photos/carousel/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "陪同孩子时先向演职人员确认能否单独骑马，再决定站在旁边还是一起坐。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "在水面另一侧横拍，给倒影留出下半幅，避开正午反光。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Fantasia_Carousel_(125439).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grotto",
+      "name": "晶彩奇航",
+      "land": "fantasy",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 值得体验",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-voyage-to-crystal-grotto-new-b_tcm1874-239408.JPG",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/grotto/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Abu_Voyage_to_the_Crystal_Grotto.jpg/960px-Abu_Voyage_to_the_Crystal_Grotto.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Abu_Voyage_to_the_Crystal_Grotto.jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "靠近画面时聚焦阿布与宝箱，给弧形金色背景留一点边。",
+          "localPath": "/photos/grotto/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Voyage_to_the_Crystal_Grotto_%2828995705444%29.jpg/960px-Voyage_to_the_Crystal_Grotto_%2828995705444%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Voyage_to_the_Crystal_Grotto_(28995705444).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "岩洞光线较暗，压低曝光保住投影高光，遵守现场拍摄规定。",
+          "localPath": "/photos/grotto/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Voyage_to_the_Crystal_Grotto_%2829510873152%29.jpg/960px-Voyage_to_the_Crystal_Grotto_%2829510873152%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Voyage_to_the_Crystal_Grotto_(29510873152).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "从座位取景时用船篷做上沿，前景留少量剪影，拍远处喷水场景。",
+          "localPath": "/photos/grotto/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "从梦幻世界找晶彩奇航入口，别进城堡内排队。",
+          "platform": "官网",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/enchanted-storybook-castle",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "官方攻略建议天黑后看灯光。先查当天末班时间，避免错过。",
+          "platform": "官网",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/gonglve/post/first-timer/3-generation",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "靠近画面时聚焦阿布与宝箱，给弧形金色背景留一点边。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Abu_Voyage_to_the_Crystal_Grotto.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "honey",
+      "name": "旋转疯蜜罐",
+      "land": "fantasy",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 有空顺路玩",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-hunny-pot-spin-new-b_tcm1874-239377.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/honey/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hunny_Pot_Spin_%2829331028120%29.jpg/960px-Hunny_Pot_Spin_%2829331028120%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Hunny_Pot_Spin_(29331028120).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "利用两根门柱框住蜜罐招牌，略偏侧面拍出入口层次。",
+          "localPath": "/photos/honey/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Hunny_Pot_Spin_%2829331029240%29.jpg/960px-Hunny_Pot_Spin_%2829331029240%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Hunny_Pot_Spin_(29331029240).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "把发光的蜂蜜吊灯放在上半幅，利用暖光拍下方蜜罐。",
+          "localPath": "/photos/honey/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "想减轻眩晕就别主动转中央转盘，蜜罐本身仍会旋转。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "利用两根门柱框住蜜罐招牌，略偏侧面拍出入口层次。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Hunny_Pot_Spin_(29331028120).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "name": "奇幻童话城堡",
+      "land": "fantasy",
+      "height": "all",
+      "defaultScore": 5,
+      "scoreSource": "https://www.mouselists.com/disney-vs-disney-ranking-every-land-at-shanghai-disneyland/",
+      "scoreBasis": "评论特别推荐的园区地标",
+      "setting": "室内",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-enchanted-storybook-castle-hero-new_tcm1874-114800.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/castle/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/18-03-12_ShanghaiDisney_013.jpg/960px-18-03-12_ShanghaiDisney_013.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:18-03-12_ShanghaiDisney_013.jpg",
+          "author": "Josh Grenier",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "正对拱门，中央塔尖对准画面中线，两边石墙形成对称。",
+          "localPath": "/photos/castle/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Enchanted_Storybook_Castle_from_Gardens_of_Imagination_%2829629287462%29.jpg/960px-Enchanted_Storybook_Castle_from_Gardens_of_Imagination_%2829629287462%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Enchanted_Storybook_Castle_from_Gardens_of_Imagination_(29629287462).jpg",
+          "author": "Crosa",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "在奇想花园用花坛做前景，竖幅保留整座城堡和花树。",
+          "localPath": "/photos/castle/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Enchanted_Storybook_Castle_%2828995698074%29.jpg/960px-Enchanted_Storybook_Castle_%2828995698074%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Enchanted_Storybook_Castle_(28995698074).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "借右上方枝叶做框景，留出塔尖与天空的距离。",
+          "localPath": "/photos/castle/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "进入城堡内庭看四季马赛克壁画和华盖。要坐晶彩奇航请另找梦幻世界的入口。",
+          "platform": "官网",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/enchanted-storybook-castle",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "pending"
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "正对拱门，中央塔尖对准画面中线，两边石墙形成对称。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:18-03-12_ShanghaiDisney_013.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "name": "漫游童话时光",
+      "land": "fantasy",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+      "scoreBasis": "作者评为 B+",
+      "setting": "室内",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-once-upon-time-adventure-hero-new_tcm1874-115130.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/story/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "从城堡内的旋转楼梯上楼，在魔镜处开始游览。",
+          "platform": "官网",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/enchanted-storybook-castle",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "这是步行观赏的白雪公主故事，有楼梯，带小朋友请预留上楼时间。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "maze",
+      "name": "爱丽丝梦游仙境迷宫",
+      "land": "fantasy",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+      "scoreBasis": "作者评为 B",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-alice-new-b_tcm1874-239483.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/maze/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Alice_in_Wonderland_Maze_-_Butterfly.jpg/960px-Alice_in_Wonderland_Maze_-_Butterfly.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Alice_in_Wonderland_Maze_-_Butterfly.jpg",
+          "author": "Phlizz",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "压低镜头仰拍蝴蝶，借翅膀的空隙带入远处城堡。",
+          "localPath": "/photos/maze/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Alice_in_Wonderland_Maze_-_Signs.jpg/960px-Alice_in_Wonderland_Maze_-_Signs.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Alice_in_Wonderland_Maze_-_Signs.jpg",
+          "author": "Phlizz",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "把绿色卷叶和路标放在近处，让城堡塔尖从后方露出。",
+          "localPath": "/photos/maze/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Choose_Your_Own_Path_to_the_Tea_Party.jpg/960px-Choose_Your_Own_Path_to_the_Tea_Party.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Choose_Your_Own_Path_to_the_Tea_Party.jpg",
+          "author": "Phlizz",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "俯拍迷宫导览图，用边框把画面收紧，避开反光。",
+          "localPath": "/photos/maze/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "可把柴郡猫洞穴、红皇后庭院和茶会当作沿途找路的地标。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "pending"
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "压低镜头仰拍蝴蝶，借翅膀的空隙带入远处城堡。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Alice_in_Wonderland_Maze_-_Butterfly.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "woody",
+      "name": "胡迪牛仔嘉年华",
+      "land": "toys",
+      "height": 81,
+      "defaultScore": 2,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 有空顺路玩",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-woody-new-b_tcm1874-239513.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/woody/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/20180606%E8%83%A1%E8%BF%AA%E7%89%9B%E4%BB%94%E5%98%89%E5%B9%B4%E5%8D%8E.jpg/960px-20180606%E8%83%A1%E8%BF%AA%E7%89%9B%E4%BB%94%E5%98%89%E5%B9%B4%E5%8D%8E.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:20180606%E8%83%A1%E8%BF%AA%E7%89%9B%E4%BB%94%E5%98%89%E5%B9%B4%E5%8D%8E.jpg",
+          "author": "MasaneMiyaPA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "composition": "从木桶一侧拍远景，让马车经过画面下方，上方留住牧场招牌。",
+          "localPath": "/photos/woody/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "车厢会横向甩动，同行者提前坐稳，随身小物收好。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "从木桶一侧拍远景，让马车经过画面下方，上方留住牧场招牌。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:20180606%E8%83%A1%E8%BF%AA%E7%89%9B%E4%BB%94%E5%98%89%E5%B9%B4%E5%8D%8E.jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slinky",
+      "name": "弹簧狗团团转",
+      "land": "toys",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 有空顺路玩",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-slinky-dog-spin-hero-v2_tcm1874-151650.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/slinky/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "排队在室外，车身连续绕圈起伏。冬天等候时注意防风。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ropes",
+      "name": "古迹探索营的绳索挑战道",
+      "land": "isle",
+      "height": 106,
+      "defaultScore": 4,
+      "scoreSource": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+      "scoreBasis": "作者评为 A",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-camp-discovery-challenge-trails-new-c_tcm1874-239013.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/ropes/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Camp_Discovery_Challenge_Trails_%2828998273763%29.jpg/960px-Camp_Discovery_Challenge_Trails_%2828998273763%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Camp_Discovery_Challenge_Trails_(28998273763).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "从下方仰拍木桥，利用交叉的木梁形成斜线。请在步道上停稳再取景。",
+          "localPath": "/photos/ropes/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Camp_Discovery_Challenge_Trails_%2829622350195%29.jpg/960px-Camp_Discovery_Challenge_Trails_%2829622350195%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Camp_Discovery_Challenge_Trails_(29622350195).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "低角度拍绳索挑战道木牌，保留顶上的灯具和木架。",
+          "localPath": "/photos/ropes/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "穿包住脚趾和脚跟的运动鞋。三条路线难度不同，先看标识再选。",
+          "platform": "官网",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/gonglve/post/first-timer/3-generation",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "从下方仰拍木桥，利用交叉的木梁形成斜线。请在步道上停稳再取景。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Camp_Discovery_Challenge_Trails_(28998273763).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "name": "古迹探索营的探索步行道",
+      "land": "isle",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/vista-trail-at-camp-discovery/",
+      "scoreBasis": "适合轻松散步看景",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-vista-trail-hero_tcm1874-116276.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/trail/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Camp_Discovery_%2828995546344%29.jpg/960px-Camp_Discovery_%2828995546344%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Camp_Discovery_(28995546344).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "傍晚从古迹探索营外拍发光招牌，点按亮处压低曝光。这是营地公共标识。",
+          "localPath": "/photos/trail/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Camp_Discovery_%2828998283883%29.jpg/960px-Camp_Discovery_%2828998283883%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Camp_Discovery_(28998283883).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "在开放步行区域用竖幅收进岩壁与瀑布，木桥作下沿。具体视角随开放区域调整。",
+          "localPath": "/photos/trail/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "在古迹探索营找步行道标识，可以从下方看绳索和瀑布。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/vista-trail-at-camp-discovery/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "只想散步看风景可走步行道，无需参与高空绳索挑战。",
+          "platform": "官网",
+          "source": {
+            "title": "官网",
+            "url": "https://www.shanghaidisneyresort.com/gonglve/post/first-timer/3-generation",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "傍晚从古迹探索营外拍发光招牌，点按亮处压低曝光。这是营地公共标识。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Camp_Discovery_(28995546344).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "小勇者营地",
+      "land": "isle",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://sh.bendibao.com/xiuxian/2025710/299168.shtm",
+      "scoreBasis": "偏亲子玩沙体验",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-junior-explorers-camp-hero_tcm1874-280415.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/camp/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "这里以玩沙寻宝为主。带孩子玩完先清理鞋里的沙子。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://sh.bendibao.com/xiuxian/2025710/299168.shtm",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "jets",
+      "name": "喷气背包飞行器",
+      "land": "tomorrow",
+      "height": 112,
+      "defaultScore": 1,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 短队再考虑",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-jet-packs-new-c_tcm1874-239064.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/jets/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jet_Packs_%2829510685912%29.jpg/960px-Jet_Packs_%2829510685912%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Jet_Packs_(29510685912).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "入夜后从外圈正面拍，保留底部红色灯带，曝光以霓虹为准。",
+          "localPath": "/photos/jets/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Jet_Packs_%2829586939286%29.jpg/960px-Jet_Packs_%2829586939286%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Jet_Packs_(29586939286).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "从球体侧面仰拍，让机械臂斜穿天空，抓拍飞行器升高的一瞬。",
+          "localPath": "/photos/jets/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Jet_Packs_%2829621523485%29.jpg/960px-Jet_Packs_%2829621523485%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Jet_Packs_(29621523485).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "平视拍摄座椅与中央球体，把外圈弧线留在画面底部。",
+          "localPath": "/photos/jets/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "旧游记提到用内侧按钮调节升降，上车先看当前操作标识。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://post.smzdm.com/p/766716/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "入夜后从外圈正面拍，保留底部红色灯带，曝光以霓虹为准。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Jet_Packs_(29510685912).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pixar",
+      "name": "皮克斯奇旅",
+      "land": "tomorrow",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+      "scoreBasis": "作者评为 B",
+      "setting": "室内",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-pixar-adventurous-journey-cover-hero_tcm1874-281323.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/pixar/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "这里有多个步行互动场景，想拍照就给每个场景留点时间。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "stitch",
+      "name": "太空对话史迪奇",
+      "land": "tomorrow",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/space-chat-with-stitch/",
+      "scoreBasis": "室内互动，适合穿插休息",
+      "setting": "室内",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-stitch-encounter-hero_tcm1874-102757.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/stitch/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "verified",
+          "text": "有亲子游客分享过前排互动的经历。入场可询问当场分区，坐前排也不保证被选中。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://k.sina.com.cn/article_1622983150_60bcc1ee01900ml9m.html",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "这是互动演出。入场先将手机静音，留意主持人的提示。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/space-chat-with-stitch/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "name": "创界：雪佛兰数字挑战",
+      "land": "tomorrow",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/tron-realm-chevrolet-digital-challenge/",
+      "scoreBasis": "适合等候同行者时顺访",
+      "setting": "室内展厅（官网未标，参考公开攻略）",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-tron-realm-new-b_tcm1874-238911.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/grid/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "在创极速光轮旁找雪佛兰互动展厅。等同伴时可以进去体验汽车设计。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/tron-realm-chevrolet-digital-challenge/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "pending"
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ],
+      "settingSource": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/tron-realm-chevrolet-digital-challenge/"
+    },
+    {
+      "id": "canoes",
+      "name": "探险家独木舟",
+      "land": "cove",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://disneyparknerds.com/list-of-all-the-rides-at-shanghai-disneyland/",
+      "scoreBasis": "公开排序换算 · 有空顺路玩",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-explorer-canoes-hero-new_tcm1874-114838.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/canoes/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Shipwreck_Shore_%2829510853792%29.jpg/960px-Shipwreck_Shore_%2829510853792%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shipwreck_Shore_(29510853792).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "从船奇戏水滩一侧向水面横拍，留出船头前方空间，等船划过棕榈树。",
+          "localPath": "/photos/canoes/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "同船游客需要一起划桨，别按普通观光游船安排体力。",
+          "platform": "公开游记",
+          "source": {
+            "title": "公开游记",
+            "url": "https://thedisneyspecialist.com/shanghai-disneyland-attractions-and-entertainment-guide-with-ratings/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "从船奇戏水滩一侧向水面横拍，留出船头前方空间，等船划过棕榈树。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Shipwreck_Shore_(29510853792).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ship",
+      "name": "探秘海妖复仇号",
+      "land": "cove",
+      "height": "all",
+      "defaultScore": 4,
+      "scoreSource": "https://www.mouselists.com/disney-vs-disney-ranking-every-land-at-shanghai-disneyland/",
+      "scoreBasis": "评论推荐登船探索",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-sirens-revenge-hero-new_tcm1874-114858.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/ship/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Siren%27s_Revenge_%2828997287393%29.jpg/960px-Siren%27s_Revenge_%2828997287393%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Siren%27s_Revenge_(28997287393).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "把航海桌放在前景，沿桌边拍向木柜，保留船舱暖色。",
+          "localPath": "/photos/ship/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Siren%27s_Revenge_%2829621236245%29.jpg/960px-Siren%27s_Revenge_%2829621236245%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Siren%27s_Revenge_(29621236245).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "侧拍船舱的灯与陈设，点按最亮的灯罩保护高光。",
+          "localPath": "/photos/ship/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Siren%27s_Revenge_%2829621265255%29.jpg/960px-Siren%27s_Revenge_%2829621265255%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Siren%27s_Revenge_(29621265255).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "横幅仰拍船帆，让绳索形成引导线，注意避开人流。",
+          "localPath": "/photos/ship/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "verified",
+          "text": "这是停靠在宝藏湾的大船，直接登船探索甲板，无需找乘船座位。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/sirens-revenge/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "pending"
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "把航海桌放在前景，沿桌边拍向木柜，保留船舱暖色。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Siren%27s_Revenge_(28997287393).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "splash",
+      "name": "船奇戏水滩",
+      "land": "cove",
+      "height": "all",
+      "defaultScore": 1,
+      "scoreSource": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/shipwreck-shore/",
+      "scoreBasis": "亲子戏水为主，冬日优先级低",
+      "setting": "室外",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-shipwreck-shore-new-e_tcm1874-239533.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/splash/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Shipwreck_Shore_%2829586819136%29.jpg/960px-Shipwreck_Shore_%2829586819136%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shipwreck_Shore_(29586819136).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "从岸边收进桅杆和棕榈树，保留一角水面。戏水是否开放看当日安排。",
+          "localPath": "/photos/splash/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Shipwreck_Shore_%2829586824276%29.jpg/960px-Shipwreck_Shore_%2829586824276%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shipwreck_Shore_(29586824276).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "低角度向上拍残船与绳索，用天空勾勒轮廓。",
+          "localPath": "/photos/splash/sample2.jpg"
+        },
+        {
+          "role": "sample3",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Shipwreck_Shore_%2829586826476%29.jpg/960px-Shipwreck_Shore_%2829586826476%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shipwreck_Shore_(29586826476).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "用竖幅沿木杆拍到水面，等待波纹展开。",
+          "localPath": "/photos/splash/sample3.jpg"
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "这里有喷水互动，冬日先确认是否开放，担心打湿衣服就带一套干衣。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://themeparkguide.com/theme-parks/shanghai-disney-resort/attractions/shipwreck-shore/",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "从岸边收进桅杆和棕榈树，保留一角水面。戏水是否开放看当日安排。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Shipwreck_Shore_(29586819136).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "marvel",
+      "name": "漫威英雄总部",
+      "land": "gardens",
+      "height": "all",
+      "defaultScore": 2,
+      "scoreSource": "https://sundayandwonder.com/international/shanghai-disney/guides/shanghai-disneyland-become-iron-man-or-hall-of-armor",
+      "scoreBasis": "偏好漫威展品可调高",
+      "setting": "室内",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-marvel-universe-hero-new_tcm1874-115153.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/marvel/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "verified",
+          "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Shanghai_Disneyland_%2829621487325%29.jpg/960px-Shanghai_Disneyland_%2829621487325%29.jpg",
+          "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_(29621487325).jpg",
+          "author": "Jeremy Thompson",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "composition": "靠近展品拍机械臂细节，沿对角线构图，让暗背景衬托黄色金属。",
+          "localPath": "/photos/marvel/sample1.jpg"
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "看战甲展品与角色见面分开安排，想见英雄先核对当天见面时间。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://sundayandwonder.com/international/shanghai-disney/guides/shanghai-disneyland-become-iron-man-or-hall-of-armor",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "verified",
+          "text": "靠近展品拍机械臂细节，沿对角线构图，让暗背景衬托黄色金属。",
+          "platform": "实拍分析",
+          "source": {
+            "title": "实拍原页",
+            "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_(29621487325).jpg",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "漫威英雄总部 – 变身钢铁侠",
+      "land": "gardens",
+      "height": "all",
+      "defaultScore": 3,
+      "scoreSource": "https://sundayandwonder.com/international/shanghai-disney/guides/shanghai-disneyland-become-iron-man-or-hall-of-armor",
+      "scoreBasis": "偏好动手互动可优先",
+      "setting": "室内",
+      "officialUrl": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+      "assets": [
+        {
+          "role": "subject",
+          "status": "verified",
+          "sourceUrl": "https://static.shanghaidisneyresort.com/tridion/prod/zh-cn/system/images/shdr-att-become-icon-man-hero_tcm1874-116347.jpg",
+          "sourcePage": "https://www.shanghaidisneyresort.com/zh-cn/experience/?group=attraction",
+          "author": "上海迪士尼度假区（官方发布，摄影者未署名）",
+          "license": "© Disney，未见开放授权，仅供个人离线参考",
+          "localPath": "/photos/iron/subject.jpg"
+        },
+        {
+          "role": "sample1",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample2",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        },
+        {
+          "role": "sample3",
+          "status": "pending",
+          "localPath": null,
+          "sourceUrl": null
+        }
+      ],
+      "tips": [
+        {
+          "topic": "入口与路口",
+          "status": "pending"
+        },
+        {
+          "topic": "左右选择",
+          "status": "pending"
+        },
+        {
+          "topic": "第一排与前排",
+          "status": "pending"
+        },
+        {
+          "topic": "避坑提醒",
+          "status": "verified",
+          "text": "变身体验需要自己参与。只想看战甲时，先问现场能否旁观。",
+          "platform": "公开攻略",
+          "source": {
+            "title": "公开攻略",
+            "url": "https://sundayandwonder.com/international/shanghai-disney/guides/shanghai-disneyland-become-iron-man-or-hall-of-armor",
+            "checkedOn": "2026-12-19",
+            "status": "verified"
+          }
+        },
+        {
+          "topic": "机位与光线",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
+}

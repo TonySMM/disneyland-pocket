@@ -30,11 +30,14 @@ export interface Asset {
   sourceUrl: string | null
   status: Verification
   credit?: string
+  sourcePage?: string
+  license?: string
+  licenseUrl?: string
   composition?: string
 }
 export interface Tip {
   topic: '入口与路口' | '左右选择' | '第一排与前排' | '避坑提醒' | '机位与光线'
-  platform?: '小红书' | '抖音'
+  platform?: '小红书' | '抖音' | '官网' | '公开游记' | '公开攻略' | '实拍分析'
   text?: string
   source?: Source
   status: Verification
@@ -58,6 +61,7 @@ export interface Ride extends BasePlace {
   scoreBasis: string
   assets: Asset[]
   tips: Tip[]
+  setting?: string
 }
 export interface Extra extends BasePlace {
   kind: 'rest' | 'game' | 'photo'
@@ -86,4 +90,5 @@ export interface UserState {
   plans: Plan[]
   activeId: string
   shows: Record<string, ShowChoice>
+  checked: string[]
 }

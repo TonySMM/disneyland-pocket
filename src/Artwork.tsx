@@ -1,4 +1,6 @@
-import { memo } from 'react'
+import { memo, useState } from 'react'
+import { Image as ImageIcon } from 'lucide-react'
+import type { Asset } from './model'
 
 const roads = [
   'M191 521 Q182 443 195 357 C99 345 82 221 151 196 Q187 167 241 204 C302 243 295 344 195 357',
@@ -82,3 +84,16 @@ export const Artwork = memo(function Artwork() {
     </g>
   </svg>
 })
+
+// 地图和详情共用游玩目录。图片组件只在用户打开详情时挂载。
+export function PhotoArtwork({ asset, label }: { asset: Asset; label: string }) {
+  const [attempt,setAttempt]=useState(0)
+  const local=asset.localPath && import.meta.env.BASE_URL+asset.localPath.replace(/^\//,'')
+  const urls=[...new Set([local,asset.sourceUrl].filter((url): url is string=>!!url))]
+  const src=urls[attempt]
+  if (asset.status==='verified' && src)
+    return <img key={src} src={src} alt={label} referrerPolicy="no-referrer"
+      onError={e=>{e.currentTarget.hidden=true;setAttempt(attempt+1)}}/>
+  return <span className="emptyPic"><ImageIcon size={23}/>{attempt || asset.status==='broken' ?
+    '待补齐实拍图 · 图片暂不可用' : '待补齐实拍图（阶段 4 填入）'}</span>
+}
