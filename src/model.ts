@@ -75,11 +75,15 @@ export interface ShowSession {
   source: Source
 }
 export type RouteStop = { kind: 'place'; id: string } | { kind: 'show'; id: string }
+export interface Plan { id: string; name: string; stops: RouteStop[] }
+export interface ShowChoice { at: string; watch: boolean; lead: number }
 export interface UserState {
-  schemaVersion: 1
+  schemaVersion: 2
   scores: Record<string, Score>
   redemptions: Redemption[]
   notes: { placeId: string; at: string; text: string }[]
   draft: string
-  route: RouteStop[]
+  plans: Plan[]
+  activeId: string
+  shows: Record<string, ShowChoice>
 }

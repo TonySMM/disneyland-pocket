@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Image as ImageIcon, Maximize2, Plus, RotateCcw, Ro
 import type { Asset, Place, Score, Source, UserState } from './model'
 import { colors, levels, statusName } from './places'
 import { lands, passFor } from './trip'
+import { activePlan } from './planning'
 import { effective, used } from './Map'
 
 export function Reference({ source }: { source?: Source }) {
@@ -25,12 +26,14 @@ function Dialog({ close, children, label, fullscreen = false }: {
 }
 
 function Picture({ asset, label }: { asset: Asset; label: string }) {
-  const [failed, setFailed] = useState(false)
-  const src = asset.localPath ?? asset.sourceUrl
-  if (asset.status === 'verified' && src && !failed)
-    return <img src={src} alt={label} onError={()=>setFailed(true)}/>
-  return <span className="emptyPic"><ImageIcon size={23}/>{failed || asset.status === 'broken' ?
-    '图片失效 · 待重新核实' : '待补齐实拍图（阶段 4 填入）'}</span>
+  const [attempt,setAttempt]=useState(0)
+  const urls=[...new Set([asset.localPath,asset.sourceUrl].filter((url): url is string=>!!url))]
+  const src=urls[attempt]
+  if (asset.status==='verified' && src)
+    return <img key={src} src={src} alt={label} referrerPolicy="no-referrer"
+      onError={e=>{e.currentTarget.hidden=true;setAttempt(attempt+1)}}/>
+  return <span className="emptyPic"><ImageIcon size={23}/>{attempt || asset.status==='broken' ?
+    '待补齐实拍图 · 图片暂不可用' : '待补齐实拍图（阶段 4 填入）'}</span>
 }
 
 function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
@@ -42,6 +45,8 @@ function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
       <button key={item.id} aria-label={'放大'+label(i)} onClick={()=>setIndex(i)}>
         <b>{label(i)}</b><Maximize2 size={13}/><Picture asset={item} label={name + label(i)}/>
       </button>)}</div>
+    {assets.some(a=>a.sourceUrl) && <div className="sources">{assets.map((a,i)=>a.sourceUrl &&
+      <a key={a.id} className="ref" href={a.sourceUrl} target="_blank" rel="noreferrer">{label(i)} · {a.credit ?? '原始出处'} ↗</a>)}</div>}
     {asset && index !== null && <Dialog fullscreen label="图片预览" close={()=>setIndex(null)}>
       <div className="lightContent">
         <div className="row"><b>{name} · {label(index)}</b><button className="close" aria-label="关闭预览" onClick={()=>setIndex(null)}><X/></button></div>
@@ -60,7 +65,7 @@ export function Details({ p, state, change, close, toggleRoute }: {
 }) {
   const pass = passFor(p.id)
   const blocked = p.status === 'maintenance' || p.status === 'seasonal_closed'
-  const inRoute = state.route.some(s => s.kind === 'place' && s.id === p.id)
+  const inRoute = activePlan(state).stops.some(s => s.kind === 'place' && s.id === p.id)
   const score = effective(p, state)
   function setScore(value?: Score) {
     const scores = { ...state.scores }

@@ -50,8 +50,8 @@ function show(id: string, name: string, venue: string, leadMinutes: number, ref 
   return { id, name, date: trip.date, at: null, venue, leadMinutes, status: 'pending', source: ref }
 }
 export const sessions = [
-  show('parade', '米奇童话专列', '巡游路线沿线', 30),
-  show('winter', '迪士尼奇幻冬日巡游', '巡游路线沿线', 30, sources.winter),
+  show('parade', '米奇童话专列', '奇想花园附近的开放巡游路段', 30),
+  show('winter', '迪士尼奇幻冬日巡游', '奇想花园附近的开放巡游路段', 30, sources.winter),
   show('snow', '米奇的奇妙飞雪时刻', '米奇大街', 15, sources.winter),
   show('olaf', '“奇妙有你”欢庆团：雪宝的冬日温暖', '城堡舞台观赏区域', 20, sources.winter),
   show('tree', '米奇魔法圣诞树亮灯礼', '奇想花园', 20, sources.winter),

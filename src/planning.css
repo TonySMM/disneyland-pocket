@@ -1,0 +1,38 @@
+.legend{gap:7px;padding:9px 12px;justify-content:space-between}
+.legend .switch{margin:0;padding-inline:10px;min-height:41px}
+.legend .swatches{gap:2px}
+.legend .swatches span{width:21px}
+.linkToggle,.actions button,.fileLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#e7f1ff;color:#144f9f;min-height:42px;font-size:13px;border-radius:12px;padding:0 10px;font-weight:650}
+.linkToggle[aria-pressed=true],.fileLink{background:var(--blue);color:white}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;font-size:12px;color:#385778;background:#e5f0ff;border-radius:13px;padding:11px 12px}
+.summary b{font-size:15px;color:#104a97}
+.linkSummary{flex-shrink:0;background:white;padding:3px 10px 6px}
+.linkSummary .summary{padding:6px 10px}
+.linkSummary small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;margin-top:3px}
+.planTools,.actions,.timeRow{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.planTools button{font-size:12px;font-weight:550;color:#1557a1;min-height:44px}
+.planTools button:disabled{color:#516980}
+.actions>*{flex:1;min-width:0}
+.fileLink{width:100%;text-decoration:none}
+.fileLink[aria-disabled=true]{background:#e9eff6;color:#526680;pointer-events:none}
+.planPanel .fine:last-child{margin-bottom:0}
+main input:not([type]),main input[type=time],main select{display:block;width:100%;min-width:0;height:43px;border:1px solid #d2dfef;border-radius:12px;background-color:#fff;font-size:16px;color:#183e6b;padding:0 10px;box-sizing:border-box}
+.row>select{font-weight:650;max-width:calc(100% - 102px);text-overflow:ellipsis}
+.planPanel p,form p{overflow-wrap:anywhere}
+.stop>button:first-of-type{min-width:0}
+.stop>button:not(:first-of-type){width:39px}
+.watch{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:13px;flex-shrink:0;min-height:42px;cursor:pointer}
+.watch input{width:18px;height:18px;accent-color:var(--blue)}
+.timeRow{margin-top:11px;gap:12px}
+.timeRow label{font-size:12px;flex:1;min-width:0;color:var(--muted)}
+.timeRow select,.timeRow input{margin-top:4px}
+.timeRow input[type=time]{-webkit-appearance:none}
+.timeRow input::-webkit-date-and-time-value{text-align:left}
+.show{padding:7px 14px}
+.show .row:last-child{margin-top:5px}
+.show:has(input:checked){box-shadow:inset 0 0 0 1.5px #669ce4}
+.depart{font-size:14px;color:#1155ac}
+.conflicts small{color:#825521;margin-top:5px}
+.conflicts summary{cursor:pointer;font-weight:600}
+.offlineError{position:fixed;bottom:80px;left:8px;right:8px;background:#fff5de;color:#7a410a;padding:8px;border-radius:10px;pointer-events:none;z-index:6}
+@media(max-width:365px){.legend{gap:4px;padding-inline:7px}.legend .switch,.linkToggle{font-size:11px;padding-inline:7px}.legend .swatches span{width:17px}.summary{font-size:11px;padding-inline:7px}.summary b{font-size:12px}.planTools button{font-size:11px}.stop>button:not(:first-of-type){width:32px}}

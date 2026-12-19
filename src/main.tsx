@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BookOpen, CalendarDays, Camera, Castle, Check, ChevronDown, ChevronRight, ChevronUp,
-  Clock3, Gamepad2, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket, Trash2,
-  Armchair, RotateCcw, Plus, type LucideIcon } from 'lucide-react'
+import { BookOpen, CalendarDays, Camera, Castle, Check, ChevronRight,
+  Gamepad2, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket,
+  Armchair, RotateCcw, type LucideIcon } from 'lucide-react'
 import { byId, colors, levels, places, statusName } from './places'
-import { canRedeem, lands, sessions, sources, trip, validPasses } from './trip'
+import { canRedeem, lands, sources, trip, validPasses } from './trip'
 import { blank, formatTime, key, parseState, redeem } from './storage'
 import { ParkMap, effective, used } from './Map'
 import { Details, Reference } from './Details'
-import type { Place, RouteStop, UserState } from './model'
+import type { Place, UserState } from './model'
+import { Activities, RoutePage, Summary } from './PlanningPages'
+import { Backup } from './Backup'
+import { activePlan, allowed, toggle } from './planning'
 import './styles.css'
+import './planning.css'
 
 const tabs = ['地图', '优速通', '路线', '活动', '攻略'] as const
 type Tab = typeof tabs[number]
@@ -31,28 +35,36 @@ function App() {
   const [tab, select] = useState<Tab>('地图')
   const [list, setList] = useState(false)
   const [filter, setFilter] = useState(initialFilters)
+  const [linking,setLinking]=useState(false)
+  const [hint,setHint]=useState('')
+  const protectedData=useRef(init.protected)
   const [detail, open] = useState<Place>()
   const main = useRef<HTMLElement>(null)
   useEffect(()=>{ main.current?.scrollTo(0,0) },[tab, list])
   function change(next: UserState) {
     update(next)
-    if (init.protected) return
+    if (protectedData.current) return
     try { localStorage.setItem(key, JSON.stringify(next)); warn(false) }
     catch { warn(true) }
   }
-  function toggleStop(stop: RouteStop) {
-    const route = state.route.some(s => s.id===stop.id && s.kind===stop.kind) ?
-      state.route.filter(s => s.id!==stop.id || s.kind!==stop.kind) : [...state.route, stop]
-    change({ ...state, route })
+  function commit(next:UserState) {
+    try { localStorage.setItem(key,JSON.stringify(next)) }
+    catch { return false }
+    protectedData.current=false
+    update(next);warn(false)
+    return true
   }
-  function move(i: number, delta: number) {
-    const route = [...state.route]
-    const [stop] = route.splice(i,1)
-    route.splice(i+delta,0,stop)
-    change({ ...state, route })
+  function pick(p:Place) {
+    if (!linking) { open(p);return }
+    const stop={kind:'place' as const,id:p.id}
+    if (!allowed(stop)) { setHint(p.short+'暂停开放，先选其他项目吧');return }
+    const next=toggle(state,stop)
+    change(next)
+    const added=activePlan(next).stops.length>activePlan(state).stops.length
+    setHint(added ? '已加入 '+p.short+(p.id==='zoo'?' · 无快通 · 建议首冲':'') : '已移除 '+p.short)
   }
   function navigate(next: Tab) {
-    select(next)
+    select(next);setHint('');setLinking(false)
     if (next === '地图') setList(false)
   }
   const remaining = validPasses.length-state.redemptions.length
@@ -81,40 +93,13 @@ function App() {
       notes:[{placeId:'rapids',text:state.draft.trim(),at:new Date().toISOString()},...state.notes] })}>保存协商记录</button>
     {state.notes.map(n=><div className="panel note" key={n.at}><small>{formatTime(n.at)} · 上海时间</small><p>{n.text}</p></div>)}
   </>
-  const routePage = <>
-    <div className="row"><h2>我的路线 · {state.route.length} 站</h2><button className="quiet" onClick={()=>navigate('地图')}><MapIcon size={17}/>看连线</button></div>
-    <p className="fine">在项目详情或活动页加入行程，上下调整顺序。地图只连接地点，连线不代表实际步道。</p>
-    {!state.route.length && <div className="panel empty"><Route size={40}/><h3>从热力追踪开始？</h3>
-      <p>这项不含快通，入园后可优先考虑。</p>
-      <button className="primary" onClick={()=>toggleStop({kind:'place',id:'zoo'})}><Plus size={17}/>设为第一站</button></div>}
-    {state.route.map((stop,i)=>{
-      const p = stop.kind==='place' ? byId.get(stop.id) : undefined
-      const show = sessions.find(s=>s.id===stop.id)
-      return <div className="panel stop" key={stop.kind+stop.id}>
-        <b className="num">{i+1}</b>
-        <button className="grow text-left" onClick={()=>p ? open(p) : navigate('活动')}><b>{p?.name ?? show?.name}</b>
-          <small>{p ? lands[p.land]+(canRedeem(p.id)?used(p,state)?' · 已核销':' · 优速通':p.id==='zoo'?' · 无快通首冲':'') : '待核时间 · 建议提前 '+show?.leadMinutes+' 分钟'}</small></button>
-        <button disabled={!i} aria-label="上移" onClick={()=>move(i,-1)}><ChevronUp size={18}/></button>
-        <button disabled={i===state.route.length-1} aria-label="下移" onClick={()=>move(i,1)}><ChevronDown size={18}/></button>
-        <button aria-label="移除" onClick={()=>toggleStop(stop)}><Trash2 size={16}/></button>
-      </div>
-    })}
-    <button className="quiet" onClick={()=>{setList(true); select('地图')}}><Plus size={17}/>从列表添加项目</button>
-  </>
-  const activities = <>
-    <h2>12 月 23 日 · 周三</h2>
-    <p className="notice">请以当日官方 App 实时场次为准。冬日烟花可能调整或取消，周年尾声与幻影秀请一并核对。</p>
-    <p className="fine">下面是候选活动，按主题排列。提前量为个人占位建议，未包含步行时间。</p>
-    {sessions.map(s=>{
-      const added = state.route.some(v=>v.kind==='show' && v.id===s.id)
-      return <section key={s.id} className="panel show">
-        <div className="row"><b>{s.name}</b><button aria-pressed={added} className="quiet shrink-0" onClick={()=>toggleStop({kind:'show',id:s.id})}>{added?<Check size={16}/>:<Plus size={16}/>}{added?'已加入':'路线'}</button></div>
-        <p>{s.venue} · 建议提前 {s.leadMinutes} 分钟</p><small className="flex items-center gap-1"><Clock3 size={13}/>{s.at ?? '待按官方 App 当日日历核对'}</small>
-      </section>
-    })}<Reference source={sources.shows}/><Reference source={sources.winter}/>
-  </>
+  const routePage = <RoutePage state={state} change={change} open={open}
+    map={()=>{navigate('地图');setLinking(true)}} list={()=>{navigate('地图');setList(true)}}
+    shows={()=>navigate('活动')}/>
+  const activities = <Activities state={state} change={change}/>
   const guides = <>
     <h2>行前与现场清单</h2>
+    <Backup state={state} commit={commit}/>
     {[
       ['入园与快通', '33VIP 包含免排队入园，具体入口、集合与核销方式请向购票方确认。不要据此推断可以提前入园。热力追踪不在套餐内。'],
       ['买玩偶前先看规则', '官方 App 没有可依赖的常态“首次入园选区域抽奖打折买娃娃”福利。特选商品抽签通常是购买资格，优惠中心和套票券另有门槛。节庆活动需看当期公告，热门达菲款不预设有折扣，年卡优惠另看适用范围。'],
@@ -130,6 +115,10 @@ function App() {
     <div className="filters">{filters.map(([id,label,Icon])=>
       <button key={id} title={id==='passes'?'显示或隐藏优速通角标':label} aria-pressed={filter[id]}
         onClick={()=>setFilter({...filter,[id]:!filter[id]})}><Icon size={13} strokeWidth={2.3}/>{label}</button>)}</div>
+    {linking && !list && <div className="linkSummary">
+      <Summary state={state}/>
+      <small role="status">{hint || activePlan(state).name+' · 点选加站，再点移除'} · 园区方位估算</small>
+    </div>}
     {list ? <main className="list" ref={main}>
       <div className="row"><b>{visible.length} 个地点</b><button className="quiet" onClick={()=>change({...state,scores:{}})}><RotateCcw size={14}/>全部恢复默认分</button></div>
       {visible.map(p=>{
@@ -144,8 +133,10 @@ function App() {
         </button>
       })}
       {!visible.length && <p>当前没有符合条件的地点，请调整筛选。</p>}
-    </main> : <ParkMap visible={visible} open={open} passes={filter.passes} reveal={filter.high} state={state}/>}
-    <div className="legend"><b>想玩程度</b><div className="swatches">{levels.map(n=><span key={n} style={{background:colors[n],color:n<3?'#14375f':'white'}}>{n}</span>)}</div>
+    </main> : <ParkMap visible={visible} open={pick} linking={linking} passes={filter.passes} reveal={filter.high} state={state}/>}
+    <div className="legend">
+      {!list && <button className="linkToggle" aria-pressed={linking} onClick={()=>{setLinking(!linking);setHint('')}}><Route size={16}/>{linking?'结束连线':'连线模式'}</button>}
+      <b>{list?'想玩程度':'评分'}</b><div className="swatches">{levels.map(n=><span key={n} style={{background:colors[n],color:n<3?'#14375f':'white'}}>{n}</span>)}</div>
       <button className="switch" onClick={()=>setList(!list)}>{list?<MapIcon size={16}/>:<List size={17}/>}{list?'地图':'列表'} · {visible.filter(p=>p.kind==='ride').length}</button>
     </div>
   </>
@@ -164,11 +155,19 @@ function App() {
       return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>navigate(name)}><Icon size={22} strokeWidth={tab===name?2.5:1.9}/>{name}</button>
     })}</nav>
     {detail && <Details p={detail} state={state} close={()=>open(undefined)} change={change}
-      toggleRoute={()=>toggleStop({ kind:'place',id:detail.id })}/>}
+      toggleRoute={()=>change(toggle(state,{ kind:'place',id:detail.id }))}/>}
   </div>
 }
 function FlagIcon({kind}:{kind:Place['kind']}) {
   const Icon: LucideIcon = kind==='rest'?Armchair:kind==='game'?Gamepad2:Camera
   return <Icon size={16}/>
+}
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(()=> {
+    const notice=document.createElement('p')
+    notice.className='offlineError'
+    notice.textContent='离线准备失败，请联网刷新后再试。'
+    document.body.appendChild(notice)
+  })
 }
 createRoot(document.getElementById('root')!).render(<App/>)

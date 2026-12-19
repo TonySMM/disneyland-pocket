@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Armchair, Camera, Check, Crosshair, FerrisWheel, Gamepad2, Minus, Plus, Ticket, Wrench,
   Rocket, Ship, Castle, CarFront, TreePine, Orbit, Mountain, Waves, Plane, Rabbit, Crosshair as Target,
   Wind, Star, Flag } from 'lucide-react'
+import { activePlan } from './planning'
 import { Artwork } from './Artwork'
 import { byId, colors, overview } from './places'
 import { canRedeem } from './trip'
@@ -24,8 +25,9 @@ interface Props {
   open: (p: Place) => void
   passes: boolean
   reveal: boolean
+  linking: boolean
 }
-export function ParkMap({ visible, state, open, passes, reveal }: Props) {
+export function ParkMap({ visible, state, open, passes, reveal, linking }: Props) {
   const area = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 393, h: 540 })
   const [view, setView] = useState<View>(initial)
@@ -85,11 +87,12 @@ export function ParkMap({ visible, state, open, passes, reveal }: Props) {
       last.current = null
     } else last.current = { ...p, t }
   }
-  const route = state.route.flatMap((stop, i) => {
+  const route = activePlan(state).stops.flatMap((stop, i) => {
     const p = stop.kind === 'place' && byId.get(stop.id)
     return p ? [{ ...p, index: i+1 }] : []
   })
-  const pins = visible.filter(p => p.kind !== 'ride' || overview.has(p.id) || view.scale >= 1.65 ||
+  const selected = route.filter(p=>!visible.some(v=>v.id===p.id))
+  const pins = [...visible,...selected].filter(p => p.kind !== 'ride' || overview.has(p.id) || view.scale >= 1.65 ||
     route.some(r => r.id === p.id) || reveal || state.scores[p.id] !== undefined)
   return <div className="mapBox" ref={area}>
     <div className="gestures" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
@@ -101,6 +104,11 @@ export function ParkMap({ visible, state, open, passes, reveal }: Props) {
           {['#fff','#e74368'].map((color,i)=><polyline key={color} fill="none" stroke={color} strokeWidth={i?3:6}
             strokeLinejoin="round" strokeDasharray={i?'7 4':undefined} vectorEffect="non-scaling-stroke"
             points={route.map(p => p.x+','+p.y).join(' ')}/>)}
+          {route.slice(1).map((p,i)=>{
+            const a=route[i], angle=Math.atan2(p.y-a.y,p.x-a.x)*180/Math.PI
+            return <path key={p.id} d="M-7 -6L7 0L-7 6L-4 0Z" fill="#db335c" stroke="#fff" strokeWidth={1.2}
+              transform={`translate(${(p.x+a.x)/2} ${(p.y+a.y)/2}) rotate(${angle}) scale(${1/scale})`}/>
+          })}
         </svg>}
         {pins.map(p => {
           const score = effective(p, state), done = used(p, state)
@@ -109,7 +117,7 @@ export function ParkMap({ visible, state, open, passes, reveal }: Props) {
           const compact = !main && p.kind === 'ride' && view.scale < 3.3
           const Icon = maintenance ? Wrench : icons[p.kind] ?? icons[p.id] ?? Flag
           const stop = route.find(r => r.id === p.id)
-          return <button key={p.id} aria-label={p.name} data-place={p.id} data-score={score}
+          return <button key={p.id} aria-label={p.id==='zoo' ? p.name+' · 无快通 · 建议首冲' : p.name} aria-pressed={linking?!!stop:undefined} data-place={p.id} data-score={score}
             className={`pin ${p.kind} ${compact ? 'compact' : ''} ${done?'done':''} ${stop?'inRoute':''}`}
             style={{ left: p.x*scale, top: p.y*scale }}
             onClick={() => open(p)}>
