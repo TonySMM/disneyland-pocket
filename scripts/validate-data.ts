@@ -110,6 +110,10 @@ assert.equal(new Set(allRide.map(a=>a.localPath)).size,124)
 assert.equal(new Set(allRide.map(a=>a.sourceUrl)).size,124)
 assert.equal(allRide.filter(a=>a.promo).length,18)
 for (const a of allRide) if (a.license?.includes('ND')) assert.ok(!report.images.find(v=>v.localPath===a.localPath)?.rotate)
+for (const r of rides) {
+  assert.equal(r.poseSamples.length,3)
+  assert.ok(r.poseSamples.every(a=>a.status==='pending' && !a.localPath && !a.sourceUrl),r.id)
+}
 console.log('满配通过 · 124 / 124 图位离线可用 · 官方宣传图',allRide.filter(a=>a.promo).length,'张 · CC BY-ND',allRide.filter(a=>a.license?.includes('ND')).length,'张未旋转裁切')
 assert.equal(report.totalBytes,report.images.reduce((sum,a)=>sum+a.bytes,0))
 for (const a of report.images) {

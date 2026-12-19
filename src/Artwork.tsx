@@ -311,8 +311,8 @@ export const Artwork = memo(function Artwork() {
     {/* 冬日雪粒 */}
     <g fill="#FFFFFF">{snow.map(([x, y, r], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={r.toFixed(2)} opacity=".85"/>)}</g>
 
-    {/* 罗盘 */}
-    <g transform="translate(28 498)">
+    {/* 罗盘：放在园区外右下角空白，避开左下角说明胶囊 */}
+    <g id="compass" transform="translate(382 516)">
       <circle r="11" fill="#FFFBF3" stroke="#C9A55A" strokeWidth=".8"/>
       <path d="M0 -9L2.2 0L0 9L-2.2 0Z" fill="#16264F"/><path d="M0 -9L2.2 0H-2.2Z" fill="#C9A55A"/>
       <text y="-13" textAnchor="middle" fontSize="6" fontWeight="700" fill="#8C6A24" fontFamily='"Cormorant Garamond",serif'>N</text>

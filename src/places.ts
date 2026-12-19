@@ -67,6 +67,8 @@ function ride(id: string, name: string, short: string, land: Land, x: number, y:
       const a = raw?.assets[i]
       return toAsset(id, i, a?.status === 'verified' ? a : fillFor(id, i ? 'sample' + i : 'subject') ?? a)
     }),
+    // 拍法样例槽：主人之后发来美图时，把 localPath / sourceUrl / credit / license 填进来并把 status 改为 verified
+    poseSamples: [1, 2, 3].map(n => ({ id: id + '-pose-' + n, role: 'sample' as const, localPath: null, sourceUrl: null, status: 'pending' as const })),
     tips: withPlaybook(id, raw ? raw.tips : topics.map(topic => ({ topic, status: 'pending' }))),
   }
 }
@@ -175,7 +177,7 @@ export const extras: Extra[] = ([
   { id: 'entry-photo', name: '入园处 10 周年玲娜贝儿打卡', short: '入口打卡', land: 'avenue', x: 228, y: 494,
     kind: 'photo', source: media('官网娱乐目录（英文）', 'https://www.shanghaidisneyresort.com/en/entertainment/'), status: 'unverified', limited: '10 周年',
     note: '官网列表有 Celebrate the 10th Birthday with LinaBell at the Entry Portal，场次待核。入园后先拍，早上人少。' },
-  { id: 'town-photo', name: '迪士尼小镇 10 周年地标圣诞树（园外）', short: '小镇圣诞树', land: 'avenue', x: 108, y: 522,
+  { id: 'town-photo', name: '迪士尼小镇 10 周年地标圣诞树（园外）', short: '小镇圣诞树', land: 'avenue', x: 62, y: 468,
     kind: 'photo', source: media('搜狐 · 2026 上海圣诞活动汇总', 'https://www.sohu.com/a/1109789246_391486'), status: 'unverified', limited: '冬日季 · 园外',
     note: '离园顺路拍：打卡 12.1–2027.1.3。亮灯礼与集市只在周五至周日及 12.24、12.31 举行——12.23 周三不举行，别专程等。' },
 ] satisfies Extra[]).map(withPhoto)

@@ -1,6 +1,7 @@
 import { PhotoArtwork, photoKind } from './Artwork'
+import { CardStack, PoseSlots, useSwipe } from './CardStack'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, Check, Maximize2, Plus, RotateCcw, Route, X } from 'lucide-react'
+import { ArrowUpRight, Check, Plus, RotateCcw, Route, X } from 'lucide-react'
 import type { Asset, Place, Score, Source, UserState } from './model'
 import { levels, statusName } from './places'
 import { Name, scoreName, scoreRamp } from './theme'
@@ -34,29 +35,31 @@ function Credit({asset:a}:{asset:Asset}) {
   </span>
 }
 
+// 项目本体 = 现场实景折叠卡片栈（原 subject + sample1–3 四张本地真图都在这里）；灯箱内同样右划下一张、左划上一张。
 function Gallery({ assets, name }: { assets: Asset[]; name: string }) {
   const [index, setIndex] = useState<number | null>(null)
-  const label = (i: number) => i ? '拍法样例 ' + i : '项目本体'
+  const label = (i: number) => '现场实景 ' + (i + 1)
   const asset = index !== null ? assets[index] : undefined
+  const step = (d: number) => setIndex(i => i === null ? i : (i + d + assets.length) % assets.length)
+  const swipe = useSwipe(() => step(1), () => step(-1))
   return <>
-    <div className="gallery">{assets.map((item,i)=>
-      <button key={item.id} aria-label={'放大'+label(i)} onClick={()=>setIndex(i)}>
-        <b>{label(i)}</b><Maximize2 size={13}/><PhotoArtwork asset={item} label={name + label(i)} small={i>0}/>
-        {photoKind(item) && <i className={'kindTag'+(item.license?.startsWith('©')?' official':'')}>{photoKind(item)}</i>}
-      </button>)}</div>
+    <CardStack assets={assets} name={name} open={setIndex}/>
     {assets.some(a=>a.sourceUrl) && <details className="photoSources">
       <summary>图片出处与许可 · 个人离线参考</summary>
-      {assets.map((a,i)=>a.sourceUrl && <p key={a.id}>{label(i)} · <Credit asset={a}/></p>)}
-      <p>照片已压缩适配屏幕，部分调整了方向。点作者可查看来源页。</p>
+      {assets.map((a,i)=>a.sourceUrl && <p key={a.id}>{label(i)} · {photoKind(a)} · <Credit asset={a}/></p>)}
+      <p>照片已压缩适配屏幕，部分调整了方向；CC BY-ND 图仅等比缩放、不裁切。点作者可查看来源页。</p>
     </details>}
     {asset && index !== null && <Dialog fullscreen label="图片预览" close={()=>setIndex(null)}>
       <div className="lightContent">
         <div className="row"><b>{name} · {label(index)}</b><button className="close" aria-label="关闭预览" onClick={()=>setIndex(null)}><X/></button></div>
-        <PhotoArtwork key={asset.id} asset={asset} label={name + label(index)}/>
+        <div className="lightStage" {...(assets.length>1 ? swipe.handlers : {})}
+          style={{ transform: `translate3d(${swipe.dx}px,0,0)`, transition: swipe.dragging ? 'none' : undefined }}>
+          <PhotoArtwork key={asset.id} asset={asset} label={name + label(index)}/>
+        </div>
         <p>{asset.composition ?? '机位、构图与光线待核实'}</p>
         <Credit asset={asset}/>{photoKind(asset) && <small className="kindLine">{photoKind(asset)}{asset.license?.includes('ND')?' · 禁止演绎，原图等比显示':''}</small>}
-        {assets.length>1 && <div className="row"><button onClick={()=>setIndex((index+assets.length-1)%assets.length)}>上一张</button>
-          {index+1} / {assets.length}<button onClick={()=>setIndex((index+1)%assets.length)}>下一张</button></div>}
+        {assets.length>1 && <div className="row"><button onClick={()=>step(-1)}>上一张</button>
+          {index+1} / {assets.length}<button onClick={()=>step(1)}>下一张</button></div>}
       </div>
     </Dialog>}
   </>
@@ -100,13 +103,16 @@ export function Details({ p, state, change, close, toggleRoute }: {
       </div>
     </>}
     {p.kind !== 'ride' && p.assets?.length && <><h3>{p.kind==='photo'?'机位实拍参考':'现场实拍'} <small>点图放大</small></h3>
-      <Gallery assets={p.assets} name={p.short}/></>}
+      <Gallery assets={p.assets.filter(a=>a.status==='verified')} name={p.short}/></>}
     {p.kind === 'game' && <p className="notice">{p.source?'官网有条目':'待核实'} · 额外付费 · {p.prize}</p>}
     {p.note && <p className="notice">{p.note}</p>}
     <button className="primary" disabled={blocked} aria-pressed={inRoute} onClick={toggleRoute}><Route size={18}/>
       {blocked ? '停运期间不可加入路线' : inRoute ? '已加入路线 · 点击移除' : '加入我的路线'}{!inRoute && !blocked && <Plus size={16}/>}</button>
     {p.kind === 'ride' && <>
-      <h3>现场取景参考 <small>1 本体 + 3 拍法 · 点图放大</small></h3><Gallery assets={p.assets} name={p.short}/>
+      <h3>项目本体 · 现场实景 <small>右划下一张 · 轻点放大</small></h3>
+      <Gallery assets={p.assets.filter(a=>a.status==='verified')} name={p.short}/>
+      <h3>拍法样例 <small>待主人整理 · 先留空</small></h3>
+      <PoseSlots slots={p.poseSamples}/>
       <h3>现场实用攻略</h3>
       <p className="fine">{p.setting?'游记只代表当次体验。分流、座次请听现场安排。':
         '小红书 / 抖音笔记需登录无法直接引用；每条按出处标注：● 已核实 · ◐ 部分核实 · ○ 待现场确认。'}</p>

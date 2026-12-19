@@ -182,4 +182,16 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     document.body.appendChild(notice)
   })
 }
+// iOS 主屏幕独立模式 + 半透明状态栏时，WebKit 的 100vh/100dvh 会少算状态栏高度（≈59pt），
+// 整个 App 提前结束、底部露出一条空白。仅在 iOS standalone 下按整块屏幕高度修正。
+function fitHeight() {
+  const root = document.documentElement.style
+  if ((navigator as Navigator & { standalone?: boolean }).standalone !== true) { root.removeProperty('--app-h'); return }
+  const portrait = innerHeight >= innerWidth
+  const full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)
+  root.setProperty('--app-h', Math.max(innerHeight, full) + 'px')
+}
+fitHeight()
+addEventListener('resize', fitHeight)
+addEventListener('orientationchange', fitHeight)
 createRoot(document.getElementById('root')!).render(<App/>)
