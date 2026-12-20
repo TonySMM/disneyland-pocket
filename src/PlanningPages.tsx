@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, Check, ChevronRight, Clock3, Map as MapIcon, Plus, Route, RotateCcw, RotateCw, Trash2, X, Copy, Theater } from 'lucide-react'
-import { activePlan, departure, officialId, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from './planning'
+import { activePlan, addPlinko, departure, needsPlinko, officialId, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from './planning'
 import { canRedeem, lands, sessions, sources, showById, trip } from './trip'
 import { byId } from './places'
 import type { FireworkSpot, MapPoint, ShowSession, ShowChoice, UserState } from './model'
@@ -55,6 +55,8 @@ export function RoutePage({state,change,map,list,open,shows}:Props & {
     <div className="hours"><b>12.23 · {trip.hours.open}–{trip.hours.close}</b><small>{trip.hours.source}</small></div>
     {state.activeId===officialId && !stops.some(s=>s.id==='peter') && <div className="notice peterNote">33VIP 的「小飞侠天空奇遇」快通未在这 19 项内，可顺路插到梦幻世界
       <button onClick={()=>open(byId.get('peter')!)}>查看项目 ›</button></div>}
+    {needsPlinko(state) && <div className="notice plinkoNote"><span><b>派对恐龙对对乐</b> 就在钓钓乐旁边 · 约 35 元/次</span>
+      <button onClick={()=>{change(addPlinko(state));setMessage('已把「派对恐龙对对乐」插在钓钓乐后面。')}}><Plus size={15}/>顺路加上「派对恐龙对对乐」</button></div>}
     <div className="planTools">
       <button onClick={()=>{edit('new');setTitle('');setMessage('')}}><Plus size={14}/>新建方案</button>
       <button onClick={()=>{edit('copy');setTitle(name.slice(0,20)+' 副本');setMessage('')}}><Copy size={14}/>复制</button>

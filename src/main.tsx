@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BookOpen, CalendarDays, Camera, Check, ChevronRight,
+import { BookOpen, CalendarDays, Camera, Check, ChevronRight, Images,
   Gamepad2, Theater, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket,
   Armchair, RotateCcw, Sparkles, type LucideIcon } from 'lucide-react'
 import { byId, levels, places, statusName } from './places'
@@ -13,6 +13,7 @@ import type { MapPoint, UserState } from './model'
 import { Activities, FireworkDetails, RoutePage, ShowDetails, Summary } from './PlanningPages'
 import { fireworks } from './fireworks'
 import { eggs } from './pointers'
+import { PosesPage } from './Poses'
 import { Backup } from './Backup'
 import { GuideChecklist } from './GuideChecklist'
 import { QuickCard } from './QuickCard'
@@ -21,9 +22,10 @@ import './styles.css'
 import './planning.css'
 import './disney-theme.css'
 
-const tabs = ['地图', '优速通', '路线', '活动', '攻略'] as const
+// 第 5 个 Tab：默认「姿势模板」，原攻略内容全部收进「攻略清单」分段
+const tabs = ['地图', '优速通', '路线', '活动', '拍照'] as const
 type Tab = typeof tabs[number]
-const tabIcons = [MapIcon, Ticket, Route, CalendarDays, BookOpen]
+const tabIcons = [MapIcon, Ticket, Route, CalendarDays, Camera]
 const filters = [
   ['show', '活动', Theater], ['firework', '烟花位', Sparkles], ['rest', '休息区', Armchair], ['game', '付费互动', Gamepad2], ['passes', '优速通', Ticket],
   ['photo', '全园机位', Camera], ['high', '仅高分', Star],
@@ -44,6 +46,7 @@ function App() {
   const [filter, setFilter] = useState(initialFilters)
   const [category,setCategory]=useState('')
   const [linking,setLinking]=useState(false)
+  const [photoView,setPhotoView]=useState<'poses'|'guide'>('poses')
   const [hint,setHint]=useState('')
   const protectedData=useRef(init.protected)
   const [detail, open] = useState<MapPoint>()
@@ -175,14 +178,20 @@ function App() {
   </>
   return <div className="app" data-tab={tab}>
     <header><div className="logo" aria-hidden="true"><b>10</b><small>WINTER</small><Snowflake size={10}/></div>
-      <div className="grow title"><h1>{tab==='地图'?'上海迪士尼 · 冬日导览':tab}</h1><small>10 周年 · {trip.date.slice(5).replace('-', '.')} {trip.weekday} · 奇幻冬日季</small></div>
+      <div className="grow title"><h1>{tab==='地图'?'上海迪士尼 · 冬日导览':tab==='拍照'?(photoView==='poses'?'拍照姿势模板':'攻略清单'):tab}</h1><small>10 周年 · {trip.date.slice(5).replace('-', '.')} {trip.weekday} · 奇幻冬日季</small></div>
       <button className="wallet" onClick={()=>navigate(tab==='优速通'?'地图':'优速通')}>
         {tab==='优速通'?<><MapIcon size={17}/>地图</>:<><Ticket size={16}/>剩余 <b>{remaining}</b> 张</>}</button>
       <span className="flakes" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i}/>)}</span>
     </header>
     {warning && <div role="alert" className="notice">存档无法读取或保存。本次修改仅暂存于当前页面。</div>}
     {tab==='地图' ? mapPage : <main ref={main} className="content">
-      {tab==='优速通'?passesPage:tab==='路线'?routePage:tab==='活动'?activities:guides}
+      {tab==='优速通'?passesPage:tab==='路线'?routePage:tab==='活动'?activities:<>
+        <div className="segCtl photoSeg" role="tablist" aria-label="拍照与攻略">
+          <button role="tab" aria-selected={photoView==='poses'} onClick={()=>{setPhotoView('poses');main.current?.scrollTo(0,0)}}><Images size={15}/>姿势模板</button>
+          <button role="tab" aria-selected={photoView==='guide'} onClick={()=>{setPhotoView('guide');main.current?.scrollTo(0,0)}}><BookOpen size={15}/>攻略清单</button>
+        </div>
+        {photoView==='poses' ? <PosesPage/> : guides}
+      </>}
     </main>}
     <nav>{tabs.map((name,i)=>{
       const Icon = tabIcons[i]

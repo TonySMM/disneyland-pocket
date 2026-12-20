@@ -218,12 +218,6 @@
 .lightStage img{max-height:100%;object-fit:contain;pointer-events:none}
 
 /* 拍法样例 1–3：奶油虚线空槽，等主人整理美图 */
-.poseSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.poseSlot{aspect-ratio:3/4;border:1.5px dashed var(--gold-400);border-radius:var(--r-sm);background:var(--paper-50) radial-gradient(circle at 50% 0,var(--gold-200),transparent 70%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px;text-align:center}
-.poseSlot b{font-family:var(--serif);font-size:13px;color:var(--royal-800)}
-.poseSlot span{font-size:11px;color:var(--gold-700);font-weight:650}
-.poseSlot small{font-size:10px;line-height:1.45;color:var(--ink-600)}
 
 /* 真机 Safari 带底部地址栏时可视高度只有 ~660–720px：压缩地图页四周的栏位，把高度让给地图 */
 @media (max-height: 760px) {
@@ -294,3 +288,51 @@
 .fwFacts .tag{background:#561743;color:#FBE7B0}
 .fwShow{width:100%;justify-content:center;margin-top:8px}
 .fwFacts li b{white-space:nowrap}
+
+/* ============ 阶段 11 · 拍照 Tab：姿势模板 / 攻略清单 ============ */
+.segCtl{display:flex;padding:3px;gap:3px;background:var(--paper-200);border:1px solid var(--gold-300);border-radius:999px;box-shadow:inset 0 1px 2px rgba(60,42,20,.08)}
+.segCtl button{flex:1;min-height:38px;border-radius:999px;gap:5px;font-size:13.5px;font-weight:650;color:var(--ink-600);white-space:nowrap}
+.segCtl button[aria-selected=true],.segCtl button[aria-pressed=true]{background:var(--royal-800);color:var(--paper-50);box-shadow:0 0 0 1px var(--gold-500),0 2px 6px rgba(15,27,61,.22)}
+.segCtl button[aria-selected=true] svg,.segCtl button[aria-pressed=true] svg{color:var(--gold-300)}
+.photoSeg{margin-bottom:12px}
+.segCtl.small{flex-shrink:0;padding:2px}
+.segCtl.small button{min-height:32px;font-size:11.5px;padding:0 9px;gap:3px}
+.poses{padding-bottom:112px}
+.poseBar{margin-bottom:10px;gap:8px}
+.poseBar .fine{margin:0;font-size:11.5px;line-height:1.45}
+.poseGrid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.poses[data-cols="2"] .poseGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.poseCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;padding:6px 6px 0;background:var(--paper-50);border:1px solid var(--gold-300);border-radius:var(--r-md);
+  box-shadow:var(--sh-2),inset 0 0 0 3px var(--paper-50),inset 0 0 0 3.6px var(--gold-200);text-align:left}
+.poseCard img{display:block;width:100%;height:auto;border-radius:calc(var(--r-md) - 5px);background:var(--paper-200)}
+.poseCap{display:flex;align-items:baseline;gap:7px;padding:8px 4px 9px;color:var(--royal-800)}
+.poseCap b{font-family:var(--latin);font-size:17px;font-weight:700;color:var(--royal-800);letter-spacing:.02em}
+.poseCap i{font-style:normal;font-size:11px;font-weight:700;color:var(--gold-700);background:var(--paper-200);border:1px solid var(--gold-300);border-radius:999px;padding:0 7px;line-height:18px}
+.poseCap small{font-size:11.5px;color:var(--ink-600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.poses[data-cols="2"] .poseCap{flex-wrap:wrap;gap:4px 6px;padding:6px 2px 7px}
+.poses[data-cols="2"] .poseCap b{font-size:14px}
+.poses[data-cols="2"] .poseCap small{flex-basis:100%;font-size:10.5px}
+.poseCard:active{transform:none}
+
+.poseViewer{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--paper-50);overflow:hidden}
+.poseViewer::backdrop{background:rgba(11,20,48,calc(.96 * var(--fade,1)))}
+.poseViewer:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 0,#1A2B5C,#0B1430 70%);opacity:var(--fade,1)}
+.poseViewer[open]{display:flex;flex-direction:column}
+.pvTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
+.pvTop b{font-family:var(--latin);font-size:19px;color:var(--gold-300);display:flex;align-items:baseline;gap:8px;min-width:0}
+.pvTop small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ice-100);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvTop .close{background:rgba(255,251,243,.12);color:var(--paper-50);width:44px;height:44px;border-radius:50%;flex-shrink:0}
+.pvStage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.pvStage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;will-change:transform;-webkit-user-drag:none;pointer-events:none;transform-origin:50% 50%}
+.pvBottom{display:flex;align-items:center;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.pvBottom>button{width:44px;height:44px;border-radius:50%;color:var(--gold-300);background:rgba(255,251,243,.08);flex-shrink:0}
+.pvBottom .dots{flex:1;display:flex;justify-content:center;gap:2px;min-width:0}
+.pvBottom .dots button{width:16px;height:32px;display:grid;place-items:center}
+.pvBottom .dots button:after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(230,205,142,.35)}
+.pvBottom .dots button[aria-pressed=true]:after{background:var(--gold-300);width:14px;border-radius:4px}
+.pvZoom{display:flex;gap:2px;background:rgba(255,251,243,.1);border:1px solid rgba(201,165,90,.45);border-radius:999px;padding:2px;flex-shrink:0}
+.pvZoom button{width:36px;height:36px;border-radius:50%;color:var(--paper-50);font-family:var(--latin);font-weight:700;font-size:14px}
+.pvZoom button:disabled{opacity:.35}
+.pvZoom .one{color:var(--gold-300)}
+.plinkoNote{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:9px 12px;margin:7px 0;font-size:12.5px;border-color:var(--amber-500);background:var(--amber-100);color:#5A3B0C}
+.plinkoNote button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--amber-500);color:#3B2A12;font-weight:750;gap:4px}

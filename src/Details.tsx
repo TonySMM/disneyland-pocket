@@ -1,5 +1,5 @@
 import { PhotoArtwork, photoKind } from './Artwork'
-import { CardStack, PoseSlots, useSwipe } from './CardStack'
+import { CardStack, useSwipe } from './CardStack'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Plus, RotateCcw, Route, X } from 'lucide-react'
 import type { Asset, Place, Score, Source, UserState } from './model'
@@ -130,8 +130,6 @@ export function Details({ p, state, change, close, toggleRoute }: {
     {p.kind === 'ride' && <>
       <h3>项目本体 · 现场实景 <small>右划下一张 · 轻点放大</small></h3>
       <Gallery assets={p.assets.filter(a=>a.status==='verified')} name={p.short}/>
-      <h3>拍法样例 <small>待主人整理 · 先留空</small></h3>
-      <PoseSlots slots={p.poseSamples}/>
     </>}
     <div className="sources"><Reference source={p.source}/>{p.kind==='ride' && <Reference source={p.scoreSource}/>}</div>
   </article></Dialog>

@@ -3,13 +3,26 @@ import { byId } from './places'
 import { canRedeem, sessions, showById } from './trip'
 
 export const officialId = 'official-19'
-export const officialName = '官方 19 项行程'
+// id 沿用 official-19：旧存档里的同名方案原样保留，不覆盖用户改过的路线；全新用户默认 20 站（含派对恐龙对对乐）
+export const officialName = '官方行程 · 含对对乐 (20 项)'
 export function officialPlan(name = officialName): Plan {
-  const ids = ['zoo','pooh','honey','mine','frozen','woody','rex','slinky','hamm','tron','buzz',
+  const ids = ['zoo','pooh','honey','mine','frozen','woody','rex','slinky','hamm','plinko','tron','buzz',
     'mickey-book','linabell','ropes','soaring','stunt','pirates','grotto','carousel']
   return { id: officialId, name, stops: ids.map(id => ({ kind: showById.has(id) ? 'show' : 'place', id })) }
 }
 export const activePlan = (state: UserState) => state.plans.find(p=>p.id===state.activeId)!
+/** 旧存档的路线还没有对对乐：在当前方案的「火腿金币钓钓乐」后面顺路插入（没有钓钓乐就排到末尾），其余站点与数据不动 */
+export function needsPlinko(state: UserState) {
+  const { id, stops } = activePlan(state)
+  return !stops.some(s=>s.kind==='place' && s.id==='plinko') && (id===officialId || stops.some(s=>s.kind==='place' && s.id==='hamm'))
+}
+export function addPlinko(state: UserState): UserState {
+  if (!needsPlinko(state)) return state
+  const { stops } = activePlan(state)
+  const at = stops.findIndex(s=>s.kind==='place' && s.id==='hamm')
+  const stop: RouteStop = { kind:'place', id:'plinko' }
+  return withStops(state, at<0 ? [...stops, stop] : [...stops.slice(0,at+1), stop, ...stops.slice(at+1)])
+}
 export function withStops(state: UserState, stops: RouteStop[]): UserState {
   return { ...state, plans: state.plans.map(p=>p.id===state.activeId?{ ...p, stops }:p) }
 }

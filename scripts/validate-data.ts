@@ -1,11 +1,11 @@
 import points from '../data-research/geo-points.json'
 import layout from '../data-research/geo-layout.json'
 import { gatePoint, geoFor, pixelsPerMetre, project } from '../src/geo'
-import { allowed, activePlan, departure, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from '../src/planning'
+import { addPlinko, allowed, activePlan, departure, needsPlinko, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from '../src/planning'
 import { backup, restore } from '../src/storage'
 import { calendar, fold } from '../src/calendar'
 import assert from 'node:assert/strict'
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import sharp from 'sharp'
 import research from '../data-research/remaining-22.json'
 import report from '../data-research/photo-cache-report.json'
@@ -14,6 +14,7 @@ import { places, byId, rides, extras, overview, colors, levels, coreIds, retired
 import { scoreRamp } from '../src/theme'
 import { trip, sources, sessions, canRedeem, validPasses, lands, showById } from '../src/trip'
 import { eggs, pointers, shotIds } from '../src/pointers'
+import { poses } from '../src/poseData'
 import { bearing, fireworks } from '../src/fireworks'
 import { key, isScore, parseState, redeem } from '../src/storage'
 
@@ -106,10 +107,8 @@ assert.equal(new Set(allRide.map(a=>a.localPath)).size,124)
 assert.equal(new Set(allRide.map(a=>a.sourceUrl)).size,124)
 assert.equal(allRide.filter(a=>a.promo).length,18)
 for (const a of allRide) if (a.license?.includes('ND')) assert.ok(!report.images.find(v=>v.localPath===a.localPath)?.rotate)
-for (const r of rides) {
-  assert.equal(r.poseSamples.length,3)
-  assert.ok(r.poseSamples.every(a=>a.status==='pending' && !a.localPath && !a.sourceUrl),r.id)
-}
+// 拍法样例空占位槽已整块删除（阶段 11）：数据上不再携带，也不影响存档
+for (const r of rides) assert.ok(!('poseSamples' in r),r.id)
 console.log('满配通过 · 124 / 124 图位离线可用 · 官方宣传图',allRide.filter(a=>a.promo).length,'张 · CC BY-ND',allRide.filter(a=>a.license?.includes('ND')).length,'张未旋转裁切')
 assert.equal(report.totalBytes,report.images.reduce((sum,a)=>sum+a.bytes,0))
 for (const a of report.images) {
@@ -129,6 +128,24 @@ assert.deepEqual(onDisk.sort(),report.images.map(a=>a.localPath).sort())
 for (const a of places.flatMap(p=>p.assets ?? [])) if (a.localPath) assert.ok(report.images.some(v=>v.localPath===a.localPath),a.id)
 assert.equal(allRide.filter(a=>report.images.some(v=>v.localPath===a.localPath)).length,124)
 console.log('图片通过 ·',report.images.length,'张 JPEG /',report.totalBytes,'字节，已检查来源、尺寸及完整解码')
+// 拍照姿势模板：9 张裁切图与 poseData 一一对应、尺寸合理、完整解码，上下首尾各 4 行都不是状态栏 / 深灰 / 黑边
+assert.deepEqual(readdirSync('public/poses').sort(),poses.map(p=>p.id+'.jpg'))
+let poseBytes=0
+for (const p of poses) {
+  const file='public/poses/'+p.id+'.jpg', image=sharp(file,{failOn:'error'}), info=await image.metadata()
+  assert.deepEqual([info.format,info.width,info.height],['jpeg',p.w,p.h],p.id)
+  assert.ok(Math.max(p.w,p.h)<=1280 && Math.min(p.w,p.h)>=600,p.id)
+  assert.equal(p.src,'poses/'+p.id+'.jpg')
+  const {data}=await image.removeAlpha().raw().toBuffer({resolveWithObject:true})
+  const border=(y:number)=>{const row:number[][]=[];for(let x=0;x<p.w;x+=2){const k=(y*p.w+x)*3;row.push([data[k],data[k+1],data[k+2]])}
+    const med=[0,1,2].map(c=>row.map(v=>v[c]).sort((a,b)=>a-b)[row.length>>1])
+    if(Math.max(...med)>150||Math.max(...med)-Math.min(...med)>22)return false
+    return row.filter(v=>Math.abs(v[0]-med[0])+Math.abs(v[1]-med[1])+Math.abs(v[2]-med[2])<36).length/row.length>=.8}
+  for (const y of [0,1,2,3,p.h-4,p.h-3,p.h-2,p.h-1]) assert.ok(!border(y),p.id+' 第 '+y+' 行疑似残留黑边')
+  poseBytes+=statSync(file).size
+}
+assert.ok(poseBytes>1e6 && poseBytes<4e6,'姿势图总体积 '+poseBytes)
+console.log('姿势模板通过 · 9 张 /',(poseBytes/1048576).toFixed(2),'MB / 首尾无黑边 / 完整解码')
 const brightness = levels.map(n=>[1,3,5].map(i=>parseInt(colors[n].slice(i,i+2),16)).reduce((s,c)=>s+c,0))
 assert.ok(brightness.every((v,i)=>!i || v<brightness[i-1]))
 assert.ok(levels.every(n=>scoreRamp[n].fill===colors[n]))
@@ -152,10 +169,10 @@ assert.equal(key, 'disneyland:2026-12-23')
 assert.equal(trip.hours.open+'–'+trip.hours.close,'08:30–21:30')
 const fresh = parseState(null)
 assert.equal(fresh.activeId,'official-19')
-assert.equal(activePlan(fresh).name,'官方 19 项行程')
+assert.equal(activePlan(fresh).name,'官方行程 · 含对对乐 (20 项)')
 assert.deepEqual(activePlan(fresh).stops.map(s=>s.kind+':'+s.id), [
   'place:zoo','place:pooh','place:honey','place:mine','show:frozen','place:woody','place:rex',
-  'place:slinky','place:hamm','place:tron','place:buzz','show:mickey-book','show:linabell',
+  'place:slinky','place:hamm','place:plinko','place:tron','place:buzz','show:mickey-book','show:linabell',
   'place:ropes','place:soaring','show:stunt','place:pirates','place:grotto','place:carousel'])
 assert.ok(activePlan(fresh).stops.every(allowed))
 assert.equal(stats(fresh).passes,6)
@@ -244,7 +261,23 @@ assert.deepEqual(parseState(JSON.stringify(removed)),removed)
 assert.deepEqual(restore(backup(removed)),removed)
 assert.equal(removePlan(removed),removed)
 assert.deepEqual(restore(backup(withStops(fresh,[]))),withStops(fresh,[]))
-console.log('官方 19 项通过 · 6 张快通 / 54 项活动 / 方案编辑与删除持久化')
+// 派对恐龙对对乐：全新用户默认 20 站；旧存档里改过的路线不覆盖，只在路线页一键顺路追加到钓钓乐后面
+assert.equal(activePlan(fresh).stops.length,20)
+assert.ok(!needsPlinko(fresh) && addPlinko(fresh)===fresh)
+assert.match(byId.get('plinko')!.note!,/约 35 元\/次（参考抖音实拍，以现场标价为准）/)
+const stage9=parseState(readFileSync('scripts/fixtures/stage9-save.json','utf8'))
+assert.equal(activePlan(stage9).stops.length,18)
+assert.equal(activePlan(stage9).name,'官方 19 项行程')
+assert.ok(needsPlinko(stage9))
+const plus=addPlinko(stage9), at=activePlan(plus).stops.findIndex(s=>s.id==='hamm')
+assert.deepEqual(activePlan(plus).stops[at+1],{kind:'place',id:'plinko'})
+assert.deepEqual(activePlan(plus).stops.filter(s=>s.id!=='plinko'),activePlan(stage9).stops)
+assert.deepEqual({...plus,plans:stage9.plans},stage9)
+assert.ok(!needsPlinko(plus) && addPlinko(plus)===plus)
+assert.deepEqual(parseState(JSON.stringify(plus)),plus)
+assert.deepEqual(restore(backup(plus)),plus)
+assert.ok(!needsPlinko({...stage9,activeId:'default'}))
+console.log('官方行程通过 · 20 站含对对乐 / 6 张快通 / 54 项活动 / 阶段 9 旧存档 18 站原样保留、一键顺路追加对对乐')
 let state = parseState(JSON.stringify({schemaVersion:1,route:[]}))
 for (const {placeId} of trip.passes) state = redeem(state,placeId)
 assert.equal(state.redemptions.length,7)

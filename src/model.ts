@@ -64,8 +64,6 @@ export interface Ride extends BasePlace {
   scoreBasis: string
   /** 项目本体 · 现场实景图集（subject + sample1–3 四个本地文件槽，全部在折叠卡片栈中展示） */
   assets: Asset[]
-  /** 拍法样例 1–3：预留给主人整理的“别人拍好的美图”，目前全部 pending、无文件 */
-  poseSamples: Asset[]
   setting?: string
 }
 export interface Extra extends BasePlace {

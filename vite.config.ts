@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 // 默认相对路径（本地 / 任意子目录都能打开）；GitHub Pages 构建时传 PAGES_BASE=/disneyland-pocket/
@@ -22,7 +22,9 @@ export default defineConfig({
         ...report.images.map(({localPath})=>{
           if (!/^\/photos\/[a-z0-9-]+\/(subject|sample[123])\.jpg$/.test(localPath)) throw Error('缓存路径异常')
           return localPath.slice(1)
-        })]
+        }),
+        // 拍照 Tab 的 9 张姿势模板，同样离线预缓存
+        ...readdirSync('public/poses').filter(f=>/^pose-0[1-9]\.jpg$/.test(f)).sort().map(f=>'poses/'+f)]
       const template=readFileSync('scripts/sw.template.js','utf8')
       const version=createHash('sha256').update(template)
       for (const file of files) version.update(file).update(readFileSync(join(dir,file)))

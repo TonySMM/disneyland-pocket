@@ -4,7 +4,7 @@ const facts: [string, string, string?][] = [
   ['开园首冲', '热力追踪不在快通内，免排队入园后直奔疯狂动物城；赶不上就走官方标注的单人排队区', 'https://www.shanghaidisneyresort.com/zh-cn/experience/attraction/zootopia-hot-pursuit'],
   ['小镇亮灯', '迪士尼小镇圣诞树亮灯礼 12.23 周三不举行（只在周五至周日及 12.24、12.31）', 'https://www.sohu.com/a/1109789246_391486'],
   ['现金', '带几枚 1 元硬币（部分储物柜）和 10 元纸币（纪念币机只收纸币）——游记经验', 'https://touch.travel.qunar.com/youji/7672840'],
-  ['小游戏', '约 30 元/局（约 3 年前视频，待现场核）；每人 ≤ 3 局，到了就停', 'https://www.douyin.com/shipin/7302135949092210688'],
+  ['小游戏', '约 30–35 元/局（对对乐最新实拍 35 元/次，以现场标价为准）；每人 ≤ 3 局，到了就停', 'https://www.douyin.com/shipin/7302135949092210688'],
 ]
 const tips: [string, string][] = [
   ['黄昏窗口', '日落约 16:56（天文推算）→ 16:30–17:20 拍黄昏到亮灯；光轮顶棚 17:10 后最出片'],

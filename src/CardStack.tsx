@@ -91,12 +91,3 @@ export function CardStack({ assets, name, open }: { assets: Asset[]; name: strin
     <small className="stackCredit">{current.credit ?? '来源待补'}{current.license ? ' · ' + current.license : ''}</small>
   </div>
 }
-
-/** 拍法样例 1–3：预留给主人后续整理的“别人拍好的美图”，目前全部留空。 */
-export function PoseSlots({ slots }: { slots: Asset[] }) {
-  return <div className="poseSlots">{slots.map((s, i) => <div key={s.id} className="poseSlot" data-slot={i + 1}>
-    <b>拍法样例 {i + 1}</b>
-    <span>待主人整理美图</span>
-    <small>待整理 · 后续放入别人拍好的美图模仿构图光线</small>
-  </div>)}</div>
-}

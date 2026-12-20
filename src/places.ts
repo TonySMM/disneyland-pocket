@@ -55,8 +55,6 @@ function ride(id: string, name: string, short: string, land: Land,
       const a = raw?.assets[i]
       return toAsset(id, i, a?.status === 'verified' ? a : fillFor(id, i ? 'sample' + i : 'subject') ?? a)
     }),
-    // 拍法样例槽：主人之后发来美图时，把 localPath / sourceUrl / credit / license 填进来并把 status 改为 verified
-    poseSamples: [1, 2, 3].map(n => ({ id: id + '-pose-' + n, role: 'sample' as const, localPath: null, sourceUrl: null, status: 'pending' as const })),
   }
 }
 
@@ -127,7 +125,7 @@ export const extras: Extra[] = ([
   // —— 付费互动摊位 ——
   { id: 'plinko', name: '派对恐龙对对乐 - 安迪玩具盒游戏', short: '对对乐', land: 'toys', ...geoFor('plinko'), kind: 'game',
     status: 'unverified', source: sources.games, prize: '奖品以现场展示为准',
-    note: '官网标注“可能收取额外费用”，具体金额官网未写；参考价约 30 元/局（约 3 年前视频，待现场核）。投牌类：5 枚里要有 4 枚进有效洞。' },
+    note: '官网标注“可能收取额外费用”。参考价约 35 元/次（参考抖音实拍，以现场标价为准）。投牌类：5 枚里要有 4 枚进有效洞。' },
   { id: 'hamm', name: '火腿金币钓钓乐 - 安迪玩具盒游戏', short: '钓钓乐', land: 'toys', ...geoFor('hamm'), kind: 'game',
     status: 'unverified', source: sources.hamm, prize: '神秘奖品，款式以现场为准',
     note: '官网摘要：需先领预约等候卡，每张卡最多买 5 张游戏券；参考价约 30 元/局（待现场核）。玩过 100+ 局的作者说攻略基本没用、出大奖看机器，每人最多 3 局。' },
