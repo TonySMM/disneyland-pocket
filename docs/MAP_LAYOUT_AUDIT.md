@@ -169,6 +169,19 @@ Chromium 与 Playwright WebKit 均按以上三种尺寸、3 倍设备像素测�
 | `toy-meet` | 友情驿站见面会 - 与您喜爱的玩具朋友见面 | 31.1459231 | 121.6527045 | 125.41, 174.57 | official-cross-ref | Meet your Favorite Toys at The Meeting Post |
 | `annual` | 年卡专享 - 在欢笑聚友会与迪士尼朋友见面 | 31.1464794 | 121.6598467 | 332.02, 336.93 | official-cross-ref | Annual Pass Exclusive Character Greeting at Happy Circle |
 
+## 阶段 10 · 看烟花位置（主人截图图 1）
+
+4 个烟花位独立成「烟花位」图层（默认开启），不并入全园机位（仍为 0），也不写进路线存档。坐标取自 [OSM 2026-12-20 快照](https://api.openstreetmap.org/api/0.6/map.json?bbox=121.6530,31.1430,121.6590,31.1475)，与项目锚点同用 `src/geo.ts` 的投影公式。原始数据见 `data-research/geo-fireworks.json`。
+
+| 徽章 | 位置 | 纬度 | 经度 | 投影 x, y | 距城堡 | OSM 依据 |
+|---|---|---:|---:|---:|---:|---|
+| 烟1 | 奇想花园桥左侧 | 31.1445382 | 121.6559744 | 171.81, 299.94 | ≈150 m | [way/494344325](https://www.openstreetmap.org/way/494344325) 花园湖西侧人行桥（bridge=yes）两端节点中点 |
+| 烟2 | 奇想花园桥右侧 | 31.1443257 | 121.6566259 | 182.92, 322.94 | ≈200 m | [way/494344328](https://www.openstreetmap.org/way/494344328) 花园湖东侧人行桥，离旋转木马最近的一座 |
+| 烟3 | 城堡正对面中间 | 31.1451683 | 121.6559682 | 190.16, 280.17 | ≈90 m | [node/4867509142](https://www.openstreetmap.org/node/4867509142)，同时落在城堡正面步道 way/796565273 与园区中轴线 way/494365790 上 |
+| 烟4 | 城堡北面 | 31.1468571 | 121.6541138 | 190.40, 180.96 | ≈170 m | 园区中轴线 [way/494365790](https://www.openstreetmap.org/way/494365790)（note=Park Center Line）在城堡塔尖插画外的第一处开阔点 |
+
+全园视图较挤，徽章会被小飞象、旋转木马和路线站点挤开。偏离原位时，一条深紫红虚线连回暖金星芒标出的真实落点。放大后 4 个徽章都落在原位。
+
 ## 核对来源
 
 [图]: https://static.shanghaidisneyresort.com/web-img-gallery/park-map-260227.pdf

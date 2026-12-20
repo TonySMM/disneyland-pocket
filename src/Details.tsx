@@ -9,6 +9,21 @@ import { lands, passFor } from './trip'
 import { activePlan } from './planning'
 import { effective, used } from './Map'
 import { usePullToDismiss } from './dismiss'
+import { pointers } from './pointers'
+
+/** **加粗** → 午夜蓝加粗关键词 */
+export function Rich({ text }: { text: string }) {
+  return <>{text.split('**').map((t, i) => i % 2 ? <b key={i}>{t}</b> : t)}</>
+}
+/** 现场要点卡：1 行标签胶囊 + 1 句话。无条目的项目 / 活动不渲染 */
+export function Pointers({ id }: { id: string }) {
+  const list = pointers[id]
+  if (!list?.length) return null
+  return <section className="pointers" data-pointers={id}>
+    <b className="pointersHead"><i aria-hidden="true">✦</i>现场要点<small>一眼看懂 · 以现场安排为准</small></b>
+    <ul>{list.map(t => <li key={t.tag + t.text} data-from={t.from}><i className="tag">{t.tag}</i><span><Rich text={t.text}/></span></li>)}</ul>
+  </section>
+}
 
 export function Reference({ source }: { source?: Source }) {
   return source && <a className="ref" href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowUpRight size={13}/></a>
@@ -111,23 +126,12 @@ export function Details({ p, state, change, close, toggleRoute }: {
     {p.note && <p className="notice">{p.note}</p>}
     <button className="primary" disabled={blocked} aria-pressed={inRoute} onClick={toggleRoute}><Route size={18}/>
       {blocked ? '停运期间不可加入路线' : inRoute ? '已加入路线 · 点击移除' : '加入我的路线'}{!inRoute && !blocked && <Plus size={16}/>}</button>
+    <Pointers id={p.id}/>
     {p.kind === 'ride' && <>
       <h3>项目本体 · 现场实景 <small>右划下一张 · 轻点放大</small></h3>
       <Gallery assets={p.assets.filter(a=>a.status==='verified')} name={p.short}/>
       <h3>拍法样例 <small>待主人整理 · 先留空</small></h3>
       <PoseSlots slots={p.poseSamples}/>
-      <h3>现场实用攻略</h3>
-      <p className="fine">{p.setting?'游记只代表当次体验。分流、座次请听现场安排。':
-        '小红书 / 抖音笔记需登录无法直接引用；每条按出处标注：● 已核实 · ◐ 部分核实 · ○ 待现场确认。'}</p>
-      <section className="mantra"><b className="mantraHead"><i aria-hidden="true">✦</i>现场口诀</b>
-      {p.tips.map((t,i)=>{
-        const level=t.status==='verified'?'verified':t.confidence==='partial'?'partial':'pending'
-        return <div key={t.topic+i} className={'tip '+level+(i && p.tips[i-1].topic===t.topic?' cont':'')}>
-          <b>{i && p.tips[i-1].topic===t.topic ? '' : t.topic}</b>
-          <span>{t.text ? <>{level!=='verified' && <i className="unsure">{level==='partial'?'部分核实':'待现场确认'}</i>}{t.text}
-            {t.source && <> <Reference source={t.source}/></>}</> : '待核 · 暂无可靠来源'}</span>
-          <i className="dot" aria-label={level==='verified'?'已核实':level==='partial'?'部分核实':'待现场确认'}/></div>
-      })}</section>
     </>}
     <div className="sources"><Reference source={p.source}/>{p.kind==='ride' && <Reference source={p.scoreSource}/>}</div>
   </article></Dialog>

@@ -1,0 +1,22 @@
+{
+  "attribution": "© OpenStreetMap contributors · ODbL 1.0 · 主人小红书截图图 1 的 4 个看烟花位置，按 OSM 原始节点落到同一投影",
+  "snapshot": "https://api.openstreetmap.org/api/0.6/map.json?bbox=121.6530,31.1430,121.6590,31.1475 · 2026-12-20",
+  "spots": [
+    { "id": "fw-1", "n": 1, "name": "奇想花园桥左侧", "short": "花园桥左", "land": "gardens",
+      "lat": 31.1445382, "lng": 121.6559744, "source": "osm",
+      "ref": "way/494344325 · 奇想花园湖西侧人行桥（bridge=yes）两端节点 node/7812577990 与 node/7812570466 的中点",
+      "tip": "最佳无遮挡位：完整城堡 + 烟花在湖中的倒影" },
+    { "id": "fw-2", "n": 2, "name": "奇想花园桥右侧", "short": "花园桥右", "land": "gardens",
+      "lat": 31.1443257, "lng": 121.6566259, "source": "osm",
+      "ref": "way/494344328 · 奇想花园湖东侧人行桥（bridge=yes，近幻想曲旋转木马）两端节点 node/7793061525 与 node/7793061524 的中点",
+      "tip": "近旋转木马：城堡倒影 + 旋转木马倒影一起入镜" },
+    { "id": "fw-3", "n": 3, "name": "城堡正对面中间", "short": "城堡正对面", "land": "gardens",
+      "lat": 31.1451683, "lng": 121.6559682, "source": "osm",
+      "ref": "node/4867509142 · 同时位于城堡正面观赏区步道 way/796565273 与 OSM 园区中轴线 way/494365790（Park Center Line）上",
+      "tip": "正对烟花和城堡前喷泉，沉浸感最强" },
+    { "id": "fw-4", "n": 4, "name": "城堡北面", "short": "城堡北面", "land": "fantasy",
+      "lat": 31.1468571, "lng": 121.6541138, "source": "osm",
+      "ref": "OSM 园区中轴线 way/494365790（note=Park Center Line）node/4867509144 → node/4861328085 段插值 t=0.899：城堡塔尖正后方、梦幻世界中轴第一处开阔小广场",
+      "tip": "人少视野好，适合避开人群拍人像 + 烟花合影" }
+  ]
+}

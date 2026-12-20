@@ -178,9 +178,9 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
     const stop = route.find(s => s.id === p.id)
     const main = overview.has(p.id)
     const score = effective(p, state)
-    const compact = !stop && ((!main && p.kind==='ride' && lod<2) || dense)
-    const r = compact ? (dense ? 9 : 11) : small ? 11 : p.kind==='ride' ? 15 : 13
-    const rank = stop ? stop.index : main || p.id==='hamm' ? 100 : p.kind==='show' ? 110 : 120
+    const compact = !stop && p.kind!=='firework' && ((!main && p.kind==='ride' && lod<2) || dense)
+    const r = p.kind==='firework' ? (small ? 10 : 13) : compact ? (dense ? 9 : 11) : small ? 11 : p.kind==='ride' ? 15 : 13
+    const rank = stop ? stop.index : main || p.id==='hamm' || p.kind==='firework' ? 100 : p.kind==='show' ? 110 : 120
     const geoX = p.x*scale, geoY = p.y*scale
     return {p,stop,score,compact,r,rank,geoX,geoY,cx:snap(geoX),cy:snap(geoY)}
   }).sort((a,b)=>a.rank-b.rank)
@@ -199,7 +199,10 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
     for (const b of shapes) blocks.push({...b,x:item.cx+b.x,y:item.cy+b.y})
   }
   // 近邻沿原连线对称让开，避免先落下的角标把另一个点挤到相邻园区。
-  const primary = info.filter(i=>i.rank<=100)
+  // 烟花位：主项目落位、城堡塔楼留白之后再放，保证不压城堡 / 小飞象 / 木马，偏离原位时以虚线指回 OSM 锚点
+  // 最受挤的中轴两点先落位（正对面 → 北面 → 桥左 → 桥右），每个徽章都尽量贴近自己的真实锚点
+  const spots = info.filter(i=>i.p.kind==='firework').sort((a,b)=>[3,4,1,2].indexOf((a.p as {n:number}).n)-[3,4,1,2].indexOf((b.p as {n:number}).n))
+  const primary = info.filter(i=>i.rank<=100 && i.p.kind!=='firework')
   const pair = primary.filter(i=>i.p.id==='pooh' || i.p.id==='honey')
   if (pair.length===2) {
     const [a,b] = pair
@@ -214,6 +217,11 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
   const weight = (i: Pin) => priority.includes(i.p.id) ? priority.indexOf(i.p.id)-10 : i.rank
   primary.sort((a,b)=>weight(a)-weight(b)).forEach(placePin)
   blocks.push({x:190*scale,y:230*scale,w:30*scale,h:33*scale})
+  // 城堡插画（塔尖至基座）只对烟花位临时占位：烟花徽章绝不压城堡，其余图钉与标牌的既有布局不受影响
+  const art={x:190*scale,y:225*scale,w:62*scale,h:60*scale}
+  blocks.push(art)
+  spots.forEach(placePin)
+  blocks.splice(blocks.indexOf(art),1)
   const signPos = signs.flatMap(s => {
     const w = (textWidth(s.text, 12)*1.12 + (s.cloud ? 28 : 42))*ss+3
     const h = (s.cloud ? 32 : 25)*ss+2
@@ -276,11 +284,16 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
         transform: `translate3d(${snap(view.x-200*scale)}px,${snap(view.y-270*scale)}px,0)` }}>
         <Artwork/>
         <svg className="art leaders" aria-hidden="true">
-          {info.map(({p,cx,cy,geoX,geoY,r})=>Math.hypot(cx-geoX,cy-geoY)>r &&
+          {info.map(({p,cx,cy,geoX,geoY,r})=>Math.hypot(cx-geoX,cy-geoY)>r && (p.kind==='firework' ?
+            // 烟花位真实落点：深紫红虚线 + 暖金星芒，徽章被挤开时也能一眼看到 OSM 原位
+            <g key={p.id} className="fwAnchor">
+              <line x1={geoX} y1={geoY} x2={cx} y2={cy} stroke="#561743" strokeOpacity=".8" strokeWidth="1.2" strokeDasharray="2.5 2"/>
+              <path d={sparklePath} transform={`translate(${geoX} ${geoY}) scale(.9)`} fill="#E6CD8E" stroke="#561743" strokeWidth=".9"/>
+            </g> :
             <g key={p.id} opacity=".72">
               <line x1={geoX} y1={geoY} x2={cx} y2={cy} stroke="#624720" strokeDasharray="2 2"/>
               <circle cx={geoX} cy={geoY} r="2.4" fill="#755722" stroke="#FFFBF3"/>
-            </g>)}
+            </g>))}
         </svg>
         {routePath && <svg className="art routeLine" aria-hidden="true">
           <path d={routePath} fill="none" stroke="#FFFBF3" strokeOpacity=".9" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
@@ -302,14 +315,15 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
           const maintenance = p.status === 'maintenance'
           const tone = p.kind === 'ride' && score ? scoreRamp[score as Score] : undefined
           const Icon = maintenance ? Wrench : (p.kind === 'ride' ? icons[p.id] : icons[p.kind==='show' ? p.category : p.kind]) ?? Flag
+          const firework = p.kind === 'firework'
           const label = labels.get(p.id)
-          return <button key={p.id} aria-label={p.id==='zoo' ? p.name+' · 无快通 · 建议首冲' : p.name} aria-pressed={linking?!!stop:undefined} data-place={p.id} data-geo-x={item.geoX} data-geo-y={item.geoY} data-activity={p.kind==='show'?p.category:undefined} data-score={score}
+          return <button key={p.id} aria-label={p.id==='zoo' ? p.name+' · 无快通 · 建议首冲' : firework ? '看烟花位置 '+p.n+' · '+p.name : p.name} aria-pressed={linking?!!stop:undefined} data-place={p.id} data-geo-x={item.geoX} data-geo-y={item.geoY} data-activity={p.kind==='show'?p.category:undefined} data-score={score}
             title={lands[p.land]+' · '+p.name}
             className={`pin ${p.kind} ${compact ? 'compact' : ''} ${done?'done':''} ${stop?'inRoute':''} ${maintenance?'closed':''} ${score===5?'top':''}`}
             style={{ left: snap(cx), top: snap(cy), '--diameter': r*2+'px' } as CSSProperties}
             onClick={e=>tap(item,e)}>
             <span className="marker" style={tone && !maintenance ? { '--fill': tone.fill, '--fg': tone.fg, '--ring': tone.ring, '--ringW': tone.ringW+'px' } as CSSProperties : undefined}>
-              <Icon size={compact?12:r>13?16:13} strokeWidth={2.2}/>
+              {firework ? <b className="fw">烟{p.n}</b> : <Icon size={compact?12:r>13?16:13} strokeWidth={2.2}/>}
               {score===5 && !small && !maintenance && <svg className="sparkle" viewBox="-6 -6 12 12" aria-hidden="true"><path d={sparklePath}/></svg>}
               {p.id === 'zoo' && <b className="rush" aria-hidden="true"><i>首冲</i></b>}
               {passes && canRedeem(p.id) && <b className={'ticket'+(done?' used':'')} aria-label={done?'已核销':'可用优速通'}>

@@ -12,7 +12,9 @@ import report from '../data-research/photo-cache-report.json'
 import { checkIds, checklist } from '../src/checklist'
 import { places, byId, rides, extras, overview, colors, levels, coreIds, retiredIds } from '../src/places'
 import { scoreRamp } from '../src/theme'
-import { trip, sources, sessions, canRedeem, validPasses, lands } from '../src/trip'
+import { trip, sources, sessions, canRedeem, validPasses, lands, showById } from '../src/trip'
+import { eggs, pointers, shotIds } from '../src/pointers'
+import { bearing, fireworks } from '../src/fireworks'
 import { key, isScore, parseState, redeem } from '../src/storage'
 
 assert.equal(trip.date, '2026-12-23')
@@ -48,9 +50,7 @@ for (const ride of rides) {
   assert.ok(isScore(ride.defaultScore))
   assert.equal(ride.assets.length, 4)
   assert.deepEqual(ride.assets.map(a=>a.role), ['subject','sample','sample','sample'])
-  if (coreIds.has(ride.id)) assert.ok(ride.tips.length>=5)
-  else assert.equal(ride.tips.length, 5)
-  for (const tip of ride.tips) if (tip.status==='verified') assert.ok(tip.source?.url && tip.text && tip.platform)
+  assert.ok(!('tips' in ride),ride.id+' 旧现场攻略应已清空')
   for (const a of ride.assets) if (a.status==='verified') {
     assert.ok(a.localPath && a.sourceUrl && existsSync('public/' + a.localPath))
     assert.equal(new URL(a.sourceUrl).protocol, 'https:')
@@ -66,18 +66,12 @@ for (const p of core9) {
     assert.ok(record && record.sourceUrl===a.sourceUrl && record.placeId===p.id && a.credit && a.license && a.sourcePage,p.id)
     if (a.role==='sample') assert.ok(a.composition)
   }
-  for (const t of p.tips) {
-    if (t.status==='verified') assert.ok(t.text && t.platform && new URL(t.source!.url).protocol==='https:',p.id+t.topic)
-    else assert.ok(!t.text || t.confidence,p.id+t.topic)
-  }
-  assert.ok(p.tips.some(t=>t.status==='verified'),p.id)
 }
 for (const e of extras) for (const a of e.assets ?? []) {
   assert.equal(a.status,'verified')
   assert.ok(report.images.some(v=>v.localPath===a.localPath && v.sourceUrl===a.sourceUrl),e.id)
 }
-console.log('核心通过 ·',core9.length,'项 × 4 图 / 攻略',core9.reduce((n,p)=>n+p.tips.filter(t=>t.text).length,0),'条（已核实',
-  core9.reduce((n,p)=>n+p.tips.filter(t=>t.status==='verified').length,0),'条）/ 设施配图',extras.filter(e=>e.assets?.length).length,'处')
+console.log('核心通过 ·',core9.length,'项 × 4 图 / 设施配图',extras.filter(e=>e.assets?.length).length,'处')
 const remaining=rides.filter(r=>r.id!=='zoo' && !trip.passes.some(pass=>pass.placeId===r.id))
 assert.equal(research.places.length,22)
 assert.deepEqual(new Set(research.places.map(p=>p.id)),new Set(remaining.map(p=>p.id)))
@@ -87,9 +81,6 @@ for (const p of remaining) {
   assert.match(p.setting!,/^室[内外]/)
   assert.equal(p.assets[0].status,'verified')
   assert.equal(r.assets.length,4)
-  assert.equal(new Set(p.tips.map(t=>t.topic)).size,5)
-  assert.ok(p.tips.some(t=>t.status==='verified' && t.platform!=='实拍分析'))
-  for (const t of p.tips) if(t.status==='verified') assert.equal(new URL(t.source!.url).protocol,'https:')
   for (const [i,a] of p.assets.entries()) {
     assert.equal(r.assets[i].role,i?'sample'+i:'subject')
     // remaining-22 的空位由 gap-fill-22 补齐：原为 pending 的图位现在必须是 verified
@@ -179,6 +170,52 @@ for(const s of sessions) {
   assert.equal(s.at,null)
 }
 assert.ok(byId.get('dumbo')!.x<byId.get('castle')!.x && byId.get('castle')!.x<byId.get('carousel')!.x)
+
+// 现场要点：旧攻略全部清空，只留主人 8 张截图归纳 + 旧攻略里已核实的非排队选座提醒（储物 / 单人 / 避坑），每条一句话
+const tags=new Set(['选道','座位','近道','储物','单人','避坑','出片'])
+assert.deepEqual(shotIds.sort(),['carousel','grotto','honey','maze','mickey-book','mine','peter','pirates','rex','soaring','stunt','tron','woody','zoo'])
+for (const [id,list] of Object.entries(pointers)) {
+  assert.ok(byId.get(id)?.kind==='ride' || sessions.some(s=>s.id===id),id)
+  assert.ok(list.length>=1 && list.length<=5,id)
+  assert.equal(new Set(list.map(t=>t.tag)).size,list.length,id+' 同一标签只写一遍')
+  for (const t of list) {
+    const plain=t.text.replaceAll('**','')
+    assert.ok(tags.has(t.tag) && plain.trim() && plain.length<=44,id+t.tag+plain.length)
+    assert.equal(t.text.split('**').length%2,1,id+' 加粗标记成对')
+    assert.ok(!/待核|暂无可靠来源|部分核实|20:30/.test(plain),id)
+  }
+}
+for (const id of ['zoo','soaring','pirates','tron','mine','rex','grotto','peter','honey','woody','mickey-book','stunt']) {
+  const list=pointers[id]
+  assert.ok(list.some(t=>t.from==='shot' && (t.tag==='选道' || t.tag==='座位' || t.tag==='储物')),id)
+}
+assert.ok(pointers.zoo.some(t=>t.tag==='近道' && t.text.includes('7–8')))
+assert.ok(pointers.pirates.some(t=>t.text.includes('右支')) && pointers.soaring.some(t=>t.text.includes('最左侧')))
+assert.equal(pointers.tron.filter(t=>t.tag==='储物').length,1)
+for (const id of ['dumbo','buzz','pooh','castle']) assert.ok(!pointers[id],id+' 无截图覆盖，详情页不显示要点卡')
+assert.equal(eggs.length,5)
+assert.ok(eggs.every(([k,v])=>k && v.replaceAll('**','').length<=40))
+console.log('要点通过 · 截图覆盖',shotIds.length,'项 / 共',Object.values(pointers).flat().length,'条（保留旧攻略实用提醒',
+  Object.values(pointers).flat().filter(t=>t.from==='kept').length,'条）/ 隐藏彩蛋',eggs.length,'条')
+
+// 烟花位：图 1 的 4 个位置，OSM 原始节点经同一投影落点；独立图层，全园机位仍为 0、也不进入路线存档
+assert.equal(fireworks.length,4)
+assert.deepEqual(fireworks.map(f=>f.n),[1,2,3,4])
+assert.equal(extras.filter(p=>p.kind==='photo').length,0)
+for (const f of fireworks) {
+  assert.ok(!byId.has(f.id) && !showById.has(f.id) && !(f.id in points),f.id)
+  assert.deepEqual({x:f.x,y:f.y},project(f.lat,f.lng),f.id)
+  assert.ok(f.x>0 && f.x<400 && f.y>0 && f.y<540 && f.tip && f.name,f.id)
+  assert.match(f.ref,/(node|way)\/\d+/)
+  assert.ok(f.tip.length<=26,f.id)
+}
+const fw=(n:number)=>fireworks[n-1], castle=geoFor('castle'), m=(a:{x:number;y:number},b:{x:number;y:number})=>Math.hypot(a.x-b.x,a.y-b.y)/pixelsPerMetre
+assert.ok(fw(1).x<fw(2).x && fw(1).y>castle.y && fw(2).y>castle.y,'花园桥左右')
+assert.ok(m(fw(2),geoFor('carousel'))<m(fw(1),geoFor('carousel')) && m(fw(2),geoFor('carousel'))<60,'桥右侧近旋转木马')
+assert.ok(Math.abs(fw(3).x-castle.x)<1 && fw(3).y>castle.y && m(fw(3),castle)<100,'城堡正对面中轴')
+assert.ok(Math.abs(fw(4).x-castle.x)<1 && fw(4).y<196-13 && m(fw(4),castle)<200,'城堡北面：中轴线上、塔尖插画之外')
+assert.deepEqual(fireworks.map(f=>bearing(f).side.slice(0,4)),['城堡正面','城堡正面','城堡正面','城堡背面'])
+console.log('烟花位通过 · 4 处 OSM 锚点 / 同一投影 / 与全园机位 (0) 分离 ·',fireworks.map(f=>f.short+' '+bearing(f).metres+' m').join(' / '))
 assert.equal(byId.get('hamm')!.kind,'game')
 
 // 用原始地理锚点验证方向与比例，屏幕上的标签避让不参与计算。

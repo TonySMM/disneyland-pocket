@@ -2,15 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BookOpen, CalendarDays, Camera, Check, ChevronRight,
   Gamepad2, Theater, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket,
-  Armchair, RotateCcw, type LucideIcon } from 'lucide-react'
+  Armchair, RotateCcw, Sparkles, type LucideIcon } from 'lucide-react'
 import { byId, levels, places, statusName } from './places'
 import { Name, scoreRamp, scoreName } from './theme'
 import { canRedeem, lands, sources, sessions, trip, validPasses } from './trip'
 import { blank, formatTime, key, parseState, redeem } from './storage'
 import { ParkMap, effective, used } from './Map'
-import { Details, Reference } from './Details'
+import { Details, Reference, Rich } from './Details'
 import type { MapPoint, UserState } from './model'
-import { Activities, RoutePage, ShowDetails, Summary } from './PlanningPages'
+import { Activities, FireworkDetails, RoutePage, ShowDetails, Summary } from './PlanningPages'
+import { fireworks } from './fireworks'
+import { eggs } from './pointers'
 import { Backup } from './Backup'
 import { GuideChecklist } from './GuideChecklist'
 import { QuickCard } from './QuickCard'
@@ -23,10 +25,11 @@ const tabs = ['地图', '优速通', '路线', '活动', '攻略'] as const
 type Tab = typeof tabs[number]
 const tabIcons = [MapIcon, Ticket, Route, CalendarDays, BookOpen]
 const filters = [
-  ['show', '活动', Theater], ['rest', '休息区', Armchair], ['game', '付费互动', Gamepad2], ['passes', '优速通', Ticket],
+  ['show', '活动', Theater], ['firework', '烟花位', Sparkles], ['rest', '休息区', Armchair], ['game', '付费互动', Gamepad2], ['passes', '优速通', Ticket],
   ['photo', '全园机位', Camera], ['high', '仅高分', Star],
 ] as const
-const initialFilters = { show: false, rest: false, game: false, passes: true, photo: false, high: false }
+// 烟花位默认开启：一进地图就能看到 4 个看烟花位置，点胶囊即可隐藏
+const initialFilters = { show: false, firework: true, rest: false, game: false, passes: true, photo: false, high: false }
 
 function load() {
   try { return { state: parseState(localStorage.getItem(key)), protected: false } }
@@ -60,7 +63,7 @@ function App() {
     return true
   }
   function pick(p:MapPoint) {
-    if (!linking) { open(p);return }
+    if (!linking || p.kind==='firework') { open(p);return }
     const stop = p.kind==='show' ? {kind:'show' as const,id:p.id} : {kind:'place' as const,id:p.id}
     if (!allowed(stop)) { setHint(p.short+'暂停开放，先选其他项目吧');return }
     const next=toggle(state,stop)
@@ -75,8 +78,9 @@ function App() {
   const remaining = validPasses.length-state.redemptions.length
   // 全园机位暂时清空：筛选胶囊保留为空入口，打开时只给一句轻提示
   const photoEmpty = filter.photo && !places.some(p=>p.kind==='photo')
-  const visible = [...places,...sessions].filter(p=>{
+  const visible = [...places,...sessions,...fireworks].filter(p=>{
     if (p.kind==='show') return filter.show && (!category || p.category===category)
+    if (p.kind==='firework') return filter.firework
     return p.kind==='ride' ? !filter.high || effective(p,state)>=4 : filter[p.kind]
   })
   const passesPage = <>
@@ -115,13 +119,17 @@ function App() {
   const activities = <Activities state={state} change={change}/>
   const guides = <>
     <QuickCard/>
+    <section className="panel eggs" aria-labelledby="eggs-title">
+      <b id="eggs-title" className="eggsHead"><i aria-hidden="true">✦</i>隐藏小彩蛋与近道</b>
+      <ul>{eggs.map(([k,v])=><li key={k}><i className="tag">{k}</i><span><Rich text={v}/></span></li>)}</ul>
+    </section>
     <GuideChecklist state={state} change={change}/>
     <Backup state={state} commit={commit}/>
     {[
       ['入园与快通', '33VIP 包含免排队入园，具体入口、集合与核销方式请向购票方确认。不要据此推断可以提前入园。热力追踪不在套餐内。'],
       ['买玩偶前先看规则', '官方 App 没有可依赖的常态“首次入园选区域抽奖打折买娃娃”福利。特选商品抽签通常是购买资格，优惠中心和套票券另有门槛。节庆活动需看当期公告，热门达菲款不预设有折扣，年卡优惠另看适用范围。'],
       ['冬日保暖与饮水', '备好防风外套、手套和充电宝。等夜秀前先安排室内休息。免费直饮水点可查官方 App，餐厅能否提供免费冰水请现场询问。'],
-      ['如何读地图', '单指拖动平移，双指捏合或右上角按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。活动、休息区、付费互动可单独打开，当前路线各站始终保留。密集处的圆点会错开，放大查看位置。全园机位暂时留空，等你提供机位与样例图后再加入。详情抽屉向下滑即可关闭。'],
+      ['如何读地图', '单指拖动平移，双指捏合或右上角按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。烟花位默认显示 4 个看烟花位置，点胶囊可隐藏；活动、休息区、付费互动可单独打开，当前路线各站始终保留。密集处的圆点会错开，放大查看位置。全园机位暂时留空，等你提供机位与样例图后再加入。详情抽屉向下滑即可关闭。'],
       ['默认分从哪里来', '18 个乘坐项目参考 Disney Park Nerds 的推荐层级，从“必玩”到“排队短再玩”映射 5 至 1 分。其余 13 项结合公开体验评述和冬日适宜程度给出建议。每项出处见详情底部，分值不代表游客平均分或海报星级。'],
     ].map(([title,body])=><section className="panel guide" key={title}><b><i aria-hidden="true">✦</i>{title}</b><p>{body}</p></section>)}
     <h3>资料出处 · 2026-12-19 至 12-20 核对</h3>
@@ -143,9 +151,9 @@ function App() {
         const locked = p.status==='maintenance'
         const tone=n && !locked ? scoreRamp[n as keyof typeof scoreRamp] : undefined
         return <button className={'placeCard'+(locked?' locked':'')+(p.kind!=='ride'?' '+p.kind:'')} key={p.id} data-place={p.id} data-score={n} onClick={()=>open(p)}>
-          <b className={'grade'+(n===5?' top':'')} style={tone?{background:tone.fill,color:tone.fg,boxShadow:`0 0 0 ${tone.ringW}px ${tone.ring}`}:undefined}>{locked?'修':n||<FlagIcon kind={p.kind}/>}</b>
+          <b className={'grade'+(n===5?' top':'')} style={tone?{background:tone.fill,color:tone.fg,boxShadow:`0 0 0 ${tone.ringW}px ${tone.ring}`}:undefined}>{locked?'修':n||(p.kind==='firework'?'烟'+p.n:<FlagIcon kind={p.kind}/>)}</b>
           <span className="grow text-left"><b>{p.name}</b><small>{lands[p.land]} · {p.id==='zoo'?'无快通 · 推荐首冲':locked?'停运维修':
-            filter.passes && canRedeem(p.id) ? used(p,state)?'✓ 已核销':'优速通可用' : p.kind==='show' ? state.shows[p.id].at || '场次待核对' : p.kind==='game'?'额外付费 · '+(p.source?'当日待核':'项目待核'):statusName[p.status]}</small></span>
+            filter.passes && canRedeem(p.id) ? used(p,state)?'✓ 已核销':'优速通可用' : p.kind==='show' ? state.shows[p.id].at || '场次待核对' : p.kind==='firework' ? '看烟花位置 '+p.n+' · '+p.tip : p.kind==='game'?'额外付费 · '+(p.source?'当日待核':'项目待核'):statusName[p.status]}</small></span>
           <ChevronRight size={18}/>
         </button>
       })}
@@ -180,12 +188,13 @@ function App() {
       const Icon = tabIcons[i]
       return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>navigate(name)}><span className="tabIcon"><Icon size={21} strokeWidth={tab===name?2.3:1.7}/></span>{name}</button>
     })}</nav>
-    {detail?.kind==='show' ? <ShowDetails s={detail} state={state} change={change} close={()=>open(undefined)}/> : detail && <Details p={detail} state={state} close={()=>open(undefined)} change={change}
+    {detail?.kind==='show' ? <ShowDetails s={detail} state={state} change={change} close={()=>open(undefined)}/> :
+      detail?.kind==='firework' ? <FireworkDetails key={detail.id} f={detail} state={state} change={change} close={()=>open(undefined)} show={open}/> : detail && <Details p={detail} state={state} close={()=>open(undefined)} change={change}
       toggleRoute={()=>change(toggle(state,{ kind:'place',id:detail.id }))}/>}
   </div>
 }
 function FlagIcon({kind}:{kind:MapPoint['kind']}) {
-  const Icon: LucideIcon = kind==='show'?Theater:kind==='rest'?Armchair:kind==='game'?Gamepad2:Camera
+  const Icon: LucideIcon = kind==='show'?Theater:kind==='firework'?Sparkles:kind==='rest'?Armchair:kind==='game'?Gamepad2:Camera
   return <Icon size={16}/>
 }
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

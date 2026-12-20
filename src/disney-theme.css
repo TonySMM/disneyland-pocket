@@ -145,14 +145,6 @@
 .chip.rest{background:var(--sage-100);color:var(--sage-700);border-color:#C3D8C8}
 .chip.game{background:var(--amber-100);color:var(--amber-700);border-color:#EFD3A2}
 .chip.photo{background:var(--paper-50);color:var(--gold-700);border-color:var(--gold-400)}
-.mantra{background:var(--paper-50);border:1px solid var(--paper-300);border-left:3px solid var(--gold-500);border-radius:var(--r-md);padding:10px 14px 6px;box-shadow:var(--sh-1)}
-.mantraHead{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gold-700);margin-bottom:2px}
-.mantraHead i{font-style:normal}
-.mantra .tip b{font-family:var(--serif);font-size:15px;color:var(--royal-800);letter-spacing:.06em;flex-shrink:0}
-.mantra .tip+.tip{border-top:1px dashed var(--paper-300)}
-.tip .dot{flex-shrink:0;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink-400)}
-.tip.verified .dot{background:var(--sage-600);border-color:var(--sage-600)}
-.tip.pending .dot{background:linear-gradient(90deg,var(--amber-500) 50%,transparent 50%);border-color:var(--amber-500)}
 .sheet .notice{background:var(--paper-100);border-color:var(--paper-300);color:var(--ink-600)}
 
 /* ============ 阶段 4 合体：随身清单 / 图片出处 / 路线长名 ============ */
@@ -176,16 +168,6 @@
 .photoCredit a{text-decoration:underline;text-decoration-color:var(--gold-400);text-underline-offset:3px}
 .lightContent .photoCredit a{color:var(--gold-300)}
 .lightContent img{width:100%}
-.mantra .tip{align-items:baseline;padding:9px 0;line-height:1.6}
-.mantra .tip span{text-align:left;font-size:13px}
-.mantra .tip .ref{min-height:28px}
-.mantra .tip .dot{align-self:center}
-.tip.partial .dot{background:linear-gradient(90deg,var(--amber-500) 50%,transparent 50%);border-color:var(--amber-500)}
-.tip.pending .dot{background:none;border-color:var(--ink-400)}
-.mantra .tip.cont{border-top-style:dotted;padding-top:6px}
-.unsure{font-style:normal;display:inline-block;margin-right:6px;padding:0 6px;border-radius:999px;font-size:10.5px;line-height:18px;font-weight:700;
-  background:var(--amber-100);color:var(--amber-700);border:1px solid #EFD3A2;vertical-align:1px}
-.tip.pending .unsure{background:var(--paper-200);color:var(--ink-600);border-color:var(--paper-300)}
 .winterNote{background:var(--paper-50);border:1px solid var(--gold-400);border-left:3px solid var(--vermilion-600);color:var(--ink-600)}
 .winterNote b{font-family:var(--serif);color:var(--vermilion-600);font-size:14.5px;display:block;margin-bottom:4px}
 .winterNote p{margin:4px 0;font-size:12.5px;line-height:1.7}
@@ -281,3 +263,34 @@
 .anchorKey span{display:inline-block;vertical-align:middle;width:23px;border-top:1px dashed #745529;margin:0 9px 0 2px;position:relative}
 .anchorKey span:before,.anchorKey span:after{content:'';position:absolute;left:-3px;top:-3px;width:5px;height:5px;border-radius:50%;background:#755722;box-shadow:0 0 0 1px #fff}
 .anchorKey span:after{left:auto;right:-5px;top:-6px;width:11px;height:11px;background:var(--royal-800);box-shadow:0 0 0 1px white,0 0 0 2px var(--gold-500)}
+
+/* —— 烟花位（主人截图图 1）：暖金八角星芒 + 深紫红夜空圆章「烟1–4」，与皇家蓝项目 / 梅红活动 / 琥珀互动 / 鼠尾草休息区分 —— */
+.pin.firework{z-index:4}
+.pin.firework .marker{background:none;box-shadow:none;border-radius:0;color:inherit}
+.pin.firework .marker:before{content:"";position:absolute;inset:-5px;background:radial-gradient(circle,#FBEBC0 0 48%,#D8B76E 62%,#A9853A 100%);
+  clip-path:polygon(50% 0%,64.2% 15.8%,85.4% 14.6%,84.2% 35.8%,100% 50%,84.2% 64.2%,85.4% 85.4%,64.2% 84.2%,50% 100%,35.8% 84.2%,14.6% 85.4%,15.8% 64.2%,0% 50%,15.8% 35.8%,14.6% 14.6%,35.8% 15.8%)}
+.pin.firework .marker .fw{inset:1px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#8A2F63,#561743 70%,#3E0F31);color:#FBE7B0;
+  font-family:var(--serif);font-size:9.5px;font-weight:800;letter-spacing:-.3px;box-shadow:0 0 0 1.2px #FFFBF3,0 2px 4px rgba(15,27,61,.32)}
+.pin.firework .pinText{color:#561743;border-color:var(--gold-400)}
+.filters button[data-filter=firework][aria-pressed=true]{background:#561743;border-color:#561743;color:#FBE7B0}
+.filters button[data-filter=firework][aria-pressed=true] svg{color:var(--gold-300)}
+.placeCard.firework .grade{background:#561743;color:#FBE7B0;box-shadow:0 0 0 1.5px var(--gold-400);font-family:var(--serif);font-size:12px}
+.fwMedal{background:radial-gradient(circle at 35% 28%,#8A2F63,#561743 70%,#3E0F31);color:#FBE7B0;font-family:var(--serif);font-size:14px;box-shadow:0 0 0 2px var(--gold-400),0 2px 6px #0f1b3d33}
+
+/* —— 现场要点 / 隐藏彩蛋 / 烟花抽屉：奶油纸卡 + 香槟金细边 + 午夜蓝字，1 行标签胶囊 + 1 句话 —— */
+.pointers,.eggs{background:var(--paper-50);border:1px solid var(--gold-300);border-radius:var(--r-md);padding:10px 12px 4px;box-shadow:var(--sh-1),inset 0 0 0 3px var(--paper-50),inset 0 0 0 3.6px var(--gold-200);margin-top:12px}
+.pointersHead,.eggsHead{display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:15px;color:var(--royal-800);margin-bottom:2px}
+.pointersHead i,.eggsHead i{font-style:normal;color:var(--gold-600)}
+.pointersHead small{margin-left:auto;font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--ink-400)}
+.pointers ul,.eggs ul,.fwFacts{list-style:none;margin:0;padding:0}
+.pointers li,.eggs li,.fwFacts li{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:13px;line-height:1.55;color:var(--royal-900)}
+.pointers li+li,.eggs li+li,.fwFacts li+li{border-top:1px dashed var(--paper-300)}
+.pointers li b,.eggs li b,.fwFacts li b{color:var(--royal-800);font-weight:800;background:linear-gradient(transparent 62%,var(--gold-200) 62%)}
+.pointers .tag,.eggs .tag,.fwFacts .tag{flex-shrink:0;font-style:normal;font-size:11px;font-weight:700;line-height:20px;padding:0 8px;border-radius:999px;margin-top:1px;
+  background:var(--royal-800);color:var(--gold-200);letter-spacing:.04em}
+.eggs .tag{background:var(--paper-200);color:var(--gold-700);border:1px solid var(--gold-300);min-width:64px;text-align:center}
+.pointers li[data-from=kept] .tag{background:var(--paper-200);color:var(--royal-700);border:1px solid var(--paper-300)}
+.fwFacts{margin:4px 0 12px;background:var(--paper-50);border:1px solid var(--gold-300);border-radius:var(--r-md);padding:4px 12px}
+.fwFacts .tag{background:#561743;color:#FBE7B0}
+.fwShow{width:100%;justify-content:center;margin-top:8px}
+.fwFacts li b{white-space:nowrap}

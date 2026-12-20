@@ -110,7 +110,7 @@ nav button[aria-current] .tabIcon{background:var(--gold-200);box-shadow:inset 0 
 nav button[aria-current]:before{content:"";position:absolute;top:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold-500)}
 
 /* —— 通用卡片 —— */
-.row,.passRow,.stop,.tip{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row,.passRow,.stop{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .content{padding-top:16px}
 .panel,.placeCard{border-radius:var(--r-md);background:var(--paper-50);margin:10px 0;padding:14px;border:1px solid var(--paper-300);box-shadow:var(--sh-1)}
 .notice{display:block;background:var(--amber-100);color:#6A440F;border:1px solid #EFD3A2;border-radius:var(--r-sm);padding:12px;margin:12px 0;line-height:1.65;font-size:13px}
@@ -187,7 +187,7 @@ article{padding:0 18px calc(22px + env(safe-area-inset-bottom))}
 .gallery img{width:100%;height:100%;object-fit:cover}
 .emptyPic{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--ink-600);gap:6px;padding:16px 6px 0;font-size:11px;line-height:1.5;text-align:center}
 .emptyPic svg{color:var(--gold-600)}
-.tip{font-size:13px;min-height:42px}.tip span{color:var(--muted);flex:1;text-align:right}
+
 .lightbox{width:100%;height:100dvh;background:transparent;color:var(--paper-50);overflow:hidden}
 .lightbox:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 70% at 50% 0,#1A2B5C,#0B1430 70%);opacity:var(--fade,1);transition:opacity .24s ease-out}
 .lightbox.dragging:before{transition:none}

@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, Check, Clock3, Map as MapIcon, Plus, Route, RotateCcw, RotateCw, Trash2, X, Copy, Theater } from 'lucide-react'
+import { ArrowDown, ArrowUp, Check, ChevronRight, Clock3, Map as MapIcon, Plus, Route, RotateCcw, RotateCw, Trash2, X, Copy, Theater } from 'lucide-react'
 import { activePlan, departure, officialId, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from './planning'
 import { canRedeem, lands, sessions, sources, showById, trip } from './trip'
 import { byId } from './places'
-import type { MapPoint, ShowSession, ShowChoice, UserState } from './model'
-import { Dialog, Reference } from './Details'
+import type { FireworkSpot, MapPoint, ShowSession, ShowChoice, UserState } from './model'
+import { Dialog, Pointers, Reference } from './Details'
+import { bearing } from './fireworks'
 import { FileLink } from './Backup'
 import { calendar } from './calendar'
 import { Name } from './theme'
@@ -164,7 +165,30 @@ export function ShowDetails({s,state,change,close}:Props & {s:ShowSession;close:
       <button className="close" onClick={close} aria-label="关闭详情"><X size={21}/></button>
     </div>
     <p className="fine">建议提前 {s.leadMinutes} 分钟出发或占位。请按当日官方 App 填写上海时间，开放区域和入场要求以现场为准。</p>
+    <Pointers id={s.id}/>
     <ShowCard state={state} change={change} s={s} drawer/>
     <Reference source={s.source}/>
+  </article></Dialog>
+}
+
+// 烟花位抽屉：名称、方位、拍摄优势各一句；可把当晚奇梦之光幻影秀加入路线，或直接看幻影秀场次
+export function FireworkDetails({f,state,change,close,show}:Props & {f:FireworkSpot;close:()=>void;show:(s:ShowSession)=>void}) {
+  const night=showById.get('night')!
+  const added=activePlan(state).stops.some(v=>v.kind==='show' && v.id===night.id)
+  const {metres,side}=bearing(f)
+  return <Dialog label="烟花位详情" close={close}><article>
+    <div className="sheetHead row">
+      <b className="medal fwMedal" aria-hidden="true">烟{f.n}</b>
+      <div className="grow"><small>{lands[f.land]} · 看烟花位置 {f.n}</small><h2>{f.name}</h2></div>
+      <button className="close" onClick={close} aria-label="关闭详情"><X size={21}/></button>
+    </div>
+    <ul className="fwFacts">
+      <li><i className="tag">方位</i><span>{side} · 距城堡直线约 <b>{metres} m</b></span></li>
+      <li><i className="tag">优势</i><span>{f.tip}</span></li>
+    </ul>
+    <button className="primary" aria-pressed={added} onClick={()=>change(toggle(state,{kind:'show',id:night.id}))}>
+      <Route size={18}/>{added?'幻影秀已在路线 · 点击移除':'把「奇梦之光幻影秀」加入路线'}{!added && <Plus size={16}/>}</button>
+    <button className="quiet fwShow" onClick={()=>show(night)}><Theater size={16}/>查看奇梦之光幻影秀 · 填开场时间<ChevronRight size={16}/></button>
+    <p className="fine">烟花视当日安排，时间以官方 App 为准。点位按 OSM 真实坐标落在地图上。</p>
   </article></Dialog>
 }

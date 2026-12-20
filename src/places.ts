@@ -2,11 +2,9 @@ import { geoFor } from './geo'
 import research from '../data-research/remaining-22.json'
 import core from '../data-research/core-9.json'
 import gap from '../data-research/gap-fill-22.json'
-import playbook from '../data-research/playbook-tips.json'
-import type { Asset, Extra, Land, Place, Ride, Score, Source, Tip } from './model'
+import type { Asset, Extra, Land, Place, Ride, Score, Source } from './model'
 import { sources } from './trip'
 
-const topics: Tip['topic'][] = ['入口与路口', '左右选择', '第一排与前排', '避坑提醒', '机位与光线']
 const review: Record<string, [Score, Source, string]> = {
   castle: [5, sources.parkReview, '评论特别推荐的园区地标'],
   story: [3, sources.specialist, '作者评为 B+'],
@@ -39,17 +37,6 @@ const fillFor = (id: string, role: string): RawAsset | undefined => {
     sourcePage: f.sourcePage, license: f.license, licenseUrl: f.licenseUrl,
     composition: f.note + (f.verificationStatus === 'partial' ? '（归属推定）' : ''), isOfficialPromo: f.isOfficialPromo }
 }
-const topicOrder: Tip['topic'][] = ['入口与路口', '左右选择', '第一排与前排', '单人通道与储物', '避坑提醒', '机位与光线']
-// 速查手册（POSE_AND_QUEUE_PLAYBOOK.md）的社区要点并入对应项目，按话题排序；同话题已有“待核”空条时被替换
-function withPlaybook(id: string, tips: Tip[]) {
-  const extra = playbook.tips.filter(t => t.placeId === id).map(({ placeId: _, ...t }) => t as Tip)
-  if (!extra.length) return tips
-  const filled = new Set(extra.map(t => t.topic))
-  return [...tips.filter(t => t.text || !filled.has(t.topic)), ...extra]
-    .map((t, i) => [t, i] as const)
-    .sort(([a, i], [b, j]) => topicOrder.indexOf(a.topic) - topicOrder.indexOf(b.topic) || i - j)
-    .map(([t]) => t)
-}
 // 核心 9 项（33VIP 8 项 + 热力追踪）来自 core-9.json，由 core-verified.json 派生；其余 22 项来自 remaining-22.json。
 export const coreIds = new Set(core.places.map(p => p.id))
 function ride(id: string, name: string, short: string, land: Land,
@@ -58,7 +45,7 @@ function ride(id: string, name: string, short: string, land: Land,
     ? [rank, sources.ranking, '参考乘坐项目公开推荐排序'] as const : review[id]
   const local = research.places.find(p=>p.id===id)
   const verified = core.places.find(p=>p.id===id)
-  const raw = (local ?? verified) as { assets: RawAsset[]; tips: Tip[] } | undefined
+  const raw = (local ?? verified) as { assets: RawAsset[] } | undefined
   return {
     id, name, short, land, ...geoFor(id), height, kind: 'ride', note,
     status: id === 'rapids' ? 'maintenance' : 'unverified',
@@ -70,7 +57,6 @@ function ride(id: string, name: string, short: string, land: Land,
     }),
     // 拍法样例槽：主人之后发来美图时，把 localPath / sourceUrl / credit / license 填进来并把 status 改为 verified
     poseSamples: [1, 2, 3].map(n => ({ id: id + '-pose-' + n, role: 'sample' as const, localPath: null, sourceUrl: null, status: 'pending' as const })),
-    tips: withPlaybook(id, raw ? raw.tips : topics.map(topic => ({ topic, status: 'pending' }))),
   }
 }
 
