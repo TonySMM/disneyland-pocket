@@ -1,5 +1,5 @@
 import type { Score, UserState, RouteStop } from './model'
-import { rides } from './places'
+import { retiredIds, rides } from './places'
 import { allowed, validTime } from './planning'
 import { canRedeem, sessions, trip } from './trip'
 import { checkIds } from './checklist'
@@ -85,6 +85,9 @@ export function restore(raw: string): UserState {
     throw Error('备份版本或行程日期不匹配')
   // 兼容阶段 3 的 v2 备份，旧文件没有随身清单字段。
   if (!Object.hasOwn(data.state,'checked')) data.state.checked=[]
+  // 已下线的旧预填机位属于计划内迁移：先从路线里剔除，再做“零数据损失”比对，避免整份旧备份被拒
+  if (Array.isArray(data.state.plans)) for (const plan of data.state.plans)
+    if (Array.isArray(plan?.stops)) plan.stops=plan.stops.filter((s:RouteStop)=>!(s?.kind==='place' && retiredIds.has(s.id)))
   const next=parseState(JSON.stringify(data.state))
   if (!same(data.state,next)) throw Error('备份中含无效记录')
   return next

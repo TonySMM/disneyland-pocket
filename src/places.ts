@@ -152,36 +152,11 @@ export const extras: Extra[] = ([
   { id: 'toss', name: '史迪奇星球投投乐', short: '投投乐', land: 'tomorrow', x: 41, y: 271, kind: 'game',
     status: 'unverified', source: official('官网 · 史迪奇星球投投乐', 'event/stitch-planet-toss'), prize: '媒体报道大奖为史迪仔大玩偶，以现场为准',
     note: '原名在营：12-19 官网页面仍以原名上线，未改名。价格媒体口径不一（35 元/次或约 30 元 4 个沙包）。所在园区与当日是否开放待 App 核实。' },
-  // —— 全园 9 个经典出片机位（含 10 周年 / 冬日季限定） ——
-  { id: 'castle-photo', name: '城堡正面 × 10 周年庆典标志', short: '城堡正面', land: 'gardens', x: 197, y: 279,
-    kind: 'photo', source: media('腾讯新闻 · 10 周年标志亮相城堡', 'https://news.qq.com/rain/a/20260101A01QOQ00?media_id=&suid='), status: 'unverified',
-    limited: '10 周年', note: '奇想花园中轴退后竖拍 0.5x，人站在中轴下方 1/4；蓝调时刻城堡亮灯最好看。庆典标志 12 月是否仍在请现场确认。' },
-  { id: 'snow-photo', name: '米奇大街飞雪', short: '大街飞雪', land: 'avenue', x: 186, y: 437,
-    kind: 'photo', source: sources.winter, status: 'unverified', limited: '冬日季',
-    note: '飞雪前 5 分钟站到街道中段，1/250s 冻住雪片或 1/30s 拍雪丝，街灯作侧逆光。飞雪时间先在官方 App 确认。' },
-  { id: 'tree-photo', name: '奇想花园米奇魔法圣诞树', short: '魔法圣诞树', land: 'gardens', x: 222, y: 346,
-    kind: 'photo', source: media('MICECN · 冬日季发布', 'https://www.micecn.com/articles/show/12290'), status: 'unverified', limited: '冬日季',
-    note: '全度假区最高的圣诞树。退远竖拍，人在树下偏一侧；亮灯后用夜景人像让灯串虚化成光斑。' },
-  { id: 'zoo-photo', name: '疯狂动物城角色雪人', short: '动物城雪人', land: 'zoo', x: 300, y: 110,
-    kind: 'photo', source: media('ETtoday · 冬日季报道', 'https://travel.ettoday.net/article/3266204.htm'), status: 'unverified', limited: '冬日季',
-    note: '2026 冬日季新增角色雪人造景。蹲低与雪人齐高并排站，暖色滤镜；具体位置以现场为准。' },
-  { id: 'tron-photo', name: '创极速光轮蓝调天篷', short: '光轮天篷', land: 'tomorrow', x: 26, y: 200,
-    kind: 'photo', source: media('Commons 实拍', 'https://commons.wikimedia.org/wiki/File:Tron_Lightcycle_Power_Run_at_Night.jpg'), status: 'unverified',
-    note: '日落后 15–25 分钟低机位仰拍，天篷占画面上 2/3，人站在下方三分线。' },
-  { id: 'cove-photo', name: '宝藏湾隔湖望城堡', short: '隔湖望城堡', land: 'cove', x: 284, y: 290,
-    kind: 'photo', source: media('Commons 实拍', 'https://commons.wikimedia.org/wiki/File:Enchanted_Storybook_Castle_from_Shipwreck_Shore_(29586820036).jpg'), status: 'unverified',
-    note: '从宝藏湾水边隔湖拍城堡，人站栏杆前侧身，城堡放在肩膀上方。' },
-  { id: 'toys-photo', name: '玩具总动员园区入口', short: '玩具入口', land: 'toys', x: 114, y: 112,
-    kind: 'photo', source: media('Commons 实拍', 'https://commons.wikimedia.org/wiki/File:Shanghai_Toy_Story_Land.jpg'), status: 'unverified',
-    note: '超大比例玩具场景，用 0.5x 让人显得“变小”，人站画面下方中间。' },
-  { id: 'entry-photo', name: '入园处 10 周年玲娜贝儿打卡', short: '入口打卡', land: 'avenue', x: 228, y: 494,
-    kind: 'photo', source: media('官网娱乐目录（英文）', 'https://www.shanghaidisneyresort.com/en/entertainment/'), status: 'unverified', limited: '10 周年',
-    note: '官网列表有 Celebrate the 10th Birthday with LinaBell at the Entry Portal，场次待核。入园后先拍，早上人少。' },
-  { id: 'town-photo', name: '迪士尼小镇 10 周年地标圣诞树（园外）', short: '小镇圣诞树', land: 'avenue', x: 62, y: 468,
-    kind: 'photo', source: media('搜狐 · 2026 上海圣诞活动汇总', 'https://www.sohu.com/a/1109789246_391486'), status: 'unverified', limited: '冬日季 · 园外',
-    note: '离园顺路拍：打卡 12.1–2027.1.3。亮灯礼与集市只在周五至周日及 12.24、12.31 举行——12.23 周三不举行，别专程等。' },
+  // —— 全园机位：暂时清空，等主人提供机位与样例图后按 kind: 'photo' 原格式直接追加（地图 / 列表 / 详情无需改动） ——
 ] satisfies Extra[]).map(withPhoto)
 export const places: Place[] = [...rides, ...extras]
+// 已下线的旧预填机位：旧存档 / 旧备份里的路线站点若引用它们，读取时安全忽略，其余数据原样保留
+export const retiredIds = new Set(['castle-photo', 'snow-photo', 'tree-photo', 'zoo-photo', 'tron-photo', 'cove-photo', 'toys-photo', 'entry-photo', 'town-photo'])
 export const byId = new Map(places.map(p => [p.id, p]))
 export const overview = new Set(['zoo', 'soaring', 'tron', 'pirates', 'mine', 'peter', 'pooh', 'buzz', 'rapids', 'rex', 'dumbo', 'carousel'])
 export const statusName = {

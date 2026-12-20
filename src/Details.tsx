@@ -8,6 +8,7 @@ import { Name, scoreName, scoreRamp } from './theme'
 import { lands, passFor } from './trip'
 import { activePlan } from './planning'
 import { effective, used } from './Map'
+import { usePullToDismiss } from './dismiss'
 
 export function Reference({ source }: { source?: Source }) {
   return source && <a className="ref" href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowUpRight size={13}/></a>
@@ -21,6 +22,8 @@ function Dialog({ close, children, label, fullscreen = false }: {
     d.showModal()
     return () => d.close()
   }, [])
+  // 抽屉：抓手 / 标题栏随时下拉，正文到顶后下拉；灯箱：任意位置下拉。右上角 X 保留为备用出口
+  usePullToDismiss(dialog, close, fullscreen ? 'lightbox' : 'sheet')
   return <dialog ref={dialog} className={fullscreen?'lightbox':'sheet'} aria-label={label}
     onCancel={e => { e.preventDefault(); e.stopPropagation(); close() }}
     onClick={e => { if (e.target === dialog.current) { e.stopPropagation(); close() } }}>
@@ -102,7 +105,7 @@ export function Details({ p, state, change, close, toggleRoute }: {
           pass ? blocked ? '维修失效 · 请向购票方协商换退' : used(p,state) ? '优速通已核销' : '优速通可用 · 待核销' : '套餐未包含'}</b></div>
       </div>
     </>}
-    {p.kind !== 'ride' && p.assets?.length && <><h3>{p.kind==='photo'?'机位实拍参考':'现场实拍'} <small>点图放大</small></h3>
+    {p.kind !== 'ride' && p.assets?.length && <><h3>{p.kind==='photo'?'机位样例':'现场实拍'} <small>点图放大</small></h3>
       <Gallery assets={p.assets.filter(a=>a.status==='verified')} name={p.short}/></>}
     {p.kind === 'game' && <p className="notice">{p.source?'官网有条目':'待核实'} · 额外付费 · {p.prize}</p>}
     {p.note && <p className="notice">{p.note}</p>}

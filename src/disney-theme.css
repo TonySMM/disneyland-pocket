@@ -29,19 +29,22 @@
 .landSign.gate{font-size:10px;letter-spacing:.2em;color:var(--gold-700);background:rgba(255,251,243,.9);border:1px solid var(--gold-400);border-radius:999px;padding:3px 8px;z-index:5}
 
 /* 图钉：主角勋章 */
-.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;transform:none;touch-action:none;z-index:3;border-radius:50%;transition:opacity var(--dur-2);-webkit-user-select:none;user-select:none}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;transform:none;touch-action:none;z-index:3;border-radius:50%;transition:none;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
 /* Bug 3 根因：全局 button:active{transform:scale(.97)} 会整体替换 .pin 原来的 translate(-50%,-50%) 居中，
    按下瞬间图钉向右下跳 22px、抬手落在热区外点不开。现在用负 margin 居中、按下不再改 transform，只加金色光环。 */
-.pin:active:not(:disabled),.pin:focus-visible{transform:none}
+.pin:active:not(:disabled),.pin:focus-visible{transform:none;outline:none}
 .pin *{pointer-events:none}
-.pin:active .marker{box-shadow:0 0 0 var(--ringW) var(--ring),0 0 0 calc(var(--ringW) + 3px) rgba(201,165,90,.55),0 3px 6px rgba(15,27,61,.3)}
+/* 第二轮跳动根因（像素实测）：按下时 :active 给 .marker 加一圈 +3px 金色光环，图钉视觉上“鼓一下再缩回”——
+   按下 / 松手不再改变任何外观，打开抽屉本身就是反馈 */
+.pin:focus-visible .marker{outline:2.5px solid var(--gold-500);outline-offset:3px}
 .marker{--fill:#E6EDF7;--fg:#0F1B3D;--ring:#FFFBF3;--ringW:2px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;position:relative;
   background:var(--fill);color:var(--fg);box-shadow:0 0 0 var(--ringW) var(--ring),0 0 0 calc(var(--ringW) + .8px) rgba(15,27,61,.55),0 3px 6px rgba(15,27,61,.3)}
 .marker:after{content:"";position:absolute;left:50%;bottom:-7px;width:8px;height:8px;margin-left:-4px;background:var(--ring);transform:rotate(45deg);z-index:-1;
   box-shadow:1px 1px 0 rgba(15,27,61,.4)}
 .pin.top .marker{width:34px;height:34px}
 .sparkle{position:absolute;top:-15px;left:50%;width:12px;height:12px;margin-left:-6px;fill:var(--gold-500);stroke:#FFFBF3;stroke-width:.8;animation:twinkle 4s ease-in-out infinite;overflow:visible}
-@keyframes twinkle{50%{opacity:.55;transform:scale(.82)}}
+@keyframes twinkle{50%{opacity:.55}}
 .pin.compact{z-index:2}
 .compact .marker{width:22px;height:22px;--ringW:1.5px}
 .compact .marker:after{display:none}
@@ -85,6 +88,9 @@
 .zoomGroup{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;background:rgba(255,251,243,.94);border-radius:16px;border:1px solid var(--gold-400);box-shadow:var(--sh-2);z-index:7;overflow:hidden}
 .zoomGroup button{width:40px;height:40px;color:var(--royal-800)}
 .zoomGroup button+button{border-top:1px solid var(--paper-300)}
+.legendNotice{flex:1;min-width:0;margin:0;text-align:center;font-size:10.5px;line-height:1.35;font-weight:600;color:var(--gold-700);animation:fadeIn var(--dur-2) var(--ease-out)}
+.legendNotice span{display:inline-block;white-space:nowrap}
+.emptyPhoto{text-align:center;padding:10px;border:1px dashed var(--gold-400);border-radius:var(--r-sm);color:var(--gold-700)}
 .mapCaption{position:absolute;left:10px;bottom:12px;font-size:10px;color:var(--gold-700);pointer-events:none;background:rgba(255,251,243,.9);border:1px solid var(--paper-300);border-radius:999px;padding:4px 10px;z-index:7;letter-spacing:.04em}
 
 /* ============ §3.2 33VIP 锯齿票券 ============ */

@@ -1,5 +1,5 @@
 {
-  "totalBytes": 15026906,
+  "totalBytes": 14274058,
   "images": [
     {
       "placeId": "buzz",
@@ -274,23 +274,6 @@
       "checkedAt": "2026-12-19T14:51:35.189Z"
     },
     {
-      "placeId": "castle-photo",
-      "role": "subject",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Shanghai_Disneyland_Castle_Night.jpg/960px-Shanghai_Disneyland_Castle_Night.jpg",
-      "localPath": "/photos/castle-photo/subject.jpg",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_Castle_Night.jpg",
-      "author": "Memm",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "bytes": 189297,
-      "width": 960,
-      "height": 1003,
-      "contentType": "image/jpeg",
-      "httpStatus": 200,
-      "originalBytes": 289194,
-      "checkedAt": "2026-12-19T15:24:47.782Z"
-    },
-    {
       "placeId": "castle",
       "role": "sample1",
       "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/18-03-12_ShanghaiDisney_013.jpg/960px-18-03-12_ShanghaiDisney_013.jpg",
@@ -359,23 +342,6 @@
       "checkedAt": "2026-12-19T14:51:38.812Z"
     },
     {
-      "placeId": "cove-photo",
-      "role": "subject",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Enchanted_Storybook_Castle_from_Shipwreck_Shore_%2829586820036%29.jpg/960px-Enchanted_Storybook_Castle_from_Shipwreck_Shore_%2829586820036%29.jpg",
-      "localPath": "/photos/cove-photo/subject.jpg",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Enchanted_Storybook_Castle_from_Shipwreck_Shore_(29586820036).jpg",
-      "author": "Jeremy Thompson from Los Angeles, California",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "bytes": 88436,
-      "width": 960,
-      "height": 640,
-      "contentType": "image/jpeg",
-      "httpStatus": 200,
-      "originalBytes": 127781,
-      "checkedAt": "2026-12-19T15:24:50.605Z"
-    },
-    {
       "placeId": "dumbo",
       "role": "sample1",
       "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Dumbo_the_Flying_Elephant_%2829331972100%29.jpg/960px-Dumbo_the_Flying_Elephant_%2829331972100%29.jpg",
@@ -442,23 +408,6 @@
       "httpStatus": 200,
       "originalBytes": 620076,
       "checkedAt": "2026-12-19T14:51:41.214Z"
-    },
-    {
-      "placeId": "entry-photo",
-      "role": "subject",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Shanghai_Disneyland_Park_Main_Entry.jpg/960px-Shanghai_Disneyland_Park_Main_Entry.jpg",
-      "localPath": "/photos/entry-photo/subject.jpg",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Disneyland_Park_Main_Entry.jpg",
-      "author": "Baycrest",
-      "license": "CC BY-SA 2.5",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-      "bytes": 107087,
-      "width": 960,
-      "height": 640,
-      "contentType": "image/jpeg",
-      "httpStatus": 200,
-      "originalBytes": 155964,
-      "checkedAt": "2026-12-19T15:24:52.978Z"
     },
     {
       "placeId": "grid",
@@ -1652,23 +1601,6 @@
       "checkedAt": "2026-12-19T14:51:40.938Z"
     },
     {
-      "placeId": "snow-photo",
-      "role": "subject",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mickey_Avenue_%2828995477924%29.jpg/960px-Mickey_Avenue_%2828995477924%29.jpg",
-      "localPath": "/photos/snow-photo/subject.jpg",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Mickey_Avenue_(28995477924).jpg",
-      "author": "Jeremy Thompson from Los Angeles, California",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "bytes": 113369,
-      "width": 853,
-      "height": 1280,
-      "contentType": "image/jpeg",
-      "httpStatus": 200,
-      "originalBytes": 231480,
-      "checkedAt": "2026-12-19T15:24:48.662Z"
-    },
-    {
       "placeId": "soaring",
       "role": "sample1",
       "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Soaring_Over_the_Horizon_%2828996611764%29.jpg/960px-Soaring_Over_the_Horizon_%2828996611764%29.jpg",
@@ -1941,23 +1873,6 @@
       "checkedAt": "2026-12-19T14:51:38.382Z"
     },
     {
-      "placeId": "toys-photo",
-      "role": "subject",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shanghai_Toy_Story_Land.jpg/960px-Shanghai_Toy_Story_Land.jpg",
-      "localPath": "/photos/toys-photo/subject.jpg",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shanghai_Toy_Story_Land.jpg",
-      "author": "M Town Citizen",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "bytes": 176072,
-      "width": 960,
-      "height": 720,
-      "contentType": "image/jpeg",
-      "httpStatus": 200,
-      "originalBytes": 248905,
-      "checkedAt": "2026-12-19T15:24:51.865Z"
-    },
-    {
       "placeId": "trail",
       "role": "sample1",
       "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Camp_Discovery_%2828995546344%29.jpg/960px-Camp_Discovery_%2828995546344%29.jpg",
@@ -2024,23 +1939,6 @@
       "httpStatus": 200,
       "originalBytes": 687847,
       "checkedAt": "2026-12-19T14:51:43.363Z"
-    },
-    {
-      "placeId": "tree-photo",
-      "role": "subject",
-      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Gardens_of_Imagination_%2828995478444%29.jpg/960px-Gardens_of_Imagination_%2828995478444%29.jpg",
-      "localPath": "/photos/tree-photo/subject.jpg",
-      "sourcePage": "https://commons.wikimedia.org/wiki/File:Gardens_of_Imagination_(28995478444).jpg",
-      "author": "Jeremy Thompson from Los Angeles, California",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "bytes": 78587,
-      "width": 960,
-      "height": 640,
-      "contentType": "image/jpeg",
-      "httpStatus": 200,
-      "originalBytes": 122908,
-      "checkedAt": "2026-12-19T15:24:49.655Z"
     },
     {
       "placeId": "tron",

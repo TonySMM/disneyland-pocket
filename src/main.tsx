@@ -72,6 +72,8 @@ function App() {
     if (next === '地图') setList(false)
   }
   const remaining = validPasses.length-state.redemptions.length
+  // 全园机位暂时清空：筛选胶囊保留为空入口，打开时只给一句轻提示
+  const photoEmpty = filter.photo && !places.some(p=>p.kind==='photo')
   const visible = places.filter(p=>p.kind==='ride' ? !filter.high || effective(p,state)>=4 : filter[p.kind])
   const passesPage = <>
     <div className="passSummary ticketCard">
@@ -115,7 +117,7 @@ function App() {
       ['入园与快通', '33VIP 包含免排队入园，具体入口、集合与核销方式请向购票方确认。不要据此推断可以提前入园。热力追踪不在套餐内。'],
       ['买玩偶前先看规则', '官方 App 没有可依赖的常态“首次入园选区域抽奖打折买娃娃”福利。特选商品抽签通常是购买资格，优惠中心和套票券另有门槛。节庆活动需看当期公告，热门达菲款不预设有折扣，年卡优惠另看适用范围。'],
       ['冬日保暖与饮水', '备好防风外套、手套和充电宝。等夜秀前先安排室内休息。免费直饮水点可查官方 App，餐厅能否提供免费冰水请现场询问。'],
-      ['如何读地图', '双指捏合、双击空白或使用按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。休息、互动和机位独立显示。'],
+      ['如何读地图', '单指拖动平移，双指捏合或右上角按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。休息区、付费互动可单独打开；全园机位暂时留空，等你提供机位与样例图后再加入。详情抽屉向下滑即可关闭。'],
       ['默认分从哪里来', '18 个乘坐项目参考 Disney Park Nerds 的推荐层级，从“必玩”到“排队短再玩”映射 5 至 1 分。其余 13 项结合公开体验评述和冬日适宜程度给出建议。每项出处见详情底部，分值不代表游客平均分或海报星级。'],
     ].map(([title,body])=><section className="panel guide" key={title}><b><i aria-hidden="true">✦</i>{title}</b><p>{body}</p></section>)}
     <h3>资料出处 · 2026-12-19 核对</h3>
@@ -144,10 +146,13 @@ function App() {
         </button>
       })}
       {!visible.length && <p>当前没有符合条件的地点，请调整筛选。</p>}
-    </main> : <ParkMap visible={visible} open={pick} linking={linking} passes={filter.passes} reveal={filter.high} state={state}/>}
+      {photoEmpty && <p className="fine emptyPhoto">暂无全园机位 · 待你提供机位与样例图</p>}
+    </main> : <ParkMap visible={visible} open={pick} linking={linking} passes={filter.passes} reveal={filter.high} state={state} frozen={!!detail}/>}
     <div className="legend">
       {!list && <button className="linkToggle" aria-pressed={linking} onClick={()=>{setLinking(!linking);setHint('')}}><Route size={16}/>{linking?'结束连线':'连线模式'}</button>}
-      <b>{list?'想玩程度':'评分'}</b><div className="swatches" title="分越高颜色越深">{levels.map(n=><span key={n} title={scoreName[n]} className={n===5?'top':''} style={{background:scoreRamp[n].fill,color:scoreRamp[n].fg}}>{n}</span>)}</div>
+      {/* 全园机位为空时，图例位置换成一句轻提示：不压地图上任何图钉 / 标牌，也不改变地图高度 */}
+      {photoEmpty && !list ? <small className="legendNotice" role="status"><span>暂无全园机位 · </span><span>待你提供机位与样例图</span></small> : <>
+      <b>{list?'想玩程度':'评分'}</b><div className="swatches" title="分越高颜色越深">{levels.map(n=><span key={n} title={scoreName[n]} className={n===5?'top':''} style={{background:scoreRamp[n].fill,color:scoreRamp[n].fg}}>{n}</span>)}</div></>}
       <button className="switch" onClick={()=>setList(!list)}>{list?<MapIcon size={16}/>:<List size={17}/>}{list?'地图':'列表'} · {visible.filter(p=>p.kind==='ride').length}</button>
     </div>
   </>

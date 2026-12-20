@@ -2,12 +2,12 @@ import { activePlan, departure, removePlan, reorder, savePlan, stats, toggle, wa
 import { backup, restore } from '../src/storage'
 import { calendar, fold } from '../src/calendar'
 import assert from 'node:assert/strict'
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import sharp from 'sharp'
 import research from '../data-research/remaining-22.json'
 import report from '../data-research/photo-cache-report.json'
 import { checkIds, checklist } from '../src/checklist'
-import { places, byId, rides, extras, overview, colors, levels, coreIds } from '../src/places'
+import { places, byId, rides, extras, overview, colors, levels, coreIds, retiredIds } from '../src/places'
 import { scoreRamp } from '../src/theme'
 import { trip, sources, sessions, canRedeem, validPasses, lands } from '../src/trip'
 import { isScore, parseState, blank, redeem } from '../src/storage'
@@ -30,8 +30,10 @@ assert.equal(extras.filter(p=>p.kind==='game' && p.source?.status==='verified').
 assert.equal(byId.get('toss')?.name, '史迪奇星球投投乐')
 assert.match(byId.get('toss')!.note!,/原名在营/)
 assert.match(byId.get('rocket')!.note!,/疑似更名待现场核实/)
-assert.equal(extras.filter(p=>p.kind==='photo').length, 9)
-assert.match(byId.get('town-photo')!.note!,/12\.23 周三不举行/)
+// 全园机位暂时清空（等主人提供机位与样例图）：旧 9 个预填机位全部下线，筛选胶囊保留为空入口
+assert.equal(extras.filter(p=>p.kind==='photo').length, 0)
+assert.equal(retiredIds.size, 9)
+for (const id of retiredIds) assert.ok(!byId.has(id) && !existsSync('public/photos/'+id), id)
 for (const p of places) {
   assert.ok(p.land in lands && p.x>=0 && p.y>=0 && p.x<=400 && p.y<=540, p.id)
   if (p.kind==='game') assert.ok(p.prize)
@@ -126,11 +128,17 @@ for (const a of report.images) {
   assert.ok(a.width<=960 && a.height<=1280)
   await image.raw().toBuffer()
 }
+// 无孤儿文件、无死链：public/photos 下每张 JPEG 都在报告（= SW 预缓存清单）里，页面引用的每张图都有离线文件
+const onDisk=readdirSync('public/photos',{withFileTypes:true}).filter(d=>d.isDirectory())
+  .flatMap(d=>readdirSync('public/photos/'+d.name).map(f=>'/photos/'+d.name+'/'+f))
+assert.deepEqual(onDisk.sort(),report.images.map(a=>a.localPath).sort())
+for (const a of places.flatMap(p=>p.assets ?? [])) if (a.localPath) assert.ok(report.images.some(v=>v.localPath===a.localPath),a.id)
+assert.equal(allRide.filter(a=>report.images.some(v=>v.localPath===a.localPath)).length,124)
 console.log('图片通过 ·',report.images.length,'张 JPEG /',report.totalBytes,'字节，已检查来源、尺寸及完整解码')
 const brightness = levels.map(n=>[1,3,5].map(i=>parseInt(colors[n].slice(i,i+2),16)).reduce((s,c)=>s+c,0))
 assert.ok(brightness.every((v,i)=>!i || v<brightness[i-1]))
 assert.ok(levels.every(n=>scoreRamp[n].fill===colors[n]))
-console.log('目录通过 · 8 园区 / 31 体验 / 124 图位 /',rests.length,'休息 / 5 互动 / 9 机位')
+console.log('目录通过 · 8 园区 / 31 体验 / 124 图位 /',rests.length,'休息 / 5 互动 / 0 机位（待主人提供）')
 assert.deepEqual(trip.passes.map(p=>p.placeId), ['soaring','rapids','tron','mine','pirates','pooh','peter','buzz'])
 assert.equal(validPasses.length, 7)
 assert.ok(trip.passes.every(p=>overview.has(p.placeId) && byId.get(p.placeId)?.kind==='ride'))
@@ -166,6 +174,11 @@ assert.deepEqual(dirty.redemptions,state.redemptions)
 assert.deepEqual(activePlan(dirty).stops,activePlan(state).stops)
 const legacy=parseState(JSON.stringify({...state,schemaVersion:1,route:activePlan(state).stops}))
 assert.deepEqual(legacy,state)
+// 旧存档 / 旧备份里引用了已下线机位：安全忽略这些站点，评分、核销、备注、其他站点与方案全部原样保留
+const withRetired={...state,plans:[{...activePlan(state),stops:[{kind:'place',id:'castle-photo'},...activePlan(state).stops,{kind:'place',id:'town-photo'}]}]}
+assert.deepEqual(parseState(JSON.stringify(withRetired)),state)
+assert.deepEqual(parseState(JSON.stringify({...withRetired,schemaVersion:1,route:withRetired.plans[0].stops})),state)
+assert.deepEqual(restore(backup(withRetired as typeof state)),state)
 console.log('行程通过 · 7 张可用 / 维修锁定 / 身高分离 / 存档迁移与异常过滤')
 let multi=savePlan(state,'雨天备选',true)
 assert.equal(activePlan(multi).stops.length,0)

@@ -46,8 +46,12 @@ interface Props {
   passes: boolean
   reveal: boolean
   linking: boolean
+  /** 详情抽屉打开期间冻结地图尺寸：iOS 工具栏 / 视口在弹层开合时抖 1px 也不再触发整图重排 */
+  frozen?: boolean
 }
-export function ParkMap({ visible, state, open, passes, reveal, linking }: Props) {
+// 贴齐设备像素（iPhone 15 Pro = 3x）：图层位移与图钉坐标不落在 1/3 像素之间，合成层切换时不再重新取整“抖”半像素
+const snap = (v: number) => { const d = globalThis.devicePixelRatio || 1; return Math.round(v * d) / d }
+export function ParkMap({ visible, state, open, passes, reveal, linking, frozen = false }: Props) {
   const area = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 393, h: 540 })
   const [view, setView] = useState<View>(initial)
@@ -55,11 +59,18 @@ export function ParkMap({ visible, state, open, passes, reveal, linking }: Props
   const moved = useRef(false)
   const unit = Math.min(size.w / 400, size.h / 540)
   const scale = unit * view.scale
+  const freeze = useRef(frozen)
+  const measured = useRef<{ w: number; h: number } | null>(null)
+  const apply = () => { const m = measured.current; if (m) setSize(old => old.w === m.w && old.h === m.h ? old : m) }
+  useLayoutEffect(() => {
+    freeze.current = frozen
+    if (!frozen) apply()
+  }, [frozen])
   useLayoutEffect(() => {
     // 只在尺寸真的变化时更新；不再因摘要栏/工具栏高度抖动把用户的缩放重置（Bug 2）
     const observer = new ResizeObserver(([e]) => {
-      const w = Math.round(e.contentRect.width), h = Math.round(e.contentRect.height)
-      setSize(old => old.w === w && old.h === h ? old : { w, h })
+      measured.current = { w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }
+      if (!freeze.current) apply()
     })
     const el = area.current!
     observer.observe(el)
@@ -211,8 +222,9 @@ export function ParkMap({ visible, state, open, passes, reveal, linking }: Props
     <div className="gestures" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       onLostPointerCapture={up} onPointerLeave={e => { if (e.pointerType === 'mouse') up(e) }}
       onClickCapture={e => { if (moved.current && e.detail) { e.stopPropagation(); e.preventDefault() } }}>
-      <div className="world" style={{ width: 400*scale, height: 540*scale,
-        transform: `translate3d(${view.x-200*scale}px,${view.y-270*scale}px,0)` }}>
+      {/* 以“已测量尺寸”的中心定位（而非 CSS 50%）：抽屉打开期间尺寸冻结时，视口抖动也不会把整张图推上推下 */}
+      <div className="world" style={{ width: 400*scale, height: 540*scale, left: snap(size.w/2), top: snap(size.h/2),
+        transform: `translate3d(${snap(view.x-200*scale)}px,${snap(view.y-270*scale)}px,0)` }}>
         <Artwork/>
         {routePath && <svg className="art routeLine" viewBox="0 0 400 540" aria-hidden="true">
           <path d={routePath} fill="none" stroke="#FFFBF3" strokeOpacity=".9" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
@@ -225,9 +237,9 @@ export function ParkMap({ visible, state, open, passes, reveal, linking }: Props
           })}
         </svg>}
         {signPos.map(s => <span key={s.land} className={'landSign '+(s.cloud?'cloud':'ribbon')} aria-hidden="true"
-          style={{ left: s.x*scale, top: s.y*scale, '--tone': landTone[s.land], '--ink': landInk[s.land], '--s': ss } as CSSProperties}>
+          style={{ left: snap(s.x*scale), top: snap(s.y*scale), '--tone': landTone[s.land], '--ink': landInk[s.land], '--s': ss } as CSSProperties}>
           <span>{s.text}</span></span>)}
-        <span className="landSign gate" aria-hidden="true" style={{ left: 190*scale, top: 530*scale, '--s': ss } as CSSProperties}>乐园入口</span>
+        <span className="landSign gate" aria-hidden="true" style={{ left: snap(190*scale), top: snap(530*scale), '--s': ss } as CSSProperties}>乐园入口</span>
         {info.map(({ p, compact, score, stop }) => {
           const done = used(p, state)
           const maintenance = p.status === 'maintenance'
@@ -237,7 +249,7 @@ export function ParkMap({ visible, state, open, passes, reveal, linking }: Props
           return <button key={p.id} aria-label={p.id==='zoo' ? p.name+' · 无快通 · 建议首冲' : p.name} aria-pressed={linking?!!stop:undefined} data-place={p.id} data-score={score}
             title={lands[p.land]+' · '+p.name}
             className={`pin ${p.kind} ${compact ? 'compact' : ''} ${done?'done':''} ${stop?'inRoute':''} ${maintenance?'closed':''} ${score===5?'top':''}`}
-            style={{ left: p.x*scale, top: p.y*scale }}
+            style={{ left: snap(p.x*scale), top: snap(p.y*scale) }}
             onClick={() => open(p)}>
             <span className="marker" style={tone && !maintenance ? { '--fill': tone.fill, '--fg': tone.fg, '--ring': tone.ring, '--ringW': tone.ringW+'px' } as CSSProperties : undefined}>
               <Icon size={compact?12:p.kind==='ride'?16:13} strokeWidth={2.2}/>
