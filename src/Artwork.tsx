@@ -1,3 +1,5 @@
+import layout from '../data-research/geo-layout.json'
+import { projectRing, northAngle } from './geo'
 import { memo, useState } from 'react'
 import { Image as ImageIcon } from 'lucide-react'
 import type { Asset, Land } from './model'
@@ -6,7 +8,7 @@ import { sessions } from './trip'
 import { places } from './places'
 import { landTone } from './theme'
 
-// 原创手绘水彩风底图，坐标系与 places.ts 一致：400 × 540，入口在下方正中，面朝城堡左西右东。
+// 原创手绘水彩风底图，坐标系与 places.ts 一致：400 × 540，按入口到城堡轴朝上，罗盘指示真北。
 export type P = [number, number]
 export function smooth(points: P[], closed = true) {
   const n = points.length
@@ -20,41 +22,17 @@ export function smooth(points: P[], closed = true) {
   }
   return closed ? d + 'Z' : d
 }
-
-const regions: Record<Land, P[]> = {
-  toys: [[14, 65], [61, 36], [112, 45], [119, 100], [104, 157], [60, 169], [16, 154]],
-  tomorrow: [[14, 160], [66, 174], [103, 164], [112, 215], [97, 265], [110, 313], [79, 349], [15, 326]],
-  fantasy: [[116, 45], [190, 19], [273, 31], [284, 94], [292, 143], [252, 203], [229, 234], [166, 234], [111, 203], [105, 163], [122, 103]],
-  zoo: [[275, 31], [330, 10], [387, 43], [384, 109], [337, 134], [293, 136], [285, 89]],
-  cove: [[295, 141], [359, 150], [389, 187], [390, 302], [345, 337], [280, 329], [255, 293], [259, 212]],
-  gardens: [[111, 213], [170, 236], [232, 235], [256, 214], [251, 300], [254, 351], [210, 388], [149, 385], [111, 331], [99, 265]],
-  isle: [[258, 331], [305, 339], [389, 314], [387, 446], [355, 478], [282, 473], [246, 429], [248, 376]],
-  avenue: [[114, 399], [157, 384], [196, 390], [246, 371], [242, 447], [224, 498], [190, 511], [146, 500], [120, 458]],
-}
-const park: P[] = [[9, 57], [65, 24], [113, 31], [193, 8], [269, 21], [334, 4], [393, 38], [383, 126], [396, 185],
-  [397, 319], [395, 449], [357, 488], [272, 480], [234, 506], [190, 520], [130, 497], [102, 412], [105, 361], [44, 349], [6, 321], [5, 171]]
-
-// 城堡背侧的晶彩奇航水系、正面护城河、花园西南池塘以及东部海湾。
-const grottoLake: P[] = [[148,164],[165,137],[200,131],[223,145],[211,168],[189,176],[158,184]]
-const lakeNorth: P[] = [[145,226],[179,231],[199,235],[231,229],[253,227],[239,244],[200,250],[165,243]]
-const gardenPond: P[] = [[129,328],[158,335],[178,356],[200,367],[165,369],[143,354]]
-const bay: P[] = [[268,251],[305,228],[341,242],[351,270],[338,297],[311,291],[283,305],[266,292]]
-const channel: P[] = [[276,292],[300,301],[335,302],[372,290],[356,313],[320,324],[275,319],[261,308]]
-const waters = [lakeNorth, gardenPond, grottoLake, bay, channel]
-
-const roads: P[][] = [
-  [[190, 518], [193, 462], [194, 421], [195, 384], [199, 335], [199, 254]],
-  [[195,384],[136,365],[114,317],[147,273],[199,254],[244,268],[252,323],[235,367],[195,384]],
-  [[114,317],[85,295],[56,268],[53,222]],
-  [[114,317],[93,246],[113,190],[82,145],[85,92],[108,71]],
-  [[199,254],[151,219],[125,162],[151,103],[200,87],[255,116],[270,157],[242,203],[199,254]],
-  [[270,157],[294,113],[322,90],[360,96]],
-  [[244,268],[272,215],[317,205],[357,239],[370,298],[358,334]],
-  [[235,367],[272,380],[312,371],[342,399],[364,433]],
-  [[53,222],[28,255],[43,297],[83,314]],
-  [[142,411],[167,401],[195,384]],
-  [[252,323],[290,333],[328,337],[358,334]],
-]
+const regions = Object.fromEntries(Object.entries(layout.regions).map(([k,v])=>[k,projectRing(v)])) as Record<Land, P[]>
+const park = projectRing(layout.visitorOutline)
+const waters = layout.water.map(group => projectRing(group[0].path))
+// OSM 水体保留内环，主路及建筑使用原折点和圆角笔触，避免平滑算法切穿岸线。
+const path = (way: {path: number[][]}) => 'M' + projectRing(way.path).join('L')
+const boundary = path(layout.park)+'Z'
+const waterPaths = layout.water.map(group => group.map(w=>path(w)+'Z').join(''))
+const roads = layout.roads.map(path).join('')
+const parade = layout.roads.filter(w=>[403969018,494346594].includes(w.id)).map(path).join('')
+const buildings = layout.buildings.map(w=>path(w)+'Z').join('')
+const rapids = layout.rapids.map(path).join('')
 
 const insidePoly = ([x, y]: P, poly: P[]) => {
   let inside = false
@@ -74,15 +52,12 @@ const pines = (() => {
   const rand = seeded(20261223), out: [number, number, number][] = []
   for (let i = 0; i < 900 && out.length < 64; i++) {
     const x = 10 + rand() * 382, y = 20 + rand() * 490
-    if (!insidePoly([x, y], park) || nearPlace(x, y, 17)) continue
+    if (!insidePoly([x, y], park) || nearPlace(x, y, 11)) continue
     if (waters.some(l => insidePoly([x, y], l))) continue
-    if (Math.abs(x - 194) < 13 && y > 250) continue
-    if (x > 150 && x < 250 && y > 140 && y < 232) continue // 城堡
-    if (x > 168 && x < 230 && y > 100 && y <= 140) continue // 城堡尖顶上方留白
-    if (x > 280 && y > 380 && y < 470) continue // 雷鸣山
-    if (x > 286 && y < 66) continue // 动物城天际线
-    if (out.some(([a, b]) => Math.hypot(a - x, b - y) < 11)) continue
-    out.push([x, y, .75 + rand() * .45])
+    if (Math.abs(x - 190) < 13 && y > 243) continue
+    if (Math.hypot(x-190,y-221) < 23 || Math.hypot(x-317,y-352) < 24) continue
+    if (out.some(([a,b])=>Math.hypot(a-x,b-y)<9)) continue
+    out.push([x, y, .43 + rand() * .38])
   }
   return out
 })()
@@ -159,7 +134,20 @@ export const Artwork = memo(function Artwork() {
       <linearGradient id="canopy" x1="0" x2="1"><stop stopColor="#E2F0F9"/><stop offset=".5" stopColor="#96C8E6"/><stop offset="1" stopColor="#6F98C2"/></linearGradient>
     </defs>
 
-    {/* 园区外轮廓：纸面 + 双线描边模拟手绘 */}
+    {/* 园界以外是纸面装饰，不参与投影和点位计算。 */}
+    <g opacity=".7" fill="none" strokeLinecap="round">
+      {[[103,62,28],[196,38,34],[271,52,18]].map(([x,y,r],j)=>
+        <g key={x} transform={`translate(${x} ${y})`} stroke={j===1?'#BB8838':'#9D7350'}>
+          {Array.from({length:16},(_,i)=><g key={i} transform={`rotate(${i*22.5})`}>
+            <path d={`M0 ${r*.22}q${r*.06} ${r*.35} 0 ${r*(i%2?.45:.62)}`} strokeWidth=".8"/>
+            <circle cy={r*(i%2?.78:1)} r=".85" fill="#FFFFFF" strokeWidth=".4"/>
+          </g>)}
+        </g>)}
+      {[[77,36],[141,45],[163,74],[241,32],[312,77],[64,99],[108,422],[230,444]].map(([x,y])=>
+        <path key={x} transform={`translate(${x} ${y})`} d="M0 -5Q.4 -.4 3.5 0Q.4 .4 0 5Q-.4 .4 -3.5 0Q-.4 -.4 0 -5Z" fill="#FFFBF3" stroke="#B88535" strokeWidth=".7"/>)}
+    </g>
+    <path d={boundary} {...sketch} stroke="#B09A66" strokeWidth=".6" strokeDasharray="2 3" opacity=".45"/>
+    {/* 游客区概括线。外侧金色虚线是 OSM 园界，包含后台。 */}
     <path d={smooth(park)} fill="url(#paperGlow)"/>
     <path d={smooth(park)} {...sketch} strokeWidth={1.4}/>
     <path d={smooth(park)} {...sketch} strokeWidth={.5} opacity=".35" transform="translate(1.2 .8)"/>
@@ -171,41 +159,26 @@ export const Artwork = memo(function Artwork() {
       <path d={smooth(pts)} fill="none" stroke={landTone[l]} strokeWidth="1" strokeDasharray="3 2.5" opacity=".55"/>
     </g>)}
 
-    {/* 等高线（探险岛、梦幻世界山丘） */}
-    <g fill="none" stroke="#B9784C" strokeWidth=".5" opacity=".35">
-      {[0, 8, 16].map(o => <path key={o} d={smooth([[262 + o, 470 - o / 2], [300, 360 + o], [380 - o, 370 + o / 2], [384 - o, 470 - o]], false)}/>)}
-    </g>
-    <g fill="none" stroke="#D9A0AE" strokeWidth=".5" opacity=".5">
-      {[0, 7].map(o => <path key={o} d={smooth([[132 + o, 64], [160, 40 + o], [200, 36 + o], [236, 44 + o], [270, 66]], false)}/>)}
-    </g>
-
-    {/* 水面：城堡前湖、宝藏湾、连通水道 */}
-    {waters.map((l, i) => <g key={i}>
-      <path d={smooth(l)} fill="url(#lake)" stroke="#93BCCD" strokeWidth="1.1"/>
-      <path d={smooth(l)} fill="none" stroke="#FFFFFF" strokeWidth=".8" opacity=".7" transform="translate(-.8 -.8)"/>
+    <path d={buildings} fill="#E1BE91" fillOpacity=".38" stroke="#B28251" strokeWidth=".45" strokeLinejoin="round" opacity=".75"/>
+    {waterPaths.map((d,i)=><g key={i} fillRule="evenodd">
+      <path d={d} fill="url(#lake)" stroke="#709DAA" strokeWidth=".85" strokeLinejoin="round"/>
+      <path d={d} fill="none" stroke="#FFF" strokeWidth=".5" opacity=".76" transform="translate(.5 .65)"/>
     </g>)}
-    <g fill="none" stroke="#FFFFFF" strokeWidth=".8" strokeLinecap="round" opacity=".85">
-      <path d="M276 244q5 -3 10 0t10 0M292 262q5 -3 10 0t10 0M278 280q5 -3 10 0t10 0M310 240q4 -2.4 8 0"/>
-      <path d="M160 242q4 -2 8 0M222 240q4 -2 8 0"/>
+    <path d={rapids} fill="none" stroke="#86B9CD" strokeWidth="3" strokeLinejoin="round"/>
+    <path d={rapids} fill="none" stroke="#E7F7FE" strokeWidth=".8" strokeDasharray="6 2"/>
+    <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+      <path d={roads} stroke="#AA8F64" strokeWidth="3.6" opacity=".7"/>
+      <path d={roads} stroke="#FFFBF3" strokeWidth="2.65"/>
+      <path d={parade} stroke="#DDB770" strokeWidth="1.15" strokeDasharray="1 2"/>
+      {[[279,284],[297,306],[172,194],[181,316],[215,266],[164,200]].map(([x,y])=>
+        <path key={x} d={`M${x} ${y}q2 -1.6 4 0t4 0t4 0`} stroke="white" strokeWidth=".9"/>)}
     </g>
-    <ellipse cx="199" cy="306" rx="13" ry="7" fill="url(#lake)" stroke="#93BCCD" strokeWidth="1"/>
-    <path d="M199 306v-6M196 301q3 -4 6 0" stroke="#FFFFFF" strokeWidth=".9" fill="none"/>
-
-    {/* 道路：纸色路面 + 金棕双边 */}
-    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      {roads.map((r, i) => <path key={'e' + i} d={smooth(r, false)} stroke="#D6BF94" strokeWidth={i ? 7 : 11}/>)}
-      {roads.map((r, i) => <path key={'f' + i} d={smooth(r, false)} stroke="#FFFBF3" strokeWidth={i ? 5 : 8.6}/>)}
-      <path d={smooth(roads[0], false)} stroke="#C9A55A" strokeWidth=".9" strokeDasharray="4 4"/>
-    </g>
-    {/* 小桥 */}
-    {[[199, 241], [267, 311]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
-      <path d="M-10 3Q0 -6 10 3" fill="#FFF6E4" stroke="#16264F" strokeWidth=".9"/>
-      <path d="M-7 1.2v-3M-3.5 -.6v-3M0 -1.3v-3M3.5 -.6v-3M7 1.2v-3" stroke="#A9853A" strokeWidth=".6"/>
-    </g>)}
-
+    {/* 松树（自动避开所有项目点位） */}
+    {pines.map(([x, y, s], i) => <Pine key={i} x={x} y={y} s={s}/>)}
+    <g transform="translate(93 176) scale(.62) translate(-25 -120)">
     {/* 玩具总动员：暖黄积木 */}
     <g strokeLinejoin="round" stroke="#7A5A10" strokeWidth=".7">
-      {[[18, 120, '#E2B54F', 'A'], [30, 120, '#D98B4E', 'B'], [24, 109, '#6F98C2', 'C'], [104, 50, '#E2B54F', 'D'], [112, 162, '#C8645A', 'E']].map(([x, y, c, t]) =>
+      {[[18, 120, '#E2B54F', 'A'], [30, 120, '#D98B4E', 'B'], [24, 109, '#6F98C2', 'C']].map(([x, y, c, t]) =>
         <g key={t as string} transform={`translate(${x} ${y})`}>
           <path d="M0 0h11v11h-11z" fill={c as string}/>
           <path d="M0 0l3 -3h11l-3 3zM11 0l3 -3v11l-3 3z" fill="#FFF6E4" opacity=".75"/>
@@ -213,7 +186,8 @@ export const Artwork = memo(function Artwork() {
             fontFamily='"Cormorant Garamond",serif'>{t}</text>
         </g>)}
     </g>
-
+    </g>
+    <g transform="translate(45 221) scale(.63) translate(-63 -216)">
     {/* 明日世界：流线金属天篷与光带 */}
     <g strokeLinecap="round">
       <path d="M16 236C40 196 82 184 114 194C88 200 52 214 16 236Z" fill="url(#canopy)" stroke="#2F5A86" strokeWidth=".8" opacity=".9"/>
@@ -226,7 +200,8 @@ export const Artwork = memo(function Artwork() {
         <circle cy="-10" r="1.3" fill="#C9A55A"/>
       </g>
     </g>
-
+    </g>
+    <g transform="translate(250 194) scale(.56) translate(-268 -120)">
     {/* 梦幻世界：玫瑰粉山丘、矿山、飞翔小船 */}
     <g strokeLinejoin="round">
       {[[150, 58, 22], [262, 60, 18], [140, 186, 14]].map(([x, y, r]) =>
@@ -234,7 +209,7 @@ export const Artwork = memo(function Artwork() {
       <path d="M244 130L258 96L266 106L276 88L290 130Z" fill="url(#peak)" opacity=".85" stroke="#7E4A27" strokeWidth=".7"/>
       <path d="M258 96L262 104L266 106L270 98L276 88L280 99L274 96L268 106" fill="#FFFFFF" stroke="none"/>
       <path d="M246 128Q262 118 276 124T290 120" fill="none" stroke="#5E3C22" strokeWidth=".7" strokeDasharray="1.5 1.2"/>
-      <g transform="translate(150 44) rotate(-8)">
+      <g transform="translate(123 118) rotate(-8)">
         <path d="M-8 2H8L5 6H-5Z" fill="#7E4A27"/><path d="M0 2V-9" stroke="#5E3C22" strokeWidth=".7"/>
         <path d="M.5 -8L7 0H.5Z" fill="#FFF6E4" stroke="#8F4A5C" strokeWidth=".4"/>
         <path d="M-10 9q4 -2 8 0" fill="none" stroke="#C9A55A" strokeWidth=".6" strokeDasharray="1 1.5"/>
@@ -242,7 +217,8 @@ export const Artwork = memo(function Artwork() {
       {[[132, 120], [160, 170], [236, 210], [270, 176], [226, 40], [180, 30]].map(([x, y]) =>
         <g key={x + '' + y} fill="#E8A9B8"><circle cx={x} cy={y} r="1.3"/><circle cx={x + 3} cy={y + 1.5} r="1"/><circle cx={x - 2.5} cy={y + 2} r="1"/></g>)}
     </g>
-
+    </g>
+    <g transform="translate(276 154) scale(.53) translate(-338 -64)">
     {/* 疯狂动物城：都市橘阶梯天际线 */}
     <g strokeLinejoin="round" stroke="#94531F" strokeWidth=".6">
       {[[290, 30, 12], [304, 44, 12], [318, 22, 14], [334, 38, 11], [347, 16, 13], [362, 34, 12], [376, 26, 12]].map(([x, h, w], i) =>
@@ -255,12 +231,11 @@ export const Artwork = memo(function Artwork() {
       <rect x="350" y="6" width="12" height="6" rx="1" fill="#E6CD8E"/>
       <path d="M284 64H392" stroke="#94531F" strokeWidth=".8"/>
     </g>
-
+    </g>
+    <g transform="translate(303 291) scale(.66) translate(-326 -280)">
     {/* 宝藏湾：海盗帆船与木栈道 */}
     <g strokeLinejoin="round">
-      <g stroke="#7E4A27" strokeWidth=".7">{Array.from({ length: 9 }, (_, i) =>
-        <path key={i} d={`M${343 + (i % 2)} ${214 + i * 9.5}h12`}/>)}</g>
-      <path d="M344 212V300M356 212V300" stroke="#7E4A27" strokeWidth=".8"/>
+
       <g transform="translate(326 280)">
         <path d="M-17 2H17L11 10H-11Z" fill="#7E4A27" stroke="#4E2E18" strokeWidth=".6"/>
         <path d="M-6 2V-19M4 2V-23M12 2V-12" stroke="#4E2E18" strokeWidth=".8"/>
@@ -268,10 +243,10 @@ export const Artwork = memo(function Artwork() {
         <path d="M4 -23l6 1.6l-6 1.6Z" fill="#B8453A"/>
         <path d="M-20 12q5 -2.4 10 0t10 0t10 0t10 0" fill="none" stroke="#FFFFFF" strokeWidth=".7"/>
       </g>
-      <g transform="translate(378 196)"><path d="M0 8V-8" stroke="#4E2E18" strokeWidth=".8"/><path d="M0 -8h8v6h-8z" fill="#16264F"/>
-        <circle cx="4" cy="-5" r="1.3" fill="#FFFBF3"/></g>
-    </g>
 
+    </g>
+    </g>
+    <g transform="translate(316 377) scale(.53) translate(-338 -470)">
     {/* 探险岛：赤陶雷鸣山 + 瀑布 */}
     <g strokeLinejoin="round">
       <path d="M282 470L304 424L314 432L338 386L352 404L362 396L388 470Z" fill="url(#peak)" stroke="#7E4A27" strokeWidth=".8"/>
@@ -282,7 +257,8 @@ export const Artwork = memo(function Artwork() {
       <path d="M296 474q6 -2 12 0t12 0t12 0" fill="none" stroke="#93BCCD" strokeWidth=".8"/>
       <path d="M362 430h20M364 430l3 6M370 430l2 6M376 430l2 6" stroke="#5E3C22" strokeWidth=".6" fill="none"/>
     </g>
-
+    </g>
+    <g transform="translate(199 312) scale(.66) translate(-201 -356)">
     {/* 奇想花园：花坛 + 冬日圣诞树 */}
     <g>
       {[[166, 296], [232, 324], [176, 352], [224, 272]].map(([x, y]) => <g key={x + '-' + y}>
@@ -299,7 +275,8 @@ export const Artwork = memo(function Artwork() {
         <path d="M0 -19l.9 2.2l2.4.2l-1.8 1.5l.6 2.3l-2.1-1.3l-2.1 1.3l.6-2.3l-1.8-1.5l2.4-.2Z" fill="#E6CD8E" stroke="#A9853A" strokeWidth=".3"/>
       </g>
     </g>
-
+    </g>
+    <g transform="translate(190 387) scale(.44) translate(-190 -508)">
     {/* 米奇大街：暖砖红欧式屋顶轴线 */}
     {[400, 422, 444, 466].map((y, i) => <g key={y}>
       <House x={175 - i * .6} y={y}/><House x={211 + i * .8} y={y} flip/>
@@ -310,10 +287,8 @@ export const Artwork = memo(function Artwork() {
       <path d="M-22 -6Q0 -22 22 -6" fill="none" stroke="#C9A55A" strokeWidth=".9"/>
       <circle cy="-14" r="2.2" fill="#C9A55A"/>
     </g>
-
-    {/* 松树（自动避开所有项目点位） */}
-    {pines.map(([x, y, s], i) => <Pine key={i} x={x} y={y} s={s}/>)}
-
+    </g>
+    <g transform="translate(202 299) scale(.43) translate(-230 -310)">
     {/* 十二朋友园的生肖墙、M 大街购物廊与甜心糖果以地标入图，不占用可核销项目或机位。 */}
     <g stroke="#956835" strokeWidth=".65" fill="#FFF6E4">
       {Array.from({length:12},(_,i)=><rect key={i} x={214+i*3} y={310+Math.sin(i/4)*5} width="2.6" height="5" rx=".7"/>)}
@@ -321,13 +296,18 @@ export const Artwork = memo(function Artwork() {
       <path d="M164 455v-9l4 5 4-5v9" fill="none" strokeWidth="1.3"/>
       <circle cx="217" cy="461" r="3" fill="#D9A0AE"/>
     </g>
-    <Castle/>
-
+    </g>
+    <g transform="translate(190 249) scale(.56) translate(-199 -222)"><Castle/></g>
+    <g opacity=".55">
+      <path d="M27 447Q51 439 78 449T125 451M254 459Q271 451 299 457T374 452" stroke="#BF9C5B" fill="none" strokeWidth=".7"/>
+      {[[49,441,.85],[64,440,1.35],[73,446,.9],[91,447,1.2],[271,450,.88],[294,450,1.45],[307,453,1],[346,451,.76]].map(([x,y,s])=>
+        <Pine key={x} x={x} y={y} s={s}/>)}
+    </g>
     {/* 冬日雪粒 */}
     <g fill="#FFFFFF">{snow.map(([x, y, r], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={r.toFixed(2)} opacity=".85"/>)}</g>
 
-    {/* 罗盘：放在园区外右下角空白，避开左下角说明胶囊 */}
-    <g id="compass" transform="translate(382 516) rotate(40)">
+    {/* 罗盘：放在园区外左下角空白，避开左下角说明胶囊 */}
+    <g id="compass" transform={`translate(50 385) rotate(${northAngle})`}>
       <circle r="11" fill="#FFFBF3" stroke="#C9A55A" strokeWidth=".8"/>
       <path d="M0 -9L2.2 0L0 9L-2.2 0Z" fill="#16264F"/><path d="M0 -9L2.2 0H-2.2Z" fill="#C9A55A"/>
       <text y="-13" textAnchor="middle" fontSize="6" fontWeight="700" fill="#8C6A24" fontFamily='"Cormorant Garamond",serif'>N</text>

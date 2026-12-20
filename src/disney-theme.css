@@ -64,7 +64,7 @@
 .marker .rush{left:-17px;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--vermilion-600);color:#fff;transform:rotate(-12deg);
   box-shadow:inset 0 0 0 1.4px #B8453A,inset 0 0 0 2.4px #fff,0 1px 3px rgba(15,27,61,.35);animation:stamp 280ms var(--ease-spring) 600ms both}
 .marker .rush i{font-style:normal;font-family:var(--serif);font-size:8px;font-weight:800;writing-mode:vertical-rl;letter-spacing:-.5px}
-@keyframes stamp{from{transform:rotate(-18deg) scale(1.4);opacity:0}}
+@keyframes stamp{from{transform:rotate(-14deg) scale(.92);opacity:0}}
 .marker .repair{left:-34px;bottom:-9px;font-size:9.5px;padding:2px 5px;border-radius:999px;color:#5B5670;background:#FFFBF3;border:1px solid var(--closed-400);white-space:nowrap}
 /* 路线编号勋章 */
 .marker .order{left:-11px;bottom:-9px;width:21px;height:21px;border-radius:50%;background:var(--royal-800);color:var(--gold-300);font-family:var(--latin);font-size:13px;font-weight:700;
@@ -273,3 +273,11 @@
 .pin.show.inRoute .order{background:var(--berry-600);color:white}
 .pin.game.inRoute .order{background:var(--amber-700);color:white}
 .pin.inRoute{z-index:5}
+
+.pin[data-place=pooh] .marker .order{left:auto;right:-9px}
+.osmCredit{position:absolute;right:6px;bottom:12px;padding:5px 7px;font:10px/14px system-ui,sans-serif;color:var(--royal-800);border-radius:14px;background:rgba(255,251,243,.92);z-index:7}
+.mapCaption span{display:inline-block;height:5px;margin-right:4px;border:1px solid currentColor;border-top:0}
+.anchorKey{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#795324;font:11px/18px var(--serif);letter-spacing:.06em;pointer-events:none}
+.anchorKey span{display:inline-block;vertical-align:middle;width:23px;border-top:1px dashed #745529;margin:0 9px 0 2px;position:relative}
+.anchorKey span:before,.anchorKey span:after{content:'';position:absolute;left:-3px;top:-3px;width:5px;height:5px;border-radius:50%;background:#755722;box-shadow:0 0 0 1px #fff}
+.anchorKey span:after{left:auto;right:-5px;top:-6px;width:11px;height:11px;background:var(--royal-800);box-shadow:0 0 0 1px white,0 0 0 2px var(--gold-500)}

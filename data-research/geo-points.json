@@ -1,0 +1,578 @@
+{
+  "zoo": {
+    "lat": 31.1483936,
+    "lng": 121.6555852,
+    "source": "official-cross-ref",
+    "ref": "Zootopia: Hot Pursuit"
+  },
+  "soaring": {
+    "lat": 31.1462046,
+    "lng": 121.6608093,
+    "source": "official-cross-ref",
+    "ref": "Soaring Over the Horizon"
+  },
+  "tron": {
+    "lat": 31.1442413,
+    "lng": 121.6525451,
+    "source": "official-cross-ref",
+    "ref": "TRON Lightcycle Power Run – Presented by Chevrolet"
+  },
+  "pirates": {
+    "lat": 31.1475419,
+    "lng": 121.6575069,
+    "source": "official-cross-ref",
+    "ref": "Pirates of the Caribbean Battle for the Sunken Treasure"
+  },
+  "mine": {
+    "lat": 31.1476374,
+    "lng": 121.6554942,
+    "source": "osm",
+    "ref": "node/4062586398"
+  },
+  "peter": {
+    "lat": 31.1457853,
+    "lng": 121.6536451,
+    "source": "official-cross-ref",
+    "ref": "Peter Pan’s Flight"
+  },
+  "pooh": {
+    "lat": 31.1478273,
+    "lng": 121.6545967,
+    "source": "official-cross-ref",
+    "ref": "The Many Adventures of Winnie the Pooh"
+  },
+  "buzz": {
+    "lat": 31.1431216,
+    "lng": 121.6534521,
+    "source": "osm",
+    "ref": "node/4062667712"
+  },
+  "rapids": {
+    "lat": 31.1452853,
+    "lng": 121.6589059,
+    "source": "official-cross-ref",
+    "ref": "Roaring Rapids"
+  },
+  "rex": {
+    "lat": 31.1455151,
+    "lng": 121.6524042,
+    "source": "official-cross-ref",
+    "ref": "Rex’s Racer"
+  },
+  "dumbo": {
+    "lat": 31.144737,
+    "lng": 121.6555725,
+    "source": "osm",
+    "ref": "way/494510470 · 建筑中心"
+  },
+  "carousel": {
+    "lat": 31.1446927,
+    "lng": 121.6570208,
+    "source": "osm",
+    "ref": "node/4062656450"
+  },
+  "grotto": {
+    "lat": 31.1459039,
+    "lng": 121.6542351,
+    "source": "osm",
+    "ref": "node/4062597432"
+  },
+  "honey": {
+    "lat": 31.1475592,
+    "lng": 121.6546227,
+    "source": "official-cross-ref",
+    "ref": "Hunny Pot Spin"
+  },
+  "castle": {
+    "lat": 31.145746,
+    "lng": 121.6553247,
+    "source": "osm",
+    "ref": "way/494348161 · 建筑中心"
+  },
+  "story": {
+    "lat": 31.146034,
+    "lng": 121.6551375,
+    "source": "official-cross-ref",
+    "ref": "“Once Upon a Time” Adventure"
+  },
+  "maze": {
+    "lat": 31.1467518,
+    "lng": 121.65528,
+    "source": "osm",
+    "ref": "node/4062601091"
+  },
+  "woody": {
+    "lat": 31.1462171,
+    "lng": 121.6530607,
+    "source": "official-cross-ref",
+    "ref": "Woody’s Roundup"
+  },
+  "slinky": {
+    "lat": 31.1453798,
+    "lng": 121.6528303,
+    "source": "official-cross-ref",
+    "ref": "Slinky Dog Spin"
+  },
+  "ropes": {
+    "lat": 31.1457959,
+    "lng": 121.6595384,
+    "source": "osm",
+    "ref": "node/11464749602"
+  },
+  "trail": {
+    "lat": 31.1461511,
+    "lng": 121.6599404,
+    "source": "official-cross-ref",
+    "ref": "Vista Trail at Camp Discovery"
+  },
+  "camp": {
+    "lat": 31.1455727,
+    "lng": 121.6591714,
+    "source": "official-cross-ref",
+    "ref": "Junior Explorers Camp"
+  },
+  "jets": {
+    "lat": 31.1437585,
+    "lng": 121.6543956,
+    "source": "osm",
+    "ref": "way/494979837 · 建筑中心"
+  },
+  "pixar": {
+    "lat": 31.1431609,
+    "lng": 121.6531612,
+    "source": "official-cross-ref",
+    "ref": "Pixar Adventurous Journey"
+  },
+  "stitch": {
+    "lat": 31.1434239,
+    "lng": 121.6540259,
+    "source": "osm",
+    "ref": "node/4062667177"
+  },
+  "grid": {
+    "lat": 31.1438062,
+    "lng": 121.6525742,
+    "source": "official-cross-ref",
+    "ref": "TRON Realm, Chevrolet Digital Challenge"
+  },
+  "canoes": {
+    "lat": 31.1459222,
+    "lng": 121.6578404,
+    "source": "official-cross-ref",
+    "ref": "Explorer Canoes"
+  },
+  "ship": {
+    "lat": 31.1471123,
+    "lng": 121.6586222,
+    "source": "osm",
+    "ref": "node/4062608061"
+  },
+  "splash": {
+    "lat": 31.1470234,
+    "lng": 121.6578649,
+    "source": "osm",
+    "ref": "node/4062601538"
+  },
+  "marvel": {
+    "lat": 31.1446573,
+    "lng": 121.6543635,
+    "source": "osm",
+    "ref": "way/483567881 · 建筑中心"
+  },
+  "iron": {
+    "lat": 31.1446753,
+    "lng": 121.6543718,
+    "source": "official-cross-ref",
+    "ref": "Become Iron Man at the Marvel Universe"
+  },
+  "parade": {
+    "lat": 31.1441254,
+    "lng": 121.6558258,
+    "source": "estimated",
+    "ref": "way/403969018 · 路段参考点"
+  },
+  "winter": {
+    "lat": 31.1451742,
+    "lng": 121.6572474,
+    "source": "estimated",
+    "ref": "way/403969018 · 路段参考点"
+  },
+  "snow": {
+    "lat": 31.1437194,
+    "lng": 121.6576798,
+    "source": "official-cross-ref",
+    "ref": "Mickey’s Snow Magic"
+  },
+  "olaf": {
+    "lat": 31.1453316,
+    "lng": 121.6559894,
+    "source": "official-cross-ref",
+    "ref": "Star Squad: Join Olaf for a Cozy Celebration"
+  },
+  "tree": {
+    "lat": 31.1447684,
+    "lng": 121.6567547,
+    "source": "official-cross-ref",
+    "ref": "Mickey’s Magical Tree Lighting Ceremony"
+  },
+  "frozen": {
+    "lat": 31.146738,
+    "lng": 121.6529309,
+    "source": "estimated",
+    "ref": "way/405016993 · 林间剧场临路侧"
+  },
+  "stunt": {
+    "lat": 31.147157,
+    "lng": 121.6591248,
+    "source": "official-cross-ref",
+    "ref": "Eye of the Storm: Captain Jack’s Stunt Spectacular"
+  },
+  "winter-night": {
+    "lat": 31.1452705,
+    "lng": 121.6559643,
+    "source": "official-cross-ref",
+    "ref": "A Celebration of Disney Winter Frostival"
+  },
+  "night": {
+    "lat": 31.1452829,
+    "lng": 121.6558568,
+    "source": "official-cross-ref",
+    "ref": "ILLUMINATE! A Nighttime Celebration"
+  },
+  "birthday": {
+    "lat": 31.1453672,
+    "lng": 121.6559213,
+    "source": "official-cross-ref",
+    "ref": "Magic Together: A Special 10th Birthday Celebration"
+  },
+  "mickey-book": {
+    "lat": 31.1437983,
+    "lng": 121.6565483,
+    "source": "official-cross-ref",
+    "ref": "Mickey’s Storybook Adventure"
+  },
+  "linabell": {
+    "lat": 31.1454557,
+    "lng": 121.6581574,
+    "source": "official-cross-ref",
+    "ref": "Meet LinaBell - Friendship Point"
+  },
+  "heart": {
+    "lat": 31.1453213,
+    "lng": 121.6557769,
+    "source": "official-cross-ref",
+    "ref": "The Heart of Magic"
+  },
+  "friendship": {
+    "lat": 31.1441359,
+    "lng": 121.6540276,
+    "source": "estimated",
+    "ref": "way/494346594 · 路段参考点"
+  },
+  "pirate-life": {
+    "lat": 31.1471992,
+    "lng": 121.6588743,
+    "source": "official-cross-ref",
+    "ref": "A Pirate’s Life for You!"
+  },
+  "hundred": {
+    "lat": 31.1472242,
+    "lng": 121.6541701,
+    "source": "official-cross-ref",
+    "ref": "A Special Celebration in the Hundred Acre Wood"
+  },
+  "clock": {
+    "lat": 31.1436515,
+    "lng": 121.6578796,
+    "source": "official-cross-ref",
+    "ref": "Celebrate the 10th Birthday with LinaBell at the Entry Portal"
+  },
+  "swing": {
+    "lat": 31.1438171,
+    "lng": 121.6575205,
+    "source": "official-cross-ref",
+    "ref": "Christmas Swing"
+  },
+  "club": {
+    "lat": 31.1442668,
+    "lng": 121.6531512,
+    "source": "official-cross-ref",
+    "ref": "Club Destin-E"
+  },
+  "bin": {
+    "lat": 31.1437495,
+    "lng": 121.6534345,
+    "source": "official-cross-ref",
+    "ref": "Disney Xiaotui: The Magical Recycle Bin"
+  },
+  "zoo-life": {
+    "lat": 31.148285,
+    "lng": 121.6554017,
+    "source": "official-cross-ref",
+    "ref": "Disney Zootopia Comes Alive"
+  },
+  "festival": {
+    "lat": 31.1471137,
+    "lng": 121.6544733,
+    "source": "official-cross-ref",
+    "ref": "Fantasy Festival"
+  },
+  "tales": {
+    "lat": 31.1471913,
+    "lng": 121.6542317,
+    "source": "official-cross-ref",
+    "ref": "Fantasy Storytelling"
+  },
+  "holiday": {
+    "lat": 31.1452406,
+    "lng": 121.6560532,
+    "source": "estimated",
+    "ref": "way/796565273 · 路段参考点"
+  },
+  "roaming": {
+    "lat": 31.1473844,
+    "lng": 121.6586443,
+    "source": "official-cross-ref",
+    "ref": "Pirates Roaming"
+  },
+  "carols": {
+    "lat": 31.1435765,
+    "lng": 121.6577297,
+    "source": "official-cross-ref",
+    "ref": "Shanghai Disney Resort Carolers"
+  },
+  "band": {
+    "lat": 31.1436976,
+    "lng": 121.6576476,
+    "source": "official-cross-ref",
+    "ref": "Shanghai Disneyland Band"
+  },
+  "stitch-live": {
+    "lat": 31.1434492,
+    "lng": 121.6540779,
+    "source": "official-cross-ref",
+    "ref": "Space Chat With Stitch – Interact with Stitch"
+  },
+  "swabbie": {
+    "lat": 31.1471968,
+    "lng": 121.6588383,
+    "source": "official-cross-ref",
+    "ref": "Swabbie Fight"
+  },
+  "taichi": {
+    "lat": 31.1441582,
+    "lng": 121.6561598,
+    "source": "official-cross-ref",
+    "ref": "Tai Chi with Character"
+  },
+  "jam": {
+    "lat": 31.1442317,
+    "lng": 121.6543063,
+    "source": "official-cross-ref",
+    "ref": "The JAMMitors"
+  },
+  "soldiers": {
+    "lat": 31.1452739,
+    "lng": 121.6527219,
+    "source": "official-cross-ref",
+    "ref": "Toy Soldiers Bucket O' Fun"
+  },
+  "troupe": {
+    "lat": 31.1470654,
+    "lng": 121.6544893,
+    "source": "official-cross-ref",
+    "ref": "Traveling Troubadours"
+  },
+  "voodoo": {
+    "lat": 31.1475181,
+    "lng": 121.6579869,
+    "source": "official-cross-ref",
+    "ref": "Voodoo Alley Fight"
+  },
+  "mickey": {
+    "lat": 31.1446334,
+    "lng": 121.655151,
+    "source": "official-cross-ref",
+    "ref": "Meet Mickey - Gardens of Imagination"
+  },
+  "royalty": {
+    "lat": 31.1458419,
+    "lng": 121.6550088,
+    "source": "official-cross-ref",
+    "ref": "Meet Disney Royalty - Enchanted Storybook Castle"
+  },
+  "patrol": {
+    "lat": 31.1441303,
+    "lng": 121.6531821,
+    "source": "official-cross-ref",
+    "ref": "Avengers’ Patrol"
+  },
+  "kevin": {
+    "lat": 31.1463133,
+    "lng": 121.6594276,
+    "source": "official-cross-ref",
+    "ref": "Catch a Glimpse of Kevin"
+  },
+  "avengers": {
+    "lat": 31.1446669,
+    "lng": 121.6544981,
+    "source": "official-cross-ref",
+    "ref": "Heroic Encounter at the Marvel Universe"
+  },
+  "chip-meet": {
+    "lat": 31.1455906,
+    "lng": 121.6590542,
+    "source": "official-cross-ref",
+    "ref": "Meet Chip & Dale at Chip & Dale’s Trading Post"
+  },
+  "donald": {
+    "lat": 31.1455117,
+    "lng": 121.6540324,
+    "source": "official-cross-ref",
+    "ref": "Meet Donald and Friends - Fantasyland"
+  },
+  "duffy": {
+    "lat": 31.1449099,
+    "lng": 121.6577056,
+    "source": "official-cross-ref",
+    "ref": "Meet Duffy and Friends - Mickey Avenue"
+  },
+  "goofy": {
+    "lat": 31.1437444,
+    "lng": 121.6574221,
+    "source": "official-cross-ref",
+    "ref": "Meet Goofy and Friends - Mickey Avenue"
+  },
+  "jack": {
+    "lat": 31.1472115,
+    "lng": 121.6583754,
+    "source": "official-cross-ref",
+    "ref": "Meet Jack Sparrow at the Sparrow’s Nest"
+  },
+  "judy": {
+    "lat": 31.1485216,
+    "lng": 121.6551543,
+    "source": "official-cross-ref",
+    "ref": "Meet Judy & Nick at Zootopia Police Department Recruitment Center"
+  },
+  "minnie": {
+    "lat": 31.1462316,
+    "lng": 121.6536233,
+    "source": "official-cross-ref",
+    "ref": "Meet Minnie Mouse and Friends - Fantasyland"
+  },
+  "pixar-meet": {
+    "lat": 31.1436266,
+    "lng": 121.6532729,
+    "source": "official-cross-ref",
+    "ref": "Meet Pixar Characters at Tomorrowland"
+  },
+  "santa-goofy": {
+    "lat": 31.1437744,
+    "lng": 121.6573221,
+    "source": "official-cross-ref",
+    "ref": "Meet Santa Goofy - Mickey Avenue"
+  },
+  "spider": {
+    "lat": 31.1447032,
+    "lng": 121.6545343,
+    "source": "official-cross-ref",
+    "ref": "Meet Spider-Man at the Marvel Universe"
+  },
+  "portal": {
+    "lat": 31.1436806,
+    "lng": 121.6538415,
+    "source": "official-cross-ref",
+    "ref": "Meet the Friends from Lilo & Stitch at Galaxy Gathering"
+  },
+  "up": {
+    "lat": 31.1464901,
+    "lng": 121.6599306,
+    "source": "official-cross-ref",
+    "ref": "Meet the Character from UP at Happy Circle"
+  },
+  "pooh-meet": {
+    "lat": 31.1477915,
+    "lng": 121.6547937,
+    "source": "official-cross-ref",
+    "ref": "Meet a friend from the Hundred Acre Wood"
+  },
+  "toy-meet": {
+    "lat": 31.1459231,
+    "lng": 121.6527045,
+    "source": "official-cross-ref",
+    "ref": "Meet your Favorite Toys at The Meeting Post"
+  },
+  "annual": {
+    "lat": 31.1464794,
+    "lng": 121.6598467,
+    "source": "official-cross-ref",
+    "ref": "Annual Pass Exclusive Character Greeting at Happy Circle"
+  },
+  "hamm": {
+    "lat": 31.1452417,
+    "lng": 121.652649,
+    "source": "estimated",
+    "ref": "way/754485726 · 路段参考点"
+  },
+  "toss": {
+    "lat": 31.144316,
+    "lng": 121.6533104,
+    "source": "estimated",
+    "ref": "way/796565248 · 路段参考点"
+  },
+  "chip": {
+    "lat": 31.1455906,
+    "lng": 121.6590542,
+    "source": "estimated",
+    "ref": "奇奇蒂蒂交易站附近"
+  },
+  "marvel-rest": {
+    "lat": 31.1446573,
+    "lng": 121.6543635,
+    "source": "osm",
+    "ref": "way/483567881 · 建筑中心"
+  },
+  "storybook": {
+    "lat": 31.1437983,
+    "lng": 121.6565483,
+    "source": "official-cross-ref",
+    "ref": "Mickey’s Storybook Adventure"
+  },
+  "forest": {
+    "lat": 31.146738,
+    "lng": 121.6529309,
+    "source": "estimated",
+    "ref": "way/405016993 · 林间剧场临路侧"
+  },
+  "theatre": {
+    "lat": 31.147157,
+    "lng": 121.6591248,
+    "source": "official-cross-ref",
+    "ref": "Eye of the Storm: Captain Jack’s Stunt Spectacular"
+  },
+  "stitch-rest": {
+    "lat": 31.1434239,
+    "lng": 121.6540259,
+    "source": "osm",
+    "ref": "node/4062667177"
+  },
+  "pirates-queue": {
+    "lat": 31.1475419,
+    "lng": 121.6575069,
+    "source": "official-cross-ref",
+    "ref": "Pirates of the Caribbean Battle for the Sunken Treasure"
+  },
+  "plinko": {
+    "lat": 31.1452417,
+    "lng": 121.652649,
+    "source": "estimated",
+    "ref": "way/754485726 · 路段参考点"
+  },
+  "rocket": {
+    "lat": 31.1452417,
+    "lng": 121.652649,
+    "source": "estimated",
+    "ref": "way/754485726 · 路段参考点"
+  }
+}

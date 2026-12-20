@@ -1,3 +1,6 @@
+import points from '../data-research/geo-points.json'
+import layout from '../data-research/geo-layout.json'
+import { gatePoint, geoFor, pixelsPerMetre, project } from '../src/geo'
 import { allowed, activePlan, departure, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from '../src/planning'
 import { backup, restore } from '../src/storage'
 import { calendar, fold } from '../src/calendar'
@@ -177,6 +180,27 @@ for(const s of sessions) {
 }
 assert.ok(byId.get('dumbo')!.x<byId.get('castle')!.x && byId.get('castle')!.x<byId.get('carousel')!.x)
 assert.equal(byId.get('hamm')!.kind,'game')
+
+// 用原始地理锚点验证方向与比例，屏幕上的标签避让不参与计算。
+assert.deepEqual(Object.keys(layout.regions).sort(), Object.keys(lands).sort())
+assert.equal(layout.park.id,494725605)
+assert.ok(layout.water.every(w=>w.length && w.every(r=>r.path.length>=3)))
+assert.ok([403969018,494346594,490511410,754485726].every(id=>layout.roads.some(w=>w.id===id)))
+assert.deepEqual(Object.keys(points).sort(),[...places,...sessions].map(p=>p.id).sort())
+for (const p of [...places,...sessions]) {
+  const g=points[p.id as keyof typeof points]
+  assert.ok(['osm','official-cross-ref','estimated'].includes(g.source) && g.ref)
+  assert.deepEqual({x:p.x,y:p.y},project(g.lat,g.lng),p.id)
+}
+const metres = (a:string,b:string) => Math.hypot(geoFor(a).x-geoFor(b).x,geoFor(a).y-geoFor(b).y)/pixelsPerMetre
+assert.ok(Math.abs(gatePoint.x-geoFor('castle').x)<.001 && gatePoint.y>geoFor('castle').y)
+assert.ok(metres('pooh','honey')>29 && metres('pooh','honey')<31)
+assert.ok(geoFor('honey').y>geoFor('pooh').y && geoFor('mine').y>geoFor('zoo').y)
+assert.ok(geoFor('rex').y<geoFor('hamm').y && geoFor('woody').x>geoFor('hamm').x && metres('slinky','hamm')<35)
+assert.ok(geoFor('linabell').x>geoFor('carousel').x && geoFor('mickey-book').x<gatePoint.x)
+assert.ok(geoFor('tron').y<geoFor('buzz').y && geoFor('pirates').y<geoFor('stunt').y)
+assert.ok(geoFor('rapids').x<geoFor('ropes').x && geoFor('ropes').x<geoFor('soaring').x)
+for (const k of ['hamm','plinko','rocket','chip','toss'] as const) assert.equal(points[k].source,'estimated')
 assert.deepEqual(restore(backup(fresh)),fresh)
 const removed = removePlan(fresh)
 assert.deepEqual(parseState(JSON.stringify(removed)),removed)

@@ -107,7 +107,7 @@ export function Details({ p, state, change, close, toggleRoute }: {
     </>}
     {p.kind !== 'ride' && p.assets?.length && <><h3>{p.kind==='photo'?'机位样例':'现场实拍'} <small>点图放大</small></h3>
       <Gallery assets={p.assets.filter(a=>a.status==='verified')} name={p.short}/></>}
-    {p.kind === 'game' && <p className="notice">{p.source?'官网有条目':'待核实'} · 额外付费 · {p.prize}</p>}
+    {p.kind === 'game' && <p className="notice">{p.source?'官网有条目':'待核实'} · 额外付费 · {p.prize}<br/>地图标的是估计区域，具体摊位以现场为准。</p>}
     {p.note && <p className="notice">{p.note}</p>}
     <button className="primary" disabled={blocked} aria-pressed={inRoute} onClick={toggleRoute}><Route size={18}/>
       {blocked ? '停运期间不可加入路线' : inRoute ? '已加入路线 · 点击移除' : '加入我的路线'}{!inRoute && !blocked && <Plus size={16}/>}</button>
