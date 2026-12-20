@@ -5,24 +5,21 @@ import { BookOpen, CalendarDays, Camera, Check, ChevronRight, Images,
   Armchair, RotateCcw, Sparkles, type LucideIcon } from 'lucide-react'
 import { byId, levels, places, statusName } from './places'
 import { Name, scoreRamp, scoreName } from './theme'
-import { canRedeem, lands, sources, sessions, trip, validPasses } from './trip'
+import { canRedeem, lands, sessions, trip, validPasses } from './trip'
 import { blank, formatTime, key, parseState, redeem } from './storage'
 import { ParkMap, effective, used } from './Map'
-import { Details, Reference, Rich } from './Details'
+import { Details, Rich } from './Details'
 import type { MapPoint, UserState } from './model'
 import { Activities, FireworkDetails, RoutePage, ShowDetails, Summary } from './PlanningPages'
 import { fireworks } from './fireworks'
 import { eggs } from './pointers'
 import { PosesPage } from './Poses'
-import { Backup } from './Backup'
-import { GuideChecklist } from './GuideChecklist'
-import { QuickCard } from './QuickCard'
 import { activePlan, allowed, toggle } from './planning'
 import './styles.css'
 import './planning.css'
 import './disney-theme.css'
 
-// 第 5 个 Tab：默认「姿势模板」，原攻略内容全部收进「攻略清单」分段
+// 第 5 个 Tab：默认「姿势模板」，「攻略清单」只展示隐藏小彩蛋与近道
 const tabs = ['地图', '优速通', '路线', '活动', '拍照'] as const
 type Tab = typeof tabs[number]
 const tabIcons = [MapIcon, Ticket, Route, CalendarDays, Camera]
@@ -57,13 +54,6 @@ function App() {
     if (protectedData.current) return
     try { localStorage.setItem(key, JSON.stringify(next)); warn(false) }
     catch { warn(true) }
-  }
-  function commit(next:UserState) {
-    try { localStorage.setItem(key,JSON.stringify(next)) }
-    catch { return false }
-    protectedData.current=false
-    update(next);warn(false)
-    return true
   }
   function pick(p:MapPoint) {
     if (!linking || p.kind==='firework') { open(p);return }
@@ -120,25 +110,11 @@ function App() {
     map={()=>{navigate('地图');setLinking(true)}} list={()=>{navigate('地图');setList(true)}}
     shows={()=>navigate('活动')}/>
   const activities = <Activities state={state} change={change}/>
-  const guides = <>
-    <QuickCard/>
+  const guides =
     <section className="panel eggs" aria-labelledby="eggs-title">
       <b id="eggs-title" className="eggsHead"><i aria-hidden="true">✦</i>隐藏小彩蛋与近道</b>
       <ul>{eggs.map(([k,v])=><li key={k}><i className="tag">{k}</i><span><Rich text={v}/></span></li>)}</ul>
     </section>
-    <GuideChecklist state={state} change={change}/>
-    <Backup state={state} commit={commit}/>
-    {[
-      ['入园与快通', '33VIP 包含免排队入园，具体入口、集合与核销方式请向购票方确认。不要据此推断可以提前入园。热力追踪不在套餐内。'],
-      ['买玩偶前先看规则', '官方 App 没有可依赖的常态“首次入园选区域抽奖打折买娃娃”福利。特选商品抽签通常是购买资格，优惠中心和套票券另有门槛。节庆活动需看当期公告，热门达菲款不预设有折扣，年卡优惠另看适用范围。'],
-      ['冬日保暖与饮水', '备好防风外套、手套和充电宝。等夜秀前先安排室内休息。免费直饮水点可查官方 App，餐厅能否提供免费冰水请现场询问。'],
-      ['如何读地图', '单指拖动平移，双指捏合或右上角按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。烟花位默认显示 4 个看烟花位置，点胶囊可隐藏；活动、休息区、付费互动可单独打开，当前路线各站始终保留。密集处的圆点会错开，放大查看位置。全园机位暂时留空，等你提供机位与样例图后再加入。详情抽屉向下滑即可关闭。'],
-      ['默认分从哪里来', '18 个乘坐项目参考 Disney Park Nerds 的推荐层级，从“必玩”到“排队短再玩”映射 5 至 1 分。其余 13 项结合公开体验评述和冬日适宜程度给出建议。每项出处见详情底部，分值不代表游客平均分或海报星级。'],
-    ].map(([title,body])=><section className="panel guide" key={title}><b><i aria-hidden="true">✦</i>{title}</b><p>{body}</p></section>)}
-    <h3>资料出处 · 2026-12-19 至 12-20 核对</h3>
-    <div className="sources">{Object.values(sources).map(source=><Reference source={source} key={source.url}/>)}</div>
-    <p className="fine">个人游园手册 · 非官方服务。点位为示意，开放情况与排队入口以现场为准。</p>
-  </>
   const mapPage = <>
     <div className="filters">{filters.map(([id,label,Icon])=>
       <button key={id} data-filter={id} title={id==='passes'?'显示或隐藏优速通角标':label} aria-pressed={filter[id]}

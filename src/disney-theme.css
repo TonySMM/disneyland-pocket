@@ -29,12 +29,15 @@
 .landSign.gate{font-size:10px;letter-spacing:.2em;color:var(--gold-700);background:rgba(255,251,243,.9);border:1px solid var(--gold-400);border-radius:999px;padding:3px 8px;z-index:5}
 
 /* 图钉：主角勋章 */
-.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;transform:none;touch-action:none;z-index:3;border-radius:50%;transition:none;-webkit-user-select:none;user-select:none;
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;transform:none;touch-action:none;border-radius:50%;transition:none;-webkit-user-select:none;user-select:none;
   -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
 /* Bug 3 根因：全局 button:active{transform:scale(.97)} 会整体替换 .pin 原来的 translate(-50%,-50%) 居中，
    按下瞬间图钉向右下跳 22px、抬手落在热区外点不开。现在用负 margin 居中、按下不再改 transform，只加金色光环。 */
 .pin:active:not(:disabled),.pin:focus-visible{transform:none;outline:none}
 .pin *{pointer-events:none}
+/* 44px 按钮重叠时，圆心的命中优先于邻居的透明外圈。 */
+.pin:after{content:"";position:absolute;inset:14px;border-radius:50%;z-index:6}
+.pin .marker,.pinText{z-index:3}
 /* 第二轮跳动根因（像素实测）：按下时 :active 给 .marker 加一圈 +3px 金色光环，图钉视觉上“鼓一下再缩回”——
    按下 / 松手不再改变任何外观，打开抽屉本身就是反馈 */
 .pin:focus-visible .marker{outline:2.5px solid var(--gold-500);outline-offset:3px}
@@ -45,13 +48,13 @@
 .pin.top .marker{width:34px;height:34px}
 .sparkle{position:absolute;top:-15px;left:50%;width:12px;height:12px;margin-left:-6px;fill:var(--gold-500);stroke:#FFFBF3;stroke-width:.8;animation:twinkle 4s ease-in-out infinite;overflow:visible}
 @keyframes twinkle{50%{opacity:.55}}
-.pin.compact{z-index:2}
+.pin.compact .marker{z-index:2}
 .compact .marker{width:22px;height:22px;--ringW:1.5px}
 .compact .marker:after{display:none}
 .pin.done .marker{filter:saturate(.45);opacity:.8}
 .pin.closed .marker{background:repeating-linear-gradient(45deg,#BDB7C1 0 3px,#A8A2AE 3px 6px);color:#fff;box-shadow:0 0 0 2px #FFFBF3,0 0 0 2.8px rgba(15,27,61,.4),0 2px 4px rgba(15,27,61,.2)}
 .pin.closed .marker:after{background:#FFFBF3}
-.pin.inRoute{z-index:5}
+.pin.inRoute .marker{z-index:5}
 .marker>b{position:absolute;display:grid;place-items:center;font-style:normal;line-height:1}
 /* 快通金色票券角标（两侧咬口） */
 .marker .ticket{width:20px;height:14px;right:-12px;top:-7px;font-size:9px;font-weight:800;color:var(--royal-900);font-family:var(--serif);
@@ -71,7 +74,7 @@
   box-shadow:0 0 0 1.5px var(--gold-500),0 2px 3px rgba(15,27,61,.35)}
 .pin[data-place=zoo] .order{background:var(--vermilion-600);color:#fff;box-shadow:0 0 0 1.5px #FFFBF3,0 2px 3px rgba(15,27,61,.35)}
 /* 设施：休息（鼠尾草茶杯）/ 付费互动（暖琥珀）/ 机位（精致相机） */
-.pin:not(.ride){z-index:4}
+.pin:not(.ride) .marker{z-index:4}
 .pin:not(.ride) .marker{width:24px;height:24px;border-radius:8px;box-shadow:0 0 0 1.5px #FFFBF3,0 0 0 2.2px rgba(15,27,61,.35),0 2px 4px rgba(15,27,61,.22)}
 .pin:not(.ride) .marker:after{display:none}
 .rest .marker{background:var(--sage-600);color:#fff}
@@ -79,19 +82,19 @@
 .photo .marker{background:#FFFBF3;color:var(--gold-700);border-radius:50%;box-shadow:0 0 0 1.4px var(--gold-600),0 0 0 3px rgba(255,251,243,.8),0 2px 4px rgba(15,27,61,.2)}
 /* 项目名标签：纸色胶囊，由避让算法给出偏移 */
 .pinText{position:absolute;top:50%;left:50%;white-space:nowrap;background:rgba(255,251,243,.94);border:1px solid var(--paper-300);border-radius:999px;
-  box-shadow:var(--sh-1);padding:0 6px;color:var(--ink-900);font-size:11px;font-weight:650;line-height:16px;pointer-events:none;animation:fadeIn var(--dur-2) var(--ease-out)}
+  box-shadow:var(--sh-1);padding:0 6px;color:var(--ink-900);font-size:11px;font-weight:650;line-height:16px;pointer-events:none}
 .pin.top .pinText{border-color:var(--gold-400)}
 .pin.closed .pinText{color:var(--ink-600)}
 .pin:not(.ride) .pinText{font-size:10px;line-height:15px}
 @keyframes fadeIn{from{opacity:0}}
 
-.zoomGroup{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;background:rgba(255,251,243,.94);border-radius:16px;border:1px solid var(--gold-400);box-shadow:var(--sh-2);z-index:7;overflow:hidden}
+.zoomGroup{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;background:#FFFBF3;border-radius:16px;border:1px solid var(--gold-400);box-shadow:var(--sh-2);z-index:7;overflow:hidden}
 .zoomGroup button{width:40px;height:40px;color:var(--royal-800)}
 .zoomGroup button+button{border-top:1px solid var(--paper-300)}
 .legendNotice{flex:1;min-width:0;margin:0;text-align:center;font-size:10.5px;line-height:1.35;font-weight:600;color:var(--gold-700);animation:fadeIn var(--dur-2) var(--ease-out)}
 .legendNotice span{display:inline-block;white-space:nowrap}
 .emptyPhoto{text-align:center;padding:10px;border:1px dashed var(--gold-400);border-radius:var(--r-sm);color:var(--gold-700)}
-.mapCaption{position:absolute;left:10px;bottom:12px;font-size:10px;color:var(--gold-700);pointer-events:none;background:rgba(255,251,243,.9);border:1px solid var(--paper-300);border-radius:999px;padding:4px 10px;z-index:7;letter-spacing:.04em}
+.mapCaption{position:absolute;left:10px;bottom:12px;font-size:10px;color:var(--gold-700);pointer-events:none;background:#FFFBF3;border:1px solid var(--paper-300);border-radius:999px;padding:4px 10px;z-index:7;letter-spacing:.04em}
 
 /* ============ §3.2 33VIP 锯齿票券 ============ */
 .ticketCard{--tooth:8px;position:relative;display:flex;margin:2px 0 14px;min-height:150px;color:var(--paper-50);border-radius:var(--r-md);
@@ -248,10 +251,10 @@
 .pin.show .pinText{color:var(--berry-600)}
 .pin.show.inRoute .order{background:var(--berry-600);color:white}
 .pin.game.inRoute .order{background:var(--amber-700);color:white}
-.pin.inRoute{z-index:5}
+.pin.inRoute .marker{z-index:5}
 
 .pin[data-place=pooh] .marker .order{left:auto;right:-9px}
-.osmCredit{position:absolute;right:6px;bottom:12px;padding:5px 7px;font:10px/14px system-ui,sans-serif;color:var(--royal-800);border-radius:14px;background:rgba(255,251,243,.92);z-index:7}
+.osmCredit{position:absolute;right:6px;bottom:12px;padding:5px 7px;font:10px/14px system-ui,sans-serif;color:var(--royal-800);border-radius:14px;background:#FFFBF3;z-index:7}
 .mapCaption span{display:inline-block;height:5px;margin-right:4px;border:1px solid currentColor;border-top:0}
 .anchorKey{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#795324;font:11px/18px var(--serif);letter-spacing:.06em;pointer-events:none}
 .anchorKey span{display:inline-block;vertical-align:middle;width:23px;border-top:1px dashed #745529;margin:0 9px 0 2px;position:relative}
@@ -259,7 +262,7 @@
 .anchorKey span:after{left:auto;right:-5px;top:-6px;width:11px;height:11px;background:var(--royal-800);box-shadow:0 0 0 1px white,0 0 0 2px var(--gold-500)}
 
 /* —— 烟花位（主人截图图 1）：暖金八角星芒 + 深紫红夜空圆章「烟1–4」，与皇家蓝项目 / 梅红活动 / 琥珀互动 / 鼠尾草休息区分 —— */
-.pin.firework{z-index:4}
+.pin.firework .marker{z-index:4}
 .pin.firework .marker{background:none;box-shadow:none;border-radius:0;color:inherit}
 .pin.firework .marker:before{content:"";position:absolute;inset:-5px;background:radial-gradient(circle,#FBEBC0 0 48%,#D8B76E 62%,#A9853A 100%);
   clip-path:polygon(50% 0%,64.2% 15.8%,85.4% 14.6%,84.2% 35.8%,100% 50%,84.2% 64.2%,85.4% 85.4%,64.2% 84.2%,50% 100%,35.8% 84.2%,14.6% 85.4%,15.8% 64.2%,0% 50%,15.8% 35.8%,14.6% 14.6%,35.8% 15.8%)}
@@ -326,6 +329,7 @@
 .pvStage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;will-change:transform;-webkit-user-drag:none;pointer-events:none;transform-origin:50% 50%}
 .pvBottom{display:flex;align-items:center;gap:4px;padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
 .pvBottom>button{width:44px;height:44px;border-radius:50%;color:var(--gold-300);background:rgba(255,251,243,.08);flex-shrink:0}
+.pvBottom>button:disabled{opacity:.35}
 .pvBottom .dots{flex:1;display:flex;justify-content:center;gap:2px;min-width:0}
 .pvBottom .dots button{width:16px;height:32px;display:grid;place-items:center}
 .pvBottom .dots button:after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(230,205,142,.35)}

@@ -84,7 +84,14 @@ export function PoseViewer({ start, close }: { start: number; close: () => void 
     const k = Math.min(MAX, Math.max(MIN, s)) / from.s
     return clamp({ s: from.s * k, x: at.x - (at.x - from.x) * k, y: at.y - (at.y - from.y) * k })
   }
-  const go = (d: number) => { setAnimate(false); setIndex(i => (i + d + n) % n) }
+  // 正向到第九张、反向到第一张时停在边界，避免回绕或误退。
+  function go(direction: 1 | -1) {
+    lastTap.current = null
+    const next = index + direction
+    if (next < 0 || next >= n) return
+    setAnimate(false)
+    setIndex(next)
+  }
   const zoomBy = (f: number) => { setAnimate(true); put(zoomAt(viewRef.current.s * f)) }
 
   function down(e: ReactPointerEvent<HTMLDivElement>) {
@@ -97,6 +104,7 @@ export function PoseViewer({ start, close }: { start: number; close: () => void 
     const pts = [...pointers.current.values()]
     if (pts.length === 2) {
       const [a, b] = pts
+      lastTap.current = null
       setDrag(null)
       gesture.current = { mode: 'pinch', start: pt, view: viewRef.current, dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } }
     } else if (pts.length === 1) {
@@ -126,7 +134,10 @@ export function PoseViewer({ start, close }: { start: number; close: () => void 
       g.mode = viewRef.current.s > 1.01 ? 'pan' : Math.abs(dx) > Math.abs(dy) * 1.2 ? 'swipe' : dy > 0 ? 'pull' : 'pan'
     }
     if (g.mode === 'pan') put(clamp({ ...g.view, x: g.view.x + dx, y: g.view.y + dy }))
-    else if (g.mode === 'swipe') setDrag({ dx, dy: 0 })
+    else if (g.mode === 'swipe') {
+      const atEdge = (index === n - 1 && dx > 0) || (index === 0 && dx < 0)
+      setDrag({ dx: atEdge ? dx * .15 : dx, dy: 0 })
+    }
     else if (g.mode === 'pull') setDrag({ dx: 0, dy: Math.max(0, dy) })
   }
   function up(e: ReactPointerEvent<HTMLDivElement>) {
@@ -146,7 +157,12 @@ export function PoseViewer({ start, close }: { start: number; close: () => void 
     gesture.current = null
     const dx = pt.x - g.start.x, dy = pt.y - g.start.y
     setAnimate(true)
-    if (g.mode === 'swipe') { setDrag(null); if (dx > 60) go(1); else if (dx < -60) go(-1); return }
+    if (g.mode === 'swipe' || (g.mode === 'idle' && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2)) {
+      setDrag(null)
+      if (dx > 60) go(1)
+      else if (dx < -60) go(-1)
+      return
+    }
     if (g.mode === 'pull') { setDrag(null); if (dy > 110) close(); return }
     if (g.mode === 'idle') {
       // 轻点：300 ms 内同一处再点一次 = 双击放大 2.2× / 还原
@@ -182,9 +198,9 @@ export function PoseViewer({ start, close }: { start: number; close: () => void 
         }}/>
     </div>
     <div className="pvBottom">
-      <button aria-label="上一张" onClick={() => go(-1)}><ChevronLeft size={20}/></button>
-      <span className="dots">{poses.map((v, i) => <button key={v.id} aria-label={'第 ' + (i + 1) + ' 张'} aria-pressed={i === index} onClick={() => { setAnimate(false); setIndex(i) }}/>)}</span>
-      <button aria-label="下一张" onClick={() => go(1)}><ChevronRight size={20}/></button>
+      <button aria-label="上一张" disabled={index===0} onClick={() => go(-1)}><ChevronLeft size={20}/></button>
+      <span className="dots">{poses.map((v, i) => <button key={v.id} aria-label={'第 ' + (i + 1) + ' 张'} aria-pressed={i === index} onClick={() => { lastTap.current = null; setAnimate(false); setIndex(i) }}/>)}</span>
+      <button aria-label="下一张" disabled={index===n-1} onClick={() => go(1)}><ChevronRight size={20}/></button>
       <span className="pvZoom">
         <button aria-label="缩小" disabled={view.s <= MIN + .01} onClick={() => zoomBy(1 / 1.5)}><Minus size={17}/></button>
         <button aria-label="还原 1×" className="one" onClick={() => { setAnimate(true); put(ident) }}>1×</button>
