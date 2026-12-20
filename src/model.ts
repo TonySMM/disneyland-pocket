@@ -11,6 +11,7 @@ export interface Trip {
   date: string
   zone: 'Asia/Shanghai'
   weekday: string
+  hours: { open: string; close: string; source: string }
   seasons: string[]
   packageName: string
   privileges: string[]
@@ -80,7 +81,12 @@ export interface Extra extends BasePlace {
   assets?: Asset[]
 }
 export type Place = Ride | Extra
-export interface ShowSession {
+export type MapPoint = Place | ShowSession
+export interface ShowSession extends Point {
+  kind: 'show'
+  category: 'theatre' | 'parade' | 'night' | 'meet' | 'street'
+  short: string
+  land: Land
   id: string
   name: string
   date: string
@@ -101,6 +107,7 @@ export interface UserState {
   draft: string
   plans: Plan[]
   activeId: string
+  officialRemoved?: true
   shows: Record<string, ShowChoice>
   checked: string[]
 }

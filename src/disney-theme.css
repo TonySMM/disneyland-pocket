@@ -260,3 +260,16 @@
   .tabIcon{height:26px}
 }
 .pinText.tight{font-size:10px;line-height:13px;padding:0 4px}
+
+/* 热区始终 44px。视觉圆和角标中心与 Map.tsx 中的避让框一致。 */
+.pin .marker,.pin:not(.ride) .marker,.pin.top .marker{width:var(--diameter);height:var(--diameter)}
+.pin.show .marker{border-radius:50%;background:var(--berry-600);color:var(--paper-50)}
+.pin .marker:after{display:none}
+.pin .marker .order{width:18px;height:18px;left:-9px;bottom:-9px;font-size:12px}
+.pin .marker .ticket{right:-10px;top:-7px}
+.pin .marker .rush{left:-12px;top:-12px}
+.pin .marker .repair{left:-30px;bottom:-8px}
+.pin.show .pinText{color:var(--berry-600)}
+.pin.show.inRoute .order{background:var(--berry-600);color:white}
+.pin.game.inRoute .order{background:var(--amber-700);color:white}
+.pin.inRoute{z-index:5}

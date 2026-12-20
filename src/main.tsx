@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BookOpen, CalendarDays, Camera, Check, ChevronRight,
-  Gamepad2, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket,
+  Gamepad2, Theater, List, LockKeyhole, Map as MapIcon, Route, Snowflake, Star, Ticket,
   Armchair, RotateCcw, type LucideIcon } from 'lucide-react'
 import { byId, levels, places, statusName } from './places'
 import { Name, scoreRamp, scoreName } from './theme'
-import { canRedeem, lands, sources, trip, validPasses } from './trip'
+import { canRedeem, lands, sources, sessions, trip, validPasses } from './trip'
 import { blank, formatTime, key, parseState, redeem } from './storage'
 import { ParkMap, effective, used } from './Map'
 import { Details, Reference } from './Details'
-import type { Place, UserState } from './model'
-import { Activities, RoutePage, Summary } from './PlanningPages'
+import type { MapPoint, UserState } from './model'
+import { Activities, RoutePage, ShowDetails, Summary } from './PlanningPages'
 import { Backup } from './Backup'
 import { GuideChecklist } from './GuideChecklist'
 import { QuickCard } from './QuickCard'
@@ -23,10 +23,10 @@ const tabs = ['地图', '优速通', '路线', '活动', '攻略'] as const
 type Tab = typeof tabs[number]
 const tabIcons = [MapIcon, Ticket, Route, CalendarDays, BookOpen]
 const filters = [
-  ['rest', '休息区', Armchair], ['game', '付费互动', Gamepad2], ['passes', '优速通', Ticket],
+  ['show', '活动', Theater], ['rest', '休息区', Armchair], ['game', '付费互动', Gamepad2], ['passes', '优速通', Ticket],
   ['photo', '全园机位', Camera], ['high', '仅高分', Star],
 ] as const
-const initialFilters = { rest: false, game: false, passes: true, photo: false, high: false }
+const initialFilters = { show: false, rest: false, game: false, passes: true, photo: false, high: false }
 
 function load() {
   try { return { state: parseState(localStorage.getItem(key)), protected: false } }
@@ -39,10 +39,11 @@ function App() {
   const [tab, select] = useState<Tab>('地图')
   const [list, setList] = useState(false)
   const [filter, setFilter] = useState(initialFilters)
+  const [category,setCategory]=useState('')
   const [linking,setLinking]=useState(false)
   const [hint,setHint]=useState('')
   const protectedData=useRef(init.protected)
-  const [detail, open] = useState<Place>()
+  const [detail, open] = useState<MapPoint>()
   const main = useRef<HTMLElement>(null)
   useEffect(()=>{ main.current?.scrollTo(0,0) },[tab, list])
   function change(next: UserState) {
@@ -58,9 +59,9 @@ function App() {
     update(next);warn(false)
     return true
   }
-  function pick(p:Place) {
+  function pick(p:MapPoint) {
     if (!linking) { open(p);return }
-    const stop={kind:'place' as const,id:p.id}
+    const stop = p.kind==='show' ? {kind:'show' as const,id:p.id} : {kind:'place' as const,id:p.id}
     if (!allowed(stop)) { setHint(p.short+'暂停开放，先选其他项目吧');return }
     const next=toggle(state,stop)
     change(next)
@@ -74,7 +75,10 @@ function App() {
   const remaining = validPasses.length-state.redemptions.length
   // 全园机位暂时清空：筛选胶囊保留为空入口，打开时只给一句轻提示
   const photoEmpty = filter.photo && !places.some(p=>p.kind==='photo')
-  const visible = places.filter(p=>p.kind==='ride' ? !filter.high || effective(p,state)>=4 : filter[p.kind])
+  const visible = [...places,...sessions].filter(p=>{
+    if (p.kind==='show') return filter.show && (!category || p.category===category)
+    return p.kind==='ride' ? !filter.high || effective(p,state)>=4 : filter[p.kind]
+  })
   const passesPage = <>
     <div className="passSummary ticketCard">
       <div className="ticketMain"><small>✦ {trip.packageName} · 尊享游园</small>
@@ -117,17 +121,17 @@ function App() {
       ['入园与快通', '33VIP 包含免排队入园，具体入口、集合与核销方式请向购票方确认。不要据此推断可以提前入园。热力追踪不在套餐内。'],
       ['买玩偶前先看规则', '官方 App 没有可依赖的常态“首次入园选区域抽奖打折买娃娃”福利。特选商品抽签通常是购买资格，优惠中心和套票券另有门槛。节庆活动需看当期公告，热门达菲款不预设有折扣，年卡优惠另看适用范围。'],
       ['冬日保暖与饮水', '备好防风外套、手套和充电宝。等夜秀前先安排室内休息。免费直饮水点可查官方 App，餐厅能否提供免费冰水请现场询问。'],
-      ['如何读地图', '单指拖动平移，双指捏合或右上角按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。休息区、付费互动可单独打开；全园机位暂时留空，等你提供机位与样例图后再加入。详情抽屉向下滑即可关闭。'],
+      ['如何读地图', '单指拖动平移，双指捏合或右上角按钮缩放。全园视角聚焦主要项目，切换列表可查看全部。优速通开关控制票角标，仅高分显示 4–5 分项目。活动、休息区、付费互动可单独打开，当前路线各站始终保留。密集处的圆点会错开，放大查看位置。全园机位暂时留空，等你提供机位与样例图后再加入。详情抽屉向下滑即可关闭。'],
       ['默认分从哪里来', '18 个乘坐项目参考 Disney Park Nerds 的推荐层级，从“必玩”到“排队短再玩”映射 5 至 1 分。其余 13 项结合公开体验评述和冬日适宜程度给出建议。每项出处见详情底部，分值不代表游客平均分或海报星级。'],
     ].map(([title,body])=><section className="panel guide" key={title}><b><i aria-hidden="true">✦</i>{title}</b><p>{body}</p></section>)}
-    <h3>资料出处 · 2026-12-19 核对</h3>
+    <h3>资料出处 · 2026-12-19 至 12-20 核对</h3>
     <div className="sources">{Object.values(sources).map(source=><Reference source={source} key={source.url}/>)}</div>
     <p className="fine">个人游园手册 · 非官方服务。点位为示意，开放情况与排队入口以现场为准。</p>
   </>
   const mapPage = <>
     <div className="filters">{filters.map(([id,label,Icon])=>
-      <button key={id} title={id==='passes'?'显示或隐藏优速通角标':label} aria-pressed={filter[id]}
-        onClick={()=>setFilter({...filter,[id]:!filter[id]})}><Icon size={13} strokeWidth={2.3}/>{label}</button>)}</div>
+      <button key={id} data-filter={id} title={id==='passes'?'显示或隐藏优速通角标':label} aria-pressed={filter[id]}
+        onClick={()=>{if(id==='show') setCategory('');setFilter({...filter,[id]:!filter[id]})}}><Icon size={13} strokeWidth={2.3}/>{label}</button>)}</div>
     {linking && !list && <div className="linkSummary">
       <Summary state={state}/>
       <small role="status">{hint || activePlan(state).name+' · 点选加站，再点移除'} · 园区方位估算</small>
@@ -140,8 +144,8 @@ function App() {
         const tone=n && !locked ? scoreRamp[n as keyof typeof scoreRamp] : undefined
         return <button className={'placeCard'+(locked?' locked':'')+(p.kind!=='ride'?' '+p.kind:'')} key={p.id} data-place={p.id} data-score={n} onClick={()=>open(p)}>
           <b className={'grade'+(n===5?' top':'')} style={tone?{background:tone.fill,color:tone.fg,boxShadow:`0 0 0 ${tone.ringW}px ${tone.ring}`}:undefined}>{locked?'修':n||<FlagIcon kind={p.kind}/>}</b>
-          <span className="grow text-left"><b><Name text={p.name}/></b><small>{lands[p.land]} · {p.id==='zoo'?'无快通 · 推荐首冲':locked?'停运维修':
-            filter.passes && canRedeem(p.id) ? used(p,state)?'✓ 已核销':'优速通可用' : p.kind==='game'?'额外付费 · '+(p.source?'当日待核':'项目待核'):statusName[p.status]}</small></span>
+          <span className="grow text-left"><b>{p.name}</b><small>{lands[p.land]} · {p.id==='zoo'?'无快通 · 推荐首冲':locked?'停运维修':
+            filter.passes && canRedeem(p.id) ? used(p,state)?'✓ 已核销':'优速通可用' : p.kind==='show' ? state.shows[p.id].at || '场次待核对' : p.kind==='game'?'额外付费 · '+(p.source?'当日待核':'项目待核'):statusName[p.status]}</small></span>
           <ChevronRight size={18}/>
         </button>
       })}
@@ -151,9 +155,14 @@ function App() {
     <div className="legend">
       {!list && <button className="linkToggle" aria-pressed={linking} onClick={()=>{setLinking(!linking);setHint('')}}><Route size={16}/>{linking?'结束连线':'连线模式'}</button>}
       {/* 全园机位为空时，图例位置换成一句轻提示：不压地图上任何图钉 / 标牌，也不改变地图高度 */}
-      {photoEmpty && !list ? <small className="legendNotice" role="status"><span>暂无全园机位 · </span><span>待你提供机位与样例图</span></small> : <>
+      {photoEmpty && !list ? <small className="legendNotice" role="status"><span>暂无全园机位 · </span><span>待你提供机位与样例图</span></small> : filter.show ?
+        <select className="activityFilter" aria-label="筛选活动类别" value={category} onChange={e=>setCategory(e.target.value)}>
+          <option value="">全部活动 · {sessions.length}</option>
+          <option value="theatre">剧场与舞台</option><option value="parade">花车巡游</option>
+          <option value="night">灯光与烟花</option><option value="meet">见面会</option><option value="street">街头演出</option>
+        </select> : <>
       <b>{list?'想玩程度':'评分'}</b><div className="swatches" title="分越高颜色越深">{levels.map(n=><span key={n} title={scoreName[n]} className={n===5?'top':''} style={{background:scoreRamp[n].fill,color:scoreRamp[n].fg}}>{n}</span>)}</div></>}
-      <button className="switch" onClick={()=>setList(!list)}>{list?<MapIcon size={16}/>:<List size={17}/>}{list?'地图':'列表'} · {visible.filter(p=>p.kind==='ride').length}</button>
+      <button className="switch" onClick={()=>setList(!list)}>{list?<MapIcon size={16}/>:<List size={17}/>}{list?'地图':'列表'} · {visible.length}</button>
     </div>
   </>
   return <div className="app" data-tab={tab}>
@@ -171,12 +180,12 @@ function App() {
       const Icon = tabIcons[i]
       return <button key={name} aria-current={tab===name?'page':undefined} onClick={()=>navigate(name)}><span className="tabIcon"><Icon size={21} strokeWidth={tab===name?2.3:1.7}/></span>{name}</button>
     })}</nav>
-    {detail && <Details p={detail} state={state} close={()=>open(undefined)} change={change}
+    {detail?.kind==='show' ? <ShowDetails s={detail} state={state} change={change} close={()=>open(undefined)}/> : detail && <Details p={detail} state={state} close={()=>open(undefined)} change={change}
       toggleRoute={()=>change(toggle(state,{ kind:'place',id:detail.id }))}/>}
   </div>
 }
-function FlagIcon({kind}:{kind:Place['kind']}) {
-  const Icon: LucideIcon = kind==='rest'?Armchair:kind==='game'?Gamepad2:Camera
+function FlagIcon({kind}:{kind:MapPoint['kind']}) {
+  const Icon: LucideIcon = kind==='show'?Theater:kind==='rest'?Armchair:kind==='game'?Gamepad2:Camera
   return <Icon size={16}/>
 }
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

@@ -2,47 +2,51 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEven
 import { Camera, Check, Coffee, Crosshair, FerrisWheel, Gift, Minus, Plus, Wrench,
   Rocket, Ship, Castle, CarFront, Orbit, Mountain, Waves, Plane, Rabbit, Crosshair as Target,
   Wind, Star, Flag, Sailboat, Cookie, BookOpen, Puzzle, Dog, Tent, Zap, Clapperboard, Satellite, Gamepad2,
-  Anchor, Droplets, Shield, Bot, Footprints } from 'lucide-react'
+  Anchor, Droplets, Shield, Bot, Footprints, Theater, Sparkles, Users, Music, PartyPopper } from 'lucide-react'
 import { activePlan } from './planning'
-import { Artwork, smooth, type P } from './Artwork'
+import { Artwork, type P } from './Artwork'
 import { byId, overview } from './places'
-import { canRedeem, lands, passFor } from './trip'
+import { canRedeem, lands, showById } from './trip'
 import { landInk, landTone, scoreRamp, sparklePath } from './theme'
-import type { Land, Place, Point, Score, UserState } from './model'
+import type { Land, MapPoint, Point, Score, UserState } from './model'
 
 const icons: Record<string, typeof Star> = { zoo: CarFront, soaring: Plane, tron: Rocket, pirates: Ship, mine: Mountain,
   peter: Wind, pooh: Rabbit, buzz: Target, rapids: Waves, rex: Orbit, dumbo: FerrisWheel,
   carousel: Star, castle: Castle, trail: Footprints, rest: Coffee, photo: Camera, game: Gift,
   grotto: Sailboat, honey: Cookie, story: BookOpen, maze: Puzzle, woody: Star, slinky: Dog, ropes: Mountain, camp: Tent,
   jets: Zap, pixar: Clapperboard, stitch: Satellite, grid: Gamepad2, canoes: Sailboat, ship: Anchor, splash: Droplets,
-  marvel: Shield, iron: Bot }
+  marvel: Shield, iron: Bot, theatre: Theater, parade: PartyPopper, night: Sparkles, meet: Users, street: Music }
 type View = Point & { scale: number }
 const initial = { x: 0, y: 0, scale: 1 }
 const limit = (v: number, bound: number) => Math.min(bound, Math.max(-bound, v))
 const center = ([a,b]: Point[]) => b ? { x: (a.x+b.x)/2, y: (a.y+b.y)/2 } : a
 const span = ([a,b]: Point[]) => b ? Math.hypot(a.x-b.x, a.y-b.y) || 1 : 1
-export const effective = (p: Place, state: UserState) => p.kind === 'ride' ? state.scores[p.id] ?? p.defaultScore : 0
-export const used = (p: Place, state: UserState) => state.redemptions.some(r => r.placeId === p.id)
+export const effective = (p: MapPoint, state: UserState) => p.kind === 'ride' ? state.scores[p.id] ?? p.defaultScore : 0
+export const used = (p: MapPoint, state: UserState) => state.redemptions.some(r => r.placeId === p.id)
 
 // 园区标牌：每区 3 个候选锚点（世界坐标），按避让结果择优。丝带用于六区，云朵用于动物城与玩具总动员。
 const signs: { land: Land; text: string; cloud?: boolean; at: P[] }[] = [
-  { land: 'fantasy', text: '梦幻世界', at: [[178, 22], [232, 26], [150, 128]] },
-  { land: 'zoo', text: '疯狂动物城', cloud: true, at: [[346, 144], [352, 162], [362, 104], [300, 104], [300, 26]] },
-  { land: 'toys', text: '玩具总动员', cloud: true, at: [[66, 24], [40, 92], [62, 164]] },
+  { land: 'fantasy', text: '梦幻世界', at: [[172, 21], [160, 23]] },
+  { land: 'zoo', text: '疯狂动物城', cloud: true, at: [[296, 24], [322, 145]] },
+  { land: 'toys', text: '玩具总动员', cloud: true, at: [[59, 23]] },
   { land: 'tomorrow', text: '明日世界', at: [[58, 358], [44, 184], [30, 300]] },
   { land: 'cove', text: '宝藏湾', at: [[366, 172], [368, 318], [302, 322]] },
-  { land: 'gardens', text: '奇想花园', at: [[216, 370], [258, 262], [150, 374]] },
+  { land: 'gardens', text: '奇想花园', at: [[198, 273], [189, 280], [150, 374]] },
   { land: 'isle', text: '探险岛', at: [[342, 482], [300, 494], [258, 470], [366, 340]] },
   { land: 'avenue', text: '米奇大街', at: [[150, 430], [128, 468], [236, 478], [190, 386]] },
 ]
-type Rect = { x: number; y: number; w: number; h: number; owner?: string; core?: boolean }
+// 依距离枚举候选位移，页面重绘时复用，保持同一视图的布局确定。
+const offsets: P[] = []
+for (let x=-312;x<=312;x+=4) for (let y=-312;y<=312;y+=4) offsets.push([x,y])
+offsets.sort(([x,y],[a,b])=>x*x+y*y-a*a-b*b)
+type Rect = { x: number; y: number; w: number; h: number }
 const hit = (a: Rect, b: Rect) => Math.abs(a.x-b.x)*2 < a.w+b.w && Math.abs(a.y-b.y)*2 < a.h+b.h
 const textWidth = (s: string, px: number) => [...s].reduce((w,c)=>w+(/[\u0000-ÿ]/.test(c)?px*.6:px),0)
 
 interface Props {
-  visible: Place[]
+  visible: MapPoint[]
   state: UserState
-  open: (p: Place) => void
+  open: (p: MapPoint) => void
   passes: boolean
   reveal: boolean
   linking: boolean
@@ -58,6 +62,8 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
   const pointers = useRef(new Map<number, Point>())
   const moved = useRef(false)
   const unit = Math.min(size.w / 400, size.h / 540)
+  const horizontal = Math.min(size.w / 400, unit * 1.32)
+  const sx = horizontal * view.scale
   const scale = unit * view.scale
   const freeze = useRef(frozen)
   const measured = useRef<{ w: number; h: number } | null>(null)
@@ -96,7 +102,7 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
   }, [])
   function clampView(v: View): View {
     const bound = (length: number, viewport: number) => Math.max(0, (length * unit * v.scale - viewport) / 2 + (v.scale > 1 ? 36 : 0))
-    return { scale: v.scale, x: limit(v.x, bound(400, size.w)), y: limit(v.y, bound(540, size.h)) }
+    return { scale: v.scale, x: limit(v.x, bound(400*horizontal/unit, size.w)), y: limit(v.y, bound(540, size.h)) }
   }
   function adjust(factor: number, from: Point = initial, to = from) {
     setView(old => {
@@ -143,7 +149,7 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
     pointers.current.delete(e.pointerId)
   }
   const route = activePlan(state).stops.flatMap((stop, i) => {
-    const p = stop.kind === 'place' && byId.get(stop.id)
+    const p = stop.kind === 'place' ? byId.get(stop.id) : showById.get(stop.id)
     return p ? [{ ...p, index: i+1 }] : []
   })
   const selected = route.filter(p=>!visible.some(v=>v.id===p.id))
@@ -151,109 +157,133 @@ export function ParkMap({ visible, state, open, passes, reveal, linking, frozen 
     route.some(r => r.id === p.id) || reveal || state.scores[p.id] !== undefined)
   const lod = view.scale < 1.65 ? 0 : view.scale < 2.4 ? 1 : 2
 
-  // —— 避让布局（屏幕像素）：先登记图钉与角标，再放园区标牌，最后按优先级放项目名 ——
+  // 屏幕像素避让。先放路线和主项目，再放园区牌、其余图钉与文字。
+  // 同场活动共用地理锚点，错开时以细线指回原地，路线则连接实际显示的圆标。
+  const ox = snap(size.w/2) + snap(view.x-200*sx), oy = snap(size.h/2) + snap(view.y-270*scale)
+  const dense = pins.length > 40 && lod === 0
+  const small = lod === 0 && (unit < .9 || dense)
+  const ss = Math.max(.74, Math.min(.92, unit))
+  const controls: Rect[] = [
+    {x:size.w-27-ox,y:67-oy,w:48,h:129},
+    {x:77-ox,y:size.h-24-oy,w:144,h:30},
+  ]
+  const gate = {x:190*sx,y:524*scale,w:74*ss,h:24}
+  const blocks: Rect[] = [gate,...controls]
+  const free = (r: Rect) => r.x-r.w/2 >= -2 && r.x+r.w/2 <= 400*sx+2 &&
+    r.y-r.h/2 >= 0 && r.y+r.h/2 <= 540*scale && !blocks.some(b => hit(r,b))
   const info = pins.map(p => {
-    const main = overview.has(p.id)
-    const compact = !main && p.kind === 'ride' && lod < 2
-    const r = p.kind !== 'ride' ? 13 : compact ? 11 : 17
-    const score = effective(p, state)
     const stop = route.find(s => s.id === p.id)
-    const rank = p.id === 'zoo' ? 0 : passFor(p.id) ? 1 : stop ? 2 : p.kind === 'ride' ? 8 - score : 9
-    return { p, main, compact, r, score, stop, rank, cx: p.x*scale, cy: p.y*scale }
+    const main = overview.has(p.id)
+    const score = effective(p, state)
+    const compact = !stop && ((!main && p.kind==='ride' && lod<2) || dense)
+    const r = compact ? (dense ? 9 : 11) : small ? 12 : p.kind==='ride' ? 15 : 13
+    const rank = stop ? stop.index : main ? 100 : p.kind==='show' ? 110 : 120
+    return {p,stop,score,compact,r,rank,cx:snap(p.x*sx),cy:snap(p.y*scale)}
+  }).sort((a,b)=>a.rank-b.rank)
+  type Pin = typeof info[number]
+  function placePin(item: Pin) {
+    const {p,stop,r,cx,cy} = item
+    const shapes: Rect[] = [{x:0,y:0,w:r*2+6,h:r*2+6}]
+    if (item.score===5 && !small) shapes.push({x:0,y:-r-9,w:14,h:14})
+    if (stop) shapes.push({x:-r,y:r,w:21,h:21})
+    if (passes && canRedeem(p.id)) shapes.push({x:r,y:-r,w:23,h:19})
+    if (p.id==='zoo') shapes.push({x:-r,y:-r,w:28,h:28})
+    if (p.status==='maintenance') shapes.push({x:-r-8,y:r,w:47,h:20})
+    const [x,y] = offsets.find(([dx,dy]) => shapes.every(b => free({...b,x:cx+dx+b.x,y:cy+dy+b.y}))) ?? [0,0]
+    item.cx += x
+    item.cy += y
+    for (const b of shapes) blocks.push({...b,x:item.cx+b.x,y:item.cy+b.y})
+  }
+  // 上沿预留两个云牌与梦幻世界丝带，避免把高密度的玩具区挤到明日世界。
+  const header = {x:170*sx,y:18,w:340*sx,h:36}
+  blocks.push(header)
+  info.filter(p=>p.rank<=100).forEach(placePin)
+  blocks.splice(blocks.indexOf(header),1)
+  const signPos = signs.flatMap(s => {
+    const w = (textWidth(s.text, 12)*1.12 + (s.cloud ? 28 : 42))*ss+3
+    const h = (s.cloud ? 32 : 25)*ss+2
+    for (const [dx,dy] of offsets) {
+      if (dx*dx+dy*dy>78**2) break
+      for (const [x,y] of s.at) {
+        const rect = {x:snap(x*sx+dx),y:snap((y<30?19:y*scale)+dy),w,h}
+        if (!free(rect)) continue
+        blocks.push(rect)
+        return [{...s,...rect}]
+      }
+    }
+    return []
   })
-  const blocks: Rect[] = info.flatMap(({ cx, cy, r, p, stop }) => {
-    const o = p.id
-    const out: Rect[] = [{ x: cx, y: cy+3, w: r*2+4, h: r*2+10, owner: o, core: true }]
-    if (p.id === 'zoo') out.push({ x: cx-r-1, y: cy-r+1, w: 26, h: 26, owner: o })
-    if (passes && canRedeem(p.id)) out.push({ x: cx+r-2, y: cy-r+2, w: 22, h: 16, owner: o })
-    if (stop) out.push({ x: cx-r+2, y: cy+r-2, w: 24, h: 24, owner: o })
-    if (p.status === 'maintenance') out.push({ x: cx-r-14, y: cy+r-1, w: 46, h: 18, owner: o })
-    if (p.kind === 'ride' && effective(p, state) === 5) out.push({ x: cx, y: cy-r-8, w: 14, h: 14, owner: o })
-    return out
-  })
-  // 地图控件（缩放组、说明胶囊）在屏幕上的保留区，换算回世界坐标系参与避让
-  const ox = size.w/2 + view.x - 200*scale, oy = size.h/2 + view.y - 270*scale
-  // 缩放组改为右上角贴边竖列（矮屏时落在地图两侧留白里），说明胶囊留在左下角
-  for (const c of [{ x: size.w-6-20, y: 6+60, w: 44, h: 124 }, { x: 10+68, y: size.h-12-11, w: 140, h: 26 }])
-    blocks.push({ ...c, x: c.x-ox, y: c.y-oy })
-  // 入口标签固定在下方正中，也登记为禁区
-  const placed: Rect[] = [{ x: 190*scale, y: 530*scale, w: 74*Math.max(.78, Math.min(1, unit)), h: 24 }]
-  // 真机 Safari 带地址栏时地图按高度缩放（unit≈0.75），固定像素的标牌相对变大：标牌随 unit 等比缩小，
-  // 并在每个锚点周围试 9 个微调位置，选与图钉 / 角标 / 控件 / 已放标牌重叠最少的一个（不再“全撞就压在图钉上”）
-  const ss = Math.max(.78, Math.min(1, unit))
-  const nudges: P[] = [[0,0],[0,-14],[0,14],[-22,0],[22,0],[-22,-14],[22,-14],[-22,14],[22,14],[0,-28],[0,28],[-44,0],[44,0],[-40,-24],[40,-24],[-40,24],[40,24]]
-  const signPos = signs.map(s => {
-    // 标牌字距 .12em，宽度按 1.12 倍估算
-    const w = (textWidth(s.text, 12) * 1.12 + (s.cloud ? 28 : 36)) * ss, h = (s.cloud ? 24 : 22) * ss
-    let best = s.at[0], score = Infinity
-    s.at.forEach(([ax, ay], ai) => nudges.forEach(([dx, dy]) => {
-      const x = ax + dx, y = ay + dy
-      const rect = { x: x*scale, y: y*scale, w: w+6, h: h+6 }
-      const cost = blocks.filter(b => hit(b, rect)).length*10 + placed.filter(b => hit(b, rect)).length*100
-        + (x*scale < w/2 + 2 || x*scale > 400*scale - w/2 - 2 || y < 8 || y > 532 ? 50 : 0)
-        + ai*.6 + Math.hypot(dx, dy)*.02
-      if (cost < score) { score = cost; best = [x, y] }
-    }))
-    placed.push({ x: best[0]*scale, y: best[1]*scale, w: w+6, h: h+6 })
-    return { ...s, x: best[0], y: best[1] }
-  })
-  const labels = new Map<string, { dx: number; dy: number; tight?: boolean }>()
-  for (const item of [...info].sort((a, b) => a.rank - b.rank)) {
-    if (item.compact) continue
-    const own = (b: Rect) => b.owner === item.p.id && b.core
-    // 快通 / 首冲 / 路线站点放不下时再试一轮 10px 紧凑标签，仍放不下才隐藏（点图钉照样能开详情）
-    for (const tight of item.rank <= 2 ? [false, true] : [false]) {
-      const w = textWidth(item.p.short, tight ? 10 : 11) + (tight ? 8 : 12), h = tight ? 15 : 18, g = item.r + (tight ? 1 : 3)
-      const tries: [number, number][] = [[0, g+h/2], [g+w/2, 0], [-g-w/2, 0], [0, -g-h/2],
-        [g*.8+w/2, g*.8], [-g*.8-w/2, g*.8], [g*.8+w/2, -g*.8], [-g*.8-w/2, -g*.8]]
-      const found = tries.find(([dx, dy]) => {
-        const rect = { x: item.cx+dx, y: item.cy+dy, w: w+2, h: h+2 }
-        if (rect.x - w/2 < 2 || rect.x + w/2 > 400*scale - 2) return false
-        if (blocks.some(b => !own(b) && hit(b, rect)) || placed.some(b => hit(b, rect))) return false
-        placed.push(rect)
+  info.filter(p=>p.rank>100).forEach(placePin)
+  // 城堡正面留白。图钉名称不遮挡塔楼。
+  blocks.push({x:199*sx,y:207*scale,w:49*sx,h:51*scale})
+  const labels = new Map<string, {dx:number;dy:number;tight:boolean}>()
+  for (const item of info) {
+    const {p,cx,cy,r} = item
+    if (item.compact && !overview.has(p.id)) continue
+    for (const tight of [false,true]) {
+      const w = textWidth(p.short,tight?10:11)+(tight?14:18), h = 21, g = r+3
+      const tries: P[] = [[0,g+h/2],[g+w/2,0],[-g-w/2,0],[0,-g-h/2],
+        [g+w/2,g],[-g-w/2,-g],[g+w/2,-g],[-g-w/2,g],[0,g+h/2+10],[0,-g-h/2-10]]
+      const found = tries.find(([dx,dy]) => {
+        const rect = {x:cx+dx,y:cy+dy,w,h}
+        if (!free(rect)) return false
+        blocks.push(rect)
         return true
       })
-      if (found) { labels.set(item.p.id, { dx: found[0], dy: found[1], tight }); break }
+      if (found) { labels.set(p.id,{dx:found[0],dy:found[1],tight}); break }
     }
   }
-
-  const routePath = route.length > 1 ? smooth(route.map(p => [p.x, p.y] as P), false) : ''
+  // 44px 热区在密集处会相交，命中多个按钮时以最近的圆心为准。键盘点击仍按焦点处理。
+  function tap(target: Pin, e: React.MouseEvent) {
+    if (!e.detail) return open(target.p)
+    const rect = area.current!.getBoundingClientRect()
+    const x = e.clientX - rect.left - ox, y = e.clientY - rect.top - oy
+    const distance = (i: Pin) => (i.cx-x)**2+(i.cy-y)**2
+    open(info.reduce((best,i)=>distance(i)<distance(best)?i:best,target).p)
+  }
+  const line = info.filter(i=>i.stop)
+  const routePath = line.length>1 ? 'M'+line.map(i=>i.cx+' '+i.cy).join('L') : ''
   return <div className="mapBox" ref={area} data-lod={lod}>
     <div className="gestures" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       onLostPointerCapture={up} onPointerLeave={e => { if (e.pointerType === 'mouse') up(e) }}
       onClickCapture={e => { if (moved.current && e.detail) { e.stopPropagation(); e.preventDefault() } }}>
       {/* 以“已测量尺寸”的中心定位（而非 CSS 50%）：抽屉打开期间尺寸冻结时，视口抖动也不会把整张图推上推下 */}
-      <div className="world" style={{ width: 400*scale, height: 540*scale, left: snap(size.w/2), top: snap(size.h/2),
-        transform: `translate3d(${snap(view.x-200*scale)}px,${snap(view.y-270*scale)}px,0)` }}>
+      <div className="world" style={{ width: 400*sx, height: 540*scale, left: snap(size.w/2), top: snap(size.h/2),
+        transform: `translate3d(${snap(view.x-200*sx)}px,${snap(view.y-270*scale)}px,0)` }}>
         <Artwork/>
-        {routePath && <svg className="art routeLine" viewBox="0 0 400 540" aria-hidden="true">
+        <svg className="art leaders" aria-hidden="true">
+          {info.map(({p,cx,cy})=>Math.hypot(cx-p.x*sx,cy-p.y*scale)>15 &&
+            <line key={p.id} x1={p.x*sx} y1={p.y*scale} x2={cx} y2={cy} stroke="#574623" strokeOpacity=".5" strokeDasharray="2 2"/>)}
+        </svg>
+        {routePath && <svg className="art routeLine" aria-hidden="true">
           <path d={routePath} fill="none" stroke="#FFFBF3" strokeOpacity=".9" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
           <path d={routePath} fill="none" stroke="#8C6A24" strokeOpacity=".35" strokeWidth={4.6} strokeLinecap="round" strokeDasharray="0.1 8" vectorEffect="non-scaling-stroke"/>
           <path d={routePath} fill="none" stroke="#C9A55A" strokeWidth={3.4} strokeLinecap="round" strokeDasharray="0.1 8" vectorEffect="non-scaling-stroke"/>
-          {route.slice(1).map((p,i)=>{
-            const a=route[i], angle=Math.atan2(p.y-a.y,p.x-a.x)*180/Math.PI
-            return <path key={p.id} d="M-4 -5L5 0L-4 5L-1.6 0Z" fill="#B8453A" stroke="#FFFBF3" strokeWidth={1.2} strokeLinejoin="round"
-              transform={`translate(${(p.x+a.x)/2} ${(p.y+a.y)/2}) rotate(${angle}) scale(${1/scale})`}/>
+          {line.slice(1).map((p,i)=>{
+            const a=line[i], angle=Math.atan2(p.cy-a.cy,p.cx-a.cx)*180/Math.PI
+            return <path key={p.p.id} d="M-4 -5L5 0L-4 5L-1.6 0Z" fill="#B8453A" stroke="#FFFBF3" strokeWidth={1.2} strokeLinejoin="round"
+              transform={`translate(${(p.cx+a.cx)/2} ${(p.cy+a.cy)/2}) rotate(${angle})`}/>
           })}
         </svg>}
         {signPos.map(s => <span key={s.land} className={'landSign '+(s.cloud?'cloud':'ribbon')} aria-hidden="true"
-          style={{ left: snap(s.x*scale), top: snap(s.y*scale), '--tone': landTone[s.land], '--ink': landInk[s.land], '--s': ss } as CSSProperties}>
+          style={{ left: s.x, top: s.y, '--tone': landTone[s.land], '--ink': landInk[s.land], '--s': ss } as CSSProperties}>
           <span>{s.text}</span></span>)}
-        <span className="landSign gate" aria-hidden="true" style={{ left: snap(190*scale), top: snap(530*scale), '--s': ss } as CSSProperties}>乐园入口</span>
-        {info.map(({ p, compact, score, stop }) => {
+        {!controls.some(c=>hit(c,gate)) && <span className="landSign gate" aria-hidden="true" style={{ left: snap(gate.x), top: snap(gate.y), '--s': ss } as CSSProperties}>乐园入口</span>}
+        {info.map(item => {
+          const {p, compact, score, stop, cx, cy, r} = item
           const done = used(p, state)
           const maintenance = p.status === 'maintenance'
           const tone = p.kind === 'ride' && score ? scoreRamp[score as Score] : undefined
-          const Icon = maintenance ? Wrench : (p.kind === 'ride' ? icons[p.id] : icons[p.kind]) ?? Flag
+          const Icon = maintenance ? Wrench : (p.kind === 'ride' ? icons[p.id] : icons[p.kind==='show' ? p.category : p.kind]) ?? Flag
           const label = labels.get(p.id)
-          return <button key={p.id} aria-label={p.id==='zoo' ? p.name+' · 无快通 · 建议首冲' : p.name} aria-pressed={linking?!!stop:undefined} data-place={p.id} data-score={score}
+          return <button key={p.id} aria-label={p.id==='zoo' ? p.name+' · 无快通 · 建议首冲' : p.name} aria-pressed={linking?!!stop:undefined} data-place={p.id} data-activity={p.kind==='show'?p.category:undefined} data-score={score}
             title={lands[p.land]+' · '+p.name}
             className={`pin ${p.kind} ${compact ? 'compact' : ''} ${done?'done':''} ${stop?'inRoute':''} ${maintenance?'closed':''} ${score===5?'top':''}`}
-            style={{ left: snap(p.x*scale), top: snap(p.y*scale) }}
-            onClick={() => open(p)}>
+            style={{ left: snap(cx), top: snap(cy), '--diameter': r*2+'px' } as CSSProperties}
+            onClick={e=>tap(item,e)}>
             <span className="marker" style={tone && !maintenance ? { '--fill': tone.fill, '--fg': tone.fg, '--ring': tone.ring, '--ringW': tone.ringW+'px' } as CSSProperties : undefined}>
-              <Icon size={compact?12:p.kind==='ride'?16:13} strokeWidth={2.2}/>
-              {score===5 && !maintenance && <svg className="sparkle" viewBox="-6 -6 12 12" aria-hidden="true"><path d={sparklePath}/></svg>}
+              <Icon size={compact?12:r>13?16:13} strokeWidth={2.2}/>
+              {score===5 && !small && !maintenance && <svg className="sparkle" viewBox="-6 -6 12 12" aria-hidden="true"><path d={sparklePath}/></svg>}
               {p.id === 'zoo' && <b className="rush" aria-hidden="true"><i>首冲</i></b>}
               {passes && canRedeem(p.id) && <b className={'ticket'+(done?' used':'')} aria-label={done?'已核销':'可用优速通'}>
                 {done?<Check size={10} strokeWidth={3}/>:'快'}</b>}

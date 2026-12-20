@@ -17,7 +17,7 @@
 .actions>*{flex:1;min-width:0}
 .planPanel .fine:last-child{margin-bottom:0}
 .planPanel>b{font-family:var(--serif);color:var(--royal-800);font-size:15px}
-main input:not([type]),main input[type=time],main select{display:block;width:100%;min-width:0;height:44px;border:1px solid var(--paper-300);border-radius:var(--r-sm);background-color:var(--paper-50);font-size:16px;color:var(--royal-900);padding:0 10px;box-sizing:border-box}
+main input:not([type]),.timeRow input[type=time],main select,.timeRow select{display:block;width:100%;min-width:0;height:44px;border:1px solid var(--paper-300);border-radius:var(--r-sm);background-color:var(--paper-50);font-size:16px;color:var(--royal-900);padding:0 10px;box-sizing:border-box}
 .row>select{font-weight:650;font-family:var(--serif);max-width:calc(100% - 108px);text-overflow:ellipsis;border-color:var(--gold-400)!important}
 .planPanel p,form p{overflow-wrap:anywhere}
 .stop{position:relative;border-left:3px solid var(--gold-400)}
@@ -31,12 +31,22 @@ main input:not([type]),main input[type=time],main select{display:block;width:100
 .timeRow select,.timeRow input{margin-top:4px}
 .timeRow input[type=time]{-webkit-appearance:none}
 .timeRow input::-webkit-date-and-time-value{text-align:left}
-.show{padding:10px 14px 8px;position:relative}
+section.show{padding:10px 14px 8px;position:relative}
 .show>.row:first-child b{font-family:var(--serif);color:var(--royal-800);font-size:15px;line-height:1.45}
 .show .row:last-child{margin-top:6px}
-.show:has(input:checked){border-color:var(--gold-500);box-shadow:inset 3px 0 0 var(--gold-500),var(--sh-2)}
+section.show:has(input:checked){border-color:var(--gold-500);box-shadow:inset 3px 0 0 var(--gold-500),var(--sh-2)}
 .depart{font-size:14px;color:var(--vermilion-600);font-family:var(--serif)}
 .conflicts{border-left:3px solid var(--vermilion-600)}
 .conflicts small{color:#7A4A12;margin-top:5px}
 .conflicts summary{cursor:pointer;font-weight:600}
 @media(max-width:365px){.summary{font-size:11px;padding-inline:8px}.summary b{font-size:14px}.planTools button{font-size:11px}.stop>button:not(:first-of-type){width:32px}}
+
+.hours{display:flex;gap:8px;align-items:center;margin:9px 0;color:var(--royal-700);font-size:12px}
+.hours b{white-space:nowrap}
+.hours small{font-size:10px;line-height:1.45}
+.peterNote{padding:8px 11px;margin:7px 0;font-size:12px}
+.peterNote button{display:inline;margin-left:6px;color:var(--royal-700);font-weight:700}
+.planTools{gap:2px}
+.planTools button{padding-inline:3px;white-space:nowrap}
+.sheet .show .quiet[aria-pressed]{padding:0 12px;border-radius:20px;background:var(--royal-800);color:var(--paper-50)}
+.sheet .show .quiet[aria-pressed=true]{background:var(--paper-200);color:var(--royal-800)}

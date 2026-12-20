@@ -1,7 +1,14 @@
 import type { Land, Plan, RouteStop, UserState } from './model'
 import { byId } from './places'
-import { canRedeem, sessions } from './trip'
+import { canRedeem, sessions, showById } from './trip'
 
+export const officialId = 'official-19'
+export const officialName = '官方 19 项行程'
+export function officialPlan(name = officialName): Plan {
+  const ids = ['zoo','pooh','honey','mine','frozen','woody','rex','slinky','hamm','tron','buzz',
+    'mickey-book','linabell','ropes','soaring','stunt','pirates','grotto','carousel']
+  return { id: officialId, name, stops: ids.map(id => ({ kind: showById.has(id) ? 'show' : 'place', id })) }
+}
 export const activePlan = (state: UserState) => state.plans.find(p=>p.id===state.activeId)!
 export function withStops(state: UserState, stops: RouteStop[]): UserState {
   return { ...state, plans: state.plans.map(p=>p.id===state.activeId?{ ...p, stops }:p) }
@@ -27,14 +34,15 @@ export function savePlan(state: UserState, title: string, create: boolean): User
 }
 export function removePlan(state: UserState) {
   const plans = state.plans.filter(p=>p.id!==state.activeId)
-  return plans.length ? { ...state, plans, activeId:plans[0].id } : state
+  if (!plans.length) return state
+  return { ...state, plans, activeId:plans[0].id,
+    ...(state.activeId === officialId ? { officialRemoved: true as const } : {}) }
 }
 
 // 从入口出发，按示意图的外环方位排列。中央花园作为回程点，演出保留原有顺序和位置。
 const ring: Land[] = ['avenue','tomorrow','toys','fantasy','zoo','cove','isle']
-const showLands: Record<string, Land> = { snow:'avenue', frozen:'fantasy', stunt:'cove' }
 function zone(stop: RouteStop): Land {
-  return stop.kind==='show' ? showLands[stop.id] ?? 'gardens' : byId.get(stop.id)!.land
+  return stop.kind==='show' ? showById.get(stop.id)!.land : byId.get(stop.id)!.land
 }
 export function reorder(stops: RouteStop[], clockwise: boolean) {
   const order = clockwise ? ring : [ring[0], ...ring.slice(1).reverse()]

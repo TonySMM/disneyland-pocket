@@ -1,4 +1,4 @@
-import { activePlan, departure, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from '../src/planning'
+import { allowed, activePlan, departure, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from '../src/planning'
 import { backup, restore } from '../src/storage'
 import { calendar, fold } from '../src/calendar'
 import assert from 'node:assert/strict'
@@ -10,7 +10,7 @@ import { checkIds, checklist } from '../src/checklist'
 import { places, byId, rides, extras, overview, colors, levels, coreIds, retiredIds } from '../src/places'
 import { scoreRamp } from '../src/theme'
 import { trip, sources, sessions, canRedeem, validPasses, lands } from '../src/trip'
-import { isScore, parseState, blank, redeem } from '../src/storage'
+import { key, isScore, parseState, redeem } from '../src/storage'
 
 assert.equal(trip.date, '2026-12-23')
 assert.equal(new Date(trip.date).getUTCDay(), 3)
@@ -154,7 +154,37 @@ for (const s of sessions) {
   if (s.status==='pending') assert.equal(s.at,null)
   else if (s.status==='verified') assert.match(s.at ?? '',/^([01]\d|2[0-3]):[0-5]\d$/)
 }
-let state = blank()
+assert.equal(key, 'disneyland:2026-12-23')
+assert.equal(trip.hours.open+'–'+trip.hours.close,'08:30–21:30')
+const fresh = parseState(null)
+assert.equal(fresh.activeId,'official-19')
+assert.equal(activePlan(fresh).name,'官方 19 项行程')
+assert.deepEqual(activePlan(fresh).stops.map(s=>s.kind+':'+s.id), [
+  'place:zoo','place:pooh','place:honey','place:mine','show:frozen','place:woody','place:rex',
+  'place:slinky','place:hamm','place:tron','place:buzz','show:mickey-book','show:linabell',
+  'place:ropes','place:soaring','show:stunt','place:pirates','place:grotto','place:carousel'])
+assert.ok(activePlan(fresh).stops.every(allowed))
+assert.equal(stats(fresh).passes,6)
+assert.equal(activePlan(fresh).stops.filter(s=>s.kind==='place' && byId.get(s.id)?.kind==='ride').length,14)
+assert.ok(!activePlan(fresh).stops.some(s=>s.id==='peter'))
+assert.equal(sessions.find(s=>s.id==='linabell')?.land,'isle')
+assert.match(sessions.find(s=>s.id==='mickey-book')!.venue,/华特迪士尼大剧院/)
+assert.equal(sessions.length,54)
+assert.equal(new Set(sessions.map(s=>s.name)).size,sessions.length)
+for(const s of sessions) {
+  assert.ok(!byId.has(s.id) && s.land in lands && s.venue && s.x>0 && s.x<400 && s.y>0 && s.y<540,s.id)
+  assert.equal(s.at,null)
+}
+assert.ok(byId.get('dumbo')!.x<byId.get('castle')!.x && byId.get('castle')!.x<byId.get('carousel')!.x)
+assert.equal(byId.get('hamm')!.kind,'game')
+assert.deepEqual(restore(backup(fresh)),fresh)
+const removed = removePlan(fresh)
+assert.deepEqual(parseState(JSON.stringify(removed)),removed)
+assert.deepEqual(restore(backup(removed)),removed)
+assert.equal(removePlan(removed),removed)
+assert.deepEqual(restore(backup(withStops(fresh,[]))),withStops(fresh,[]))
+console.log('官方 19 项通过 · 6 张快通 / 54 项活动 / 方案编辑与删除持久化')
+let state = parseState(JSON.stringify({schemaVersion:1,route:[]}))
 for (const {placeId} of trip.passes) state = redeem(state,placeId)
 assert.equal(state.redemptions.length,7)
 assert.equal(redeem(state,'rapids'),state)
@@ -175,6 +205,16 @@ assert.deepEqual(activePlan(dirty).stops,activePlan(state).stops)
 const legacy=parseState(JSON.stringify({...state,schemaVersion:1,route:activePlan(state).stops}))
 assert.deepEqual(legacy,state)
 // 旧存档 / 旧备份里引用了已下线机位：安全忽略这些站点，评分、核销、备注、其他站点与方案全部原样保留
+const oldSave = {...state, checked:['identity'], draft:'待联系', plans:[activePlan(state),
+  {id:'personal',name:'官方 19 项行程',stops:[{kind:'show' as const,id:'frozen'}]}],
+  shows:Object.fromEntries(Object.entries(state.shows).slice(0,10))}
+oldSave.shows.frozen = {at:'14:25',watch:true,lead:32}
+const migrated = parseState(JSON.stringify(oldSave))
+assert.deepEqual(migrated.plans.slice(0,2),oldSave.plans)
+assert.equal(migrated.plans[2].id,'official-19')
+assert.deepEqual({...migrated,plans:oldSave.plans,shows:Object.fromEntries(Object.entries(migrated.shows).slice(0,10))},oldSave)
+assert.deepEqual(restore(backup(oldSave)),migrated)
+assert.deepEqual(parseState(JSON.stringify(migrated)),migrated)
 const withRetired={...state,plans:[{...activePlan(state),stops:[{kind:'place',id:'castle-photo'},...activePlan(state).stops,{kind:'place',id:'town-photo'}]}]}
 assert.deepEqual(parseState(JSON.stringify(withRetired)),state)
 assert.deepEqual(parseState(JSON.stringify({...withRetired,schemaVersion:1,route:withRetired.plans[0].stops})),state)
@@ -197,7 +237,7 @@ assert.deepEqual(reorder(current,false).map(s=>s.id),['soaring','pirates','zoo',
 const anchored=[...current.slice(0,2),{kind:'show' as const,id:'snow'},...current.slice(2)]
 assert.equal(reorder(anchored,true)[2].id,'snow')
 assert.deepEqual(removePlan(multi),state)
-assert.equal(removePlan(state),state)
+assert.deepEqual(removePlan(state).plans,[state.plans[1]])
 assert.deepEqual(parseState(JSON.stringify(multi)),multi)
 console.log('路线通过 · 新建 / 重命名 / 移除 / 双向重排 / 统计 / 多方案恢复')
 assert.equal(calendar(multi),'')

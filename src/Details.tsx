@@ -13,7 +13,7 @@ import { usePullToDismiss } from './dismiss'
 export function Reference({ source }: { source?: Source }) {
   return source && <a className="ref" href={source.url} target="_blank" rel="noopener noreferrer">{source.title}<ArrowUpRight size={13}/></a>
 }
-function Dialog({ close, children, label, fullscreen = false }: {
+export function Dialog({ close, children, label, fullscreen = false }: {
   close: () => void; children: ReactNode; label: string; fullscreen?: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)

@@ -1,17 +1,31 @@
 import type { Score, UserState, RouteStop } from './model'
 import { retiredIds, rides } from './places'
-import { allowed, validTime } from './planning'
+import { allowed, validTime, officialId, officialName, officialPlan } from './planning'
 import { canRedeem, sessions, trip } from './trip'
 import { checkIds } from './checklist'
 
 export const key = 'disneyland:' + trip.date
 export const blank = (): UserState => ({
   schemaVersion: 2, scores: {}, redemptions: [], notes: [], draft: '', checked:[],
-  activeId: 'default', plans: [{id:'default', name:'我的路线', stops:[]}],
+  activeId: officialId, plans: [officialPlan(), {id:'default', name:'我的路线', stops:[]}],
   shows: Object.fromEntries(sessions.map(s=>[s.id, {at:s.at ?? '',watch:false,lead:s.leadMinutes}])),
 })
 export const isScore = (n: unknown): n is Score => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 5
 const dateOk = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v))
+// 只补缺失条目。旧备份与本机存档走同一迁移，导入校验仍会拒绝损坏的原记录。
+function upgradeV2(saved: UserState) {
+  if (saved.shows && typeof saved.shows === 'object') {
+    for (const s of sessions) if (!Object.hasOwn(saved.shows, s.id))
+      saved.shows[s.id] = { at: '', watch: false, lead: s.leadMinutes }
+  }
+  if (!Array.isArray(saved.plans) || !saved.plans.length || saved.officialRemoved === true
+      || saved.plans.some(p => p?.id === officialId)) return
+  const names = new Set(saved.plans.map(p => p?.name?.trim()))
+  let name = officialName
+  for (let n = 2; names.has(name); n++) name = officialName + ' · ' + n
+  saved.plans.push(officialPlan(name))
+}
+
 export function parseState(raw: string | null) {
   const state = blank()
   if (!raw) return state
@@ -40,9 +54,12 @@ export function parseState(raw: string | null) {
     return stops
   }
   if (saved.schemaVersion===1) {
-    state.plans[0].stops=readStops(saved.route)
-    return state
+    saved.plans = [{ id: 'default', name: '我的路线', stops: Array.isArray(saved.route) ? saved.route : [] }]
+    saved.activeId = 'default'
+    saved.shows ??= {}
   }
+  upgradeV2(saved)
+  if (saved.officialRemoved === true) state.officialRemoved = true
   if (!Array.isArray(saved.plans) || !saved.plans.length) throw Error('缺少路线方案')
   state.plans=[]
   const ids=new Set<string>(), names=new Set<string>()
@@ -88,6 +105,7 @@ export function restore(raw: string): UserState {
   // 已下线的旧预填机位属于计划内迁移：先从路线里剔除，再做“零数据损失”比对，避免整份旧备份被拒
   if (Array.isArray(data.state.plans)) for (const plan of data.state.plans)
     if (Array.isArray(plan?.stops)) plan.stops=plan.stops.filter((s:RouteStop)=>!(s?.kind==='place' && retiredIds.has(s.id)))
+  upgradeV2(data.state)
   const next=parseState(JSON.stringify(data.state))
   if (!same(data.state,next)) throw Error('备份中含无效记录')
   return next

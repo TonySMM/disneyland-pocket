@@ -2,6 +2,7 @@ import { memo, useState } from 'react'
 import { Image as ImageIcon } from 'lucide-react'
 import type { Asset, Land } from './model'
 import { withBase } from './base'
+import { sessions } from './trip'
 import { places } from './places'
 import { landTone } from './theme'
 
@@ -21,32 +22,38 @@ export function smooth(points: P[], closed = true) {
 }
 
 const regions: Record<Land, P[]> = {
-  toys: [[14, 50], [62, 30], [118, 38], [124, 92], [116, 160], [62, 170], [14, 152]],
-  tomorrow: [[14, 162], [62, 172], [118, 166], [128, 232], [122, 302], [100, 342], [58, 356], [14, 334]],
-  fantasy: [[124, 36], [200, 18], [280, 28], [288, 90], [278, 150], [258, 206], [230, 232], [170, 232], [132, 208], [120, 150], [124, 92]],
-  zoo: [[284, 26], [340, 14], [390, 30], [392, 112], [360, 150], [302, 152], [280, 140], [288, 90]],
-  cove: [[282, 152], [360, 152], [392, 172], [392, 302], [350, 320], [290, 314], [262, 282], [258, 206]],
-  gardens: [[132, 230], [230, 234], [262, 284], [250, 352], [200, 372], [140, 362], [120, 302], [126, 252]],
-  isle: [[252, 332], [300, 316], [392, 306], [392, 442], [360, 490], [290, 488], [246, 452], [240, 382]],
-  avenue: [[150, 370], [200, 374], [240, 384], [246, 452], [232, 504], [190, 516], [150, 506], [136, 452], [140, 392]],
+  toys: [[14, 65], [61, 36], [112, 45], [119, 100], [104, 157], [60, 169], [16, 154]],
+  tomorrow: [[14, 160], [66, 174], [103, 164], [112, 215], [97, 265], [110, 313], [79, 349], [15, 326]],
+  fantasy: [[116, 45], [190, 19], [273, 31], [284, 94], [292, 143], [252, 203], [229, 234], [166, 234], [111, 203], [105, 163], [122, 103]],
+  zoo: [[275, 31], [330, 10], [387, 43], [384, 109], [337, 134], [293, 136], [285, 89]],
+  cove: [[295, 141], [359, 150], [389, 187], [390, 302], [345, 337], [280, 329], [255, 293], [259, 212]],
+  gardens: [[111, 213], [170, 236], [232, 235], [256, 214], [251, 300], [254, 351], [210, 388], [149, 385], [111, 331], [99, 265]],
+  isle: [[258, 331], [305, 339], [389, 314], [387, 446], [355, 478], [282, 473], [246, 429], [248, 376]],
+  avenue: [[114, 399], [157, 384], [196, 390], [246, 371], [242, 447], [224, 498], [190, 511], [146, 500], [120, 458]],
 }
-const park: P[] = [[8, 46], [60, 16], [140, 22], [200, 8], [282, 16], [342, 6], [396, 24], [398, 170], [398, 444],
-  [364, 496], [290, 496], [238, 512], [190, 528], [142, 512], [130, 470], [100, 380], [44, 364], [6, 336], [4, 160]]
+const park: P[] = [[9, 57], [65, 24], [113, 31], [193, 8], [269, 21], [334, 4], [393, 38], [383, 126], [396, 185],
+  [397, 319], [395, 449], [357, 488], [272, 480], [234, 506], [190, 520], [130, 497], [102, 412], [105, 361], [44, 349], [6, 321], [5, 171]]
 
-const lakeNorth: P[] = [[140, 236], [170, 229], [199, 236], [228, 229], [262, 244], [258, 256], [228, 246], [199, 252], [170, 246], [142, 250]]
-const bay: P[] = [[266, 228], [300, 212], [330, 228], [340, 260], [322, 292], [288, 300], [262, 284], [258, 252]]
-const channel: P[] = [[292, 296], [276, 320], [258, 346], [246, 356], [242, 346], [256, 330], [272, 306], [282, 292]]
+// 城堡背侧的晶彩奇航水系、正面护城河、花园西南池塘以及东部海湾。
+const grottoLake: P[] = [[148,164],[165,137],[200,131],[223,145],[211,168],[189,176],[158,184]]
+const lakeNorth: P[] = [[145,226],[179,231],[199,235],[231,229],[253,227],[239,244],[200,250],[165,243]]
+const gardenPond: P[] = [[129,328],[158,335],[178,356],[200,367],[165,369],[143,354]]
+const bay: P[] = [[268,251],[305,228],[341,242],[351,270],[338,297],[311,291],[283,305],[266,292]]
+const channel: P[] = [[276,292],[300,301],[335,302],[372,290],[356,313],[320,324],[275,319],[261,308]]
+const waters = [lakeNorth, gardenPond, grottoLake, bay, channel]
 
 const roads: P[][] = [
-  [[190, 518], [191, 470], [193, 420], [196, 375], [199, 335], [199, 255]],
-  [[199, 335], [160, 330], [148, 296], [170, 262], [199, 256], [232, 264], [250, 298], [238, 330], [199, 335]],
-  [[150, 300], [112, 292], [78, 262], [60, 236]],
-  [[168, 262], [128, 214], [96, 168], [84, 110], [96, 70]],
-  [[199, 250], [158, 196], [150, 128], [196, 82], [250, 104], [246, 184], [199, 250]],
-  [[250, 104], [292, 92], [330, 96], [366, 80]],
-  [[240, 268], [258, 214], [302, 196], [350, 214], [372, 266]],
-  [[236, 334], [252, 380], [300, 394], [344, 378]],
-  [[78, 262], [52, 292], [70, 326], [100, 312]],
+  [[190, 518], [193, 462], [194, 421], [195, 384], [199, 335], [199, 254]],
+  [[195,384],[136,365],[114,317],[147,273],[199,254],[244,268],[252,323],[235,367],[195,384]],
+  [[114,317],[85,295],[56,268],[53,222]],
+  [[114,317],[93,246],[113,190],[82,145],[85,92],[108,71]],
+  [[199,254],[151,219],[125,162],[151,103],[200,87],[255,116],[270,157],[242,203],[199,254]],
+  [[270,157],[294,113],[322,90],[360,96]],
+  [[244,268],[272,215],[317,205],[357,239],[370,298],[358,334]],
+  [[235,367],[272,380],[312,371],[342,399],[364,433]],
+  [[53,222],[28,255],[43,297],[83,314]],
+  [[142,411],[167,401],[195,384]],
+  [[252,323],[290,333],[328,337],[358,334]],
 ]
 
 const insidePoly = ([x, y]: P, poly: P[]) => {
@@ -61,13 +68,14 @@ function seeded(seed: number) {
   let s = seed
   return () => (s = (s * 16807) % 2147483647) / 2147483647
 }
-const nearPlace = (x: number, y: number, d: number) => places.some(p => Math.hypot(p.x - x, p.y - y) < d)
+const anchors = [...places, ...sessions]
+const nearPlace = (x: number, y: number, d: number) => anchors.some(p => Math.hypot(p.x - x, p.y - y) < d)
 const pines = (() => {
   const rand = seeded(20261223), out: [number, number, number][] = []
   for (let i = 0; i < 900 && out.length < 64; i++) {
     const x = 10 + rand() * 382, y = 20 + rand() * 490
     if (!insidePoly([x, y], park) || nearPlace(x, y, 17)) continue
-    if ([lakeNorth, bay, channel].some(l => insidePoly([x, y], l))) continue
+    if (waters.some(l => insidePoly([x, y], l))) continue
     if (Math.abs(x - 194) < 13 && y > 250) continue
     if (x > 150 && x < 250 && y > 140 && y < 232) continue // 城堡
     if (x > 168 && x < 230 && y > 100 && y <= 140) continue // 城堡尖顶上方留白
@@ -137,7 +145,7 @@ function Pine({ x, y, s }: { x: number; y: number; s: number }) {
 const sketch = { fill: 'none', stroke: '#16264F', strokeWidth: 1.1, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
 
 export const Artwork = memo(function Artwork() {
-  return <svg viewBox="0 0 400 540" className="art" aria-hidden="true">
+  return <svg viewBox="0 0 400 540" preserveAspectRatio="none" className="art" aria-hidden="true">
     <defs>
       {(Object.keys(regions) as Land[]).map(l => <pattern key={l} id={'hatch-' + l} width="5" height="5"
         patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -172,7 +180,7 @@ export const Artwork = memo(function Artwork() {
     </g>
 
     {/* 水面：城堡前湖、宝藏湾、连通水道 */}
-    {[lakeNorth, bay, channel].map((l, i) => <g key={i}>
+    {waters.map((l, i) => <g key={i}>
       <path d={smooth(l)} fill="url(#lake)" stroke="#93BCCD" strokeWidth="1.1"/>
       <path d={smooth(l)} fill="none" stroke="#FFFFFF" strokeWidth=".8" opacity=".7" transform="translate(-.8 -.8)"/>
     </g>)}
@@ -190,7 +198,7 @@ export const Artwork = memo(function Artwork() {
       <path d={smooth(roads[0], false)} stroke="#C9A55A" strokeWidth=".9" strokeDasharray="4 4"/>
     </g>
     {/* 小桥 */}
-    {[[199, 241], [264, 318]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
+    {[[199, 241], [267, 311]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
       <path d="M-10 3Q0 -6 10 3" fill="#FFF6E4" stroke="#16264F" strokeWidth=".9"/>
       <path d="M-7 1.2v-3M-3.5 -.6v-3M0 -1.3v-3M3.5 -.6v-3M7 1.2v-3" stroke="#A9853A" strokeWidth=".6"/>
     </g>)}
@@ -253,7 +261,7 @@ export const Artwork = memo(function Artwork() {
       <g stroke="#7E4A27" strokeWidth=".7">{Array.from({ length: 9 }, (_, i) =>
         <path key={i} d={`M${343 + (i % 2)} ${214 + i * 9.5}h12`}/>)}</g>
       <path d="M344 212V300M356 212V300" stroke="#7E4A27" strokeWidth=".8"/>
-      <g transform="translate(320 284)">
+      <g transform="translate(326 280)">
         <path d="M-17 2H17L11 10H-11Z" fill="#7E4A27" stroke="#4E2E18" strokeWidth=".6"/>
         <path d="M-6 2V-19M4 2V-23M12 2V-12" stroke="#4E2E18" strokeWidth=".8"/>
         <path d="M-5.5 -17Q2 -12 -5.5 -2ZM4.5 -21Q13 -14 4.5 -1ZM12.5 -11Q17 -7 12.5 -1Z" fill="#FFF6E4" stroke="#7E4A27" strokeWidth=".4"/>
@@ -282,7 +290,7 @@ export const Artwork = memo(function Artwork() {
         <circle cx={x - 1.6} cy={y - 1} r="1" fill="#D9A0AE"/><circle cx={x + 1.8} cy={y + .6} r="1" fill="#E6CD8E"/>
         <circle cx={x} cy={y + 2} r=".9" fill="#FFFBF3"/>
       </g>)}
-      <g transform="translate(212 344)">
+      <g transform="translate(201 356)">
         <path d="M0 -15L-5 -7H-3L-7 -1H-4L-8 5H8L4 -1H7L3 -7H5Z" fill="#3F6A4C" stroke="#2C4D37" strokeWidth=".5"/>
         <path d="M-4 -3l8 -2M-6 3l12 -2" stroke="#C9A55A" strokeWidth=".6"/>
         {[[-2, -6, '#B8453A'], [3, -2, '#E6CD8E'], [-4, 1, '#E6CD8E'], [4, 3, '#B8453A']].map(([x, y, c]) =>
@@ -306,13 +314,20 @@ export const Artwork = memo(function Artwork() {
     {/* 松树（自动避开所有项目点位） */}
     {pines.map(([x, y, s], i) => <Pine key={i} x={x} y={y} s={s}/>)}
 
+    {/* 十二朋友园的生肖墙、M 大街购物廊与甜心糖果以地标入图，不占用可核销项目或机位。 */}
+    <g stroke="#956835" strokeWidth=".65" fill="#FFF6E4">
+      {Array.from({length:12},(_,i)=><rect key={i} x={214+i*3} y={310+Math.sin(i/4)*5} width="2.6" height="5" rx=".7"/>)}
+      <path d="M160 441h16v20h-16zM158 441l10-7 10 7zM210 456h15v12h-15zM208 456l9-8 10 8z"/>
+      <path d="M164 455v-9l4 5 4-5v9" fill="none" strokeWidth="1.3"/>
+      <circle cx="217" cy="461" r="3" fill="#D9A0AE"/>
+    </g>
     <Castle/>
 
     {/* 冬日雪粒 */}
     <g fill="#FFFFFF">{snow.map(([x, y, r], i) => <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r={r.toFixed(2)} opacity=".85"/>)}</g>
 
     {/* 罗盘：放在园区外右下角空白，避开左下角说明胶囊 */}
-    <g id="compass" transform="translate(382 516)">
+    <g id="compass" transform="translate(382 516) rotate(40)">
       <circle r="11" fill="#FFFBF3" stroke="#C9A55A" strokeWidth=".8"/>
       <path d="M0 -9L2.2 0L0 9L-2.2 0Z" fill="#16264F"/><path d="M0 -9L2.2 0H-2.2Z" fill="#C9A55A"/>
       <text y="-13" textAnchor="middle" fontSize="6" fontWeight="700" fill="#8C6A24" fontFamily='"Cormorant Garamond",serif'>N</text>

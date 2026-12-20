@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, Check, Clock3, Map as MapIcon, Plus, Route, RotateCcw, RotateCw, Trash2 } from 'lucide-react'
-import { activePlan, departure, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from './planning'
-import { canRedeem, lands, sessions, sources } from './trip'
+import { ArrowDown, ArrowUp, Check, Clock3, Map as MapIcon, Plus, Route, RotateCcw, RotateCw, Trash2, X, Copy, Theater } from 'lucide-react'
+import { activePlan, departure, officialId, removePlan, reorder, savePlan, stats, toggle, warnings, withStops } from './planning'
+import { canRedeem, lands, sessions, sources, showById, trip } from './trip'
 import { byId } from './places'
-import type { Place, ShowChoice, UserState } from './model'
-import { Reference } from './Details'
+import type { MapPoint, ShowSession, ShowChoice, UserState } from './model'
+import { Dialog, Reference } from './Details'
 import { FileLink } from './Backup'
 import { calendar } from './calendar'
 import { Name } from './theme'
@@ -31,10 +31,10 @@ function Conflicts({state}:{state:UserState}) {
 }
 
 export function RoutePage({state,change,map,list,open,shows}:Props & {
-  map:()=>void;list:()=>void;open:(p:Place)=>void;shows:()=>void
+  map:()=>void;list:()=>void;open:(p:MapPoint)=>void;shows:()=>void
 }) {
   const {name,stops}=activePlan(state)
-  const [mode,edit]=useState<'new'|'rename'|'remove'|'clear'>()
+  const [mode,edit]=useState<'new'|'copy'|'rename'|'remove'|'clear'>()
   const [title,setTitle]=useState('')
   const [message,setMessage]=useState('')
   function move(index:number,delta:number) {
@@ -51,8 +51,12 @@ export function RoutePage({state,change,map,list,open,shows}:Props & {
       change({...state,activeId:e.target.value});edit(undefined);setMessage('')
     }}>{state.plans.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select>
       <button className="quiet shrink-0" onClick={map}><MapIcon size={17}/>地图连线</button></div>
+    <div className="hours"><b>12.23 · {trip.hours.open}–{trip.hours.close}</b><small>{trip.hours.source}</small></div>
+    {state.activeId===officialId && !stops.some(s=>s.id==='peter') && <div className="notice peterNote">33VIP 的「小飞侠天空奇遇」快通未在这 19 项内，可顺路插到梦幻世界
+      <button onClick={()=>open(byId.get('peter')!)}>查看项目 ›</button></div>}
     <div className="planTools">
       <button onClick={()=>{edit('new');setTitle('');setMessage('')}}><Plus size={14}/>新建方案</button>
+      <button onClick={()=>{edit('copy');setTitle(name.slice(0,20)+' 副本');setMessage('')}}><Copy size={14}/>复制</button>
       <button onClick={()=>{edit('rename');setTitle(name);setMessage('')}}>重命名</button>
       <button disabled={state.plans.length===1} onClick={()=>{edit('remove');setMessage('')}}>删除方案</button>
       <button disabled={!stops.length} onClick={()=>{edit('clear');setMessage('')}}>清空站点</button>
@@ -62,11 +66,12 @@ export function RoutePage({state,change,map,list,open,shows}:Props & {
       try {
         if (mode==='clear') change(withStops(state,[]))
         else if (mode==='remove') change(removePlan(state))
+        else if (mode==='copy') change(withStops(savePlan(state,title,true),stops.map(s=>({...s}))))
         else change(savePlan(state,title,mode==='new'))
         edit(undefined);setMessage('')
       } catch (error) {setMessage((error as Error).message)}
     }}>
-      {mode==='new'||mode==='rename'?<input autoFocus aria-label="方案名称" placeholder="输入方案名称" maxLength={24} value={title}
+      {mode==='new'||mode==='copy'||mode==='rename'?<input autoFocus aria-label="方案名称" placeholder="输入方案名称" maxLength={24} value={title}
         onChange={e=>setTitle(e.target.value)}/>:<p>确认{mode==='clear'?'清空此方案所有站点':'删除整套方案'}「{name}」？</p>}
       <div className="actions mt-2"><button type="button" onClick={()=>{edit(undefined);setMessage('')}}>取消</button>
         <button type="submit">{mode==='clear'?'确认清空':mode==='remove'?'确认删除':'保存方案'}</button></div>
@@ -84,15 +89,15 @@ export function RoutePage({state,change,map,list,open,shows}:Props & {
       <button className="primary" onClick={()=>change(toggle(state,{kind:'place',id:'zoo'}))}><Plus size={17}/>设为第一站</button></div>}
     {stops.map((stop,i)=>{
       const p=stop.kind==='place'?byId.get(stop.id):undefined
-      const s=sessions.find(v=>v.id===stop.id)
+      const s=showById.get(stop.id)
       const choice=state.shows[stop.id]
       const used=state.redemptions.some(r=>r.placeId===stop.id)
       return <div className="panel stop" key={stop.kind+stop.id}>
         <b className={'num'+(p?.id==='zoo'?' rush':'')}>{i+1}</b>
-        <button className="grow text-left" onClick={()=>p ? open(p) : shows()}><b>{p ? p.id==='pirates' ? p.short : <Name text={p.name}/> : s?.name}</b>
+        <button className="grow text-left" onClick={()=>open(p ?? s!)}><b>{p ? p.id==='pirates' ? p.short : p.name : s?.name}</b>
           {p?.id==='pirates' && <small className="fullRideName"><Name text={p.name}/></small>}
           <small>{p ? lands[p.land]+(canRedeem(p.id)?used?' · 已核销':' · 优速通':p.id==='zoo'?' · 无快通首冲':'') :
-            choice.at?choice.at+' 开场 · '+departure(choice.at,choice.lead)+' 出发':'场次待核对'}</small></button>
+            lands[s!.land]+' · '+(choice.at?choice.at+' 开场 · '+departure(choice.at,choice.lead)+' 出发':'场次待核对')}</small></button>
         <button disabled={!i} aria-label="上移" onClick={()=>move(i,-1)}><ArrowUp size={17}/></button>
         <button disabled={i===stops.length-1} aria-label="下移" onClick={()=>move(i,1)}><ArrowDown size={17}/></button>
         <button aria-label="移除" onClick={()=>change(toggle(state,stop))}><Trash2 size={16}/></button>
@@ -106,10 +111,6 @@ export function RoutePage({state,change,map,list,open,shows}:Props & {
 export function Activities({state,change}:Props) {
   const selected=Object.values(state.shows).filter(v=>v.watch)
   const ready=selected.filter(v=>v.at).length
-  const stops=activePlan(state).stops
-  function update(id:string,values:Partial<ShowChoice>) {
-    change({...state,shows:{...state.shows,[id]:{...state.shows[id],...values}}})
-  }
   return <>
     <div className="row"><h2>12 月 23 日 · 周三</h2><b className="text-xs">我要看 {selected.length} 场</b></div>
     <p className="fine">请按官方 App 当日日历填写上海时间。冬日烟花可能调整或取消，周年尾声与幻影秀请一并核对。</p>
@@ -124,27 +125,46 @@ export function Activities({state,change}:Props) {
       <p className="fine">仅导出勾选且已填时间的活动{selected.length>ready?'，还有 '+(selected.length-ready)+' 场待补时间':''}。导入 iPhone 日历后，请检查事件提醒和日历通知权限。修改后需重新导入，注意移除旧条目。</p>
     </section>
     <Conflicts state={state}/>
-    {sessions.map(s=>{
-      const added=stops.some(v=>v.kind==='show' && v.id===s.id)
-      const {watch,lead,at}=state.shows[s.id]
-      return <section key={s.id} className="panel show" data-show={s.id}>
-        <div className="row"><b>{s.name}</b>
-          <label className="watch"><input type="checkbox" checked={watch} onChange={()=>update(s.id,{watch:!watch})}/>我要看</label></div>
-        <p>推荐观看 · {s.venue}</p>
-        <div className="timeRow">
-          <label>自填开场时间<input type="time" aria-label={s.name+'开场时间'} value={at} onChange={e=>update(s.id,{at:e.target.value})}/></label>
-          <label>提前出发 / 占位<select aria-label={s.name+'提前量'} value={lead} onChange={e=>update(s.id,{lead:Number(e.target.value)})}>
-            {[...new Set([5,10,15,20,25,30,35,40,45,50,60,75,90,120,lead])].sort((a,b)=>a-b).map(m=><option key={m} value={m}>{m} 分钟</option>)}
-          </select></label>
-        </div>
-        <div className="row">
-          {at?<div><strong className="depart">{departure(at,lead)} 前出发</strong>
-            <button className="quiet ml-2" onClick={()=>update(s.id,{at:''})}>清除</button></div>:<small>待按官方 App 当日日历核对</small>}
-          <button aria-pressed={added} className="quiet shrink-0" onClick={()=>change(toggle(state,{kind:'show',id:s.id}))}>
-            {added?<Check size={15}/>:<Plus size={15}/>}{added?'已入路线':'路线'}</button>
-        </div>
-      </section>
-    })}
+    {sessions.map(s=><ShowCard key={s.id} state={state} change={change} s={s}/>)}
     <Reference source={sources.shows}/><Reference source={sources.winter}/>
   </>
+}
+
+function ShowCard({state,change,s,drawer}:Props & {s:ShowSession;drawer?:boolean}) {
+  const stops=activePlan(state).stops
+  function update(id:string,values:Partial<ShowChoice>) {
+    change({...state,shows:{...state.shows,[id]:{...state.shows[id],...values}}})
+  }
+  const added=stops.some(v=>v.kind==='show' && v.id===s.id)
+  const {watch,lead,at}=state.shows[s.id]
+  return <section className="panel show" data-show={s.id}>
+    <div className="row"><b>{drawer?'当日场次':s.name}</b>
+      <label className="watch"><input type="checkbox" checked={watch} onChange={()=>update(s.id,{watch:!watch})}/>我要看</label></div>
+    <p>{lands[s.land]} · {s.venue}</p>
+    <div className="timeRow">
+      <label>自填开场时间<input type="time" aria-label={s.name+'开场时间'} value={at} onChange={e=>update(s.id,{at:e.target.value})}/></label>
+      <label>提前出发 / 占位<select aria-label={s.name+'提前量'} value={lead} onChange={e=>update(s.id,{lead:Number(e.target.value)})}>
+        {[...new Set([5,10,15,20,25,30,35,40,45,50,60,75,90,120,lead])].sort((a,b)=>a-b).map(m=><option key={m} value={m}>{m} 分钟</option>)}
+      </select></label>
+    </div>
+    <div className="row">
+      {at?<div><strong className="depart">{departure(at,lead)} 前出发</strong>
+        <button className="quiet ml-2" onClick={()=>update(s.id,{at:''})}>清除</button></div>:<small>以当日官方 App 为准</small>}
+      <button aria-pressed={added} className="quiet shrink-0" onClick={()=>change(toggle(state,{kind:'show',id:s.id}))}>
+        {added?<Check size={15}/>:<Plus size={15}/>}{added?'移出路线':'加入路线'}</button>
+    </div>
+  </section>
+}
+
+export function ShowDetails({s,state,change,close}:Props & {s:ShowSession;close:()=>void}) {
+  return <Dialog label="活动详情" close={close}><article>
+    <div className="sheetHead row">
+      <b className="medal showMedal"><Theater size={22}/></b>
+      <div className="grow"><small>{lands[s.land]} · 12 月 23 日</small><h2>{s.name}</h2></div>
+      <button className="close" onClick={close} aria-label="关闭详情"><X size={21}/></button>
+    </div>
+    <p className="fine">建议提前 {s.leadMinutes} 分钟出发或占位。请按当日官方 App 填写上海时间，开放区域和入场要求以现场为准。</p>
+    <ShowCard state={state} change={change} s={s} drawer/>
+    <Reference source={s.source}/>
+  </article></Dialog>
 }

@@ -8,7 +8,7 @@
   --ice-50:#F4F9FD;--ice-100:#E2F0F9;--ice-200:#C3E1F2;--ice-300:#96C8E6;
   --ink-900:#0F1B3D;--ink-600:#5B5670;--ink-400:#8A8498;
   --vermilion-600:#B8453A;--vermilion-100:#F6E1DC;--sage-600:#5E8C6C;--sage-700:#4A6E57;--sage-100:#E3EEE5;
-  --amber-500:#E3A646;--amber-700:#9A6418;--amber-100:#FBEBCF;--closed-400:#A8A2AE;
+  --berry-600:#9E3B4C;--amber-500:#E3A646;--amber-700:#9A6418;--amber-100:#FBEBCF;--closed-400:#A8A2AE;
   --serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",serif;
   --latin:"Cormorant Garamond","Iowan Old Style","Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
@@ -73,17 +73,17 @@ header small{font-size:11px;margin-top:2px;color:var(--ice-100);opacity:.85;whit
 
 /* —— 地图页筛选胶囊 —— */
 .filters,.legend{display:flex;align-items:center;flex-shrink:0}
-.filters{padding:9px 10px 9px;justify-content:space-between;gap:5px;z-index:2;background:var(--paper-100);border-bottom:1px solid var(--line)}
-.filters button{background:var(--paper-50);color:var(--ink-600);border:1px solid var(--paper-300);border-radius:999px;min-height:32px;flex:auto;gap:3px;font-size:clamp(11px,3vw,12.5px);font-weight:600;white-space:nowrap;position:relative;box-shadow:var(--sh-1)}
+.filters{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:9px 10px 9px;justify-content:space-between;gap:5px;z-index:2;background:var(--paper-100);border-bottom:1px solid var(--line)}
+.filters button{background:var(--paper-50);color:var(--ink-600);border:1px solid var(--paper-300);border-radius:999px;min-height:32px;flex:1 0 auto;padding-inline:8px;gap:3px;font-size:clamp(11px,3vw,12.5px);font-weight:600;white-space:nowrap;position:relative;box-shadow:var(--sh-1)}
 .filters button:before{content:"";position:absolute;inset:-6px 0}
 .filters button[aria-pressed=true]{background:var(--royal-800);color:var(--paper-50);border-color:var(--royal-800)}
 .filters button[aria-pressed=true] svg{color:var(--gold-300)}
-.filters button:nth-child(1)[aria-pressed=true]{background:var(--sage-600);border-color:var(--sage-600)}
-.filters button:nth-child(1)[aria-pressed=true] svg{color:#fff}
-.filters button:nth-child(2)[aria-pressed=true]{background:var(--amber-500);border-color:var(--amber-500);color:#3B2A12}
-.filters button:nth-child(2)[aria-pressed=true] svg{color:#3B2A12}
-.filters button:nth-child(4)[aria-pressed=true]{background:var(--paper-50);color:var(--gold-700);border-color:var(--gold-600);box-shadow:inset 0 0 0 1px var(--gold-500)}
-.filters button:nth-child(4)[aria-pressed=true] svg{color:var(--gold-700)}
+.filters button[data-filter=rest][aria-pressed=true]{background:var(--sage-600);border-color:var(--sage-600)}
+.filters button[data-filter=rest][aria-pressed=true] svg{color:#fff}
+.filters button[data-filter=game][aria-pressed=true]{background:var(--amber-500);border-color:var(--amber-500);color:#3B2A12}
+.filters button[data-filter=game][aria-pressed=true] svg{color:#3B2A12}
+.filters button[data-filter=photo][aria-pressed=true]{background:var(--paper-50);color:var(--gold-700);border-color:var(--gold-600);box-shadow:inset 0 0 0 1px var(--gold-500)}
+.filters button[data-filter=photo][aria-pressed=true] svg{color:var(--gold-700)}
 
 main,.mapBox{flex:1;min-height:0}
 main{overflow:auto;overscroll-behavior:contain;padding:12px 16px calc(var(--nav-h) + var(--nav-gap) + 36px);scrollbar-width:thin}
@@ -204,3 +204,8 @@ article{padding:0 18px calc(22px + env(safe-area-inset-bottom))}
 
 @media(max-width:365px){.filters button{font-size:10px;gap:1px}.filters{padding-inline:6px}.legend{gap:4px;padding-inline:7px}.swatches span{width:18px;height:18px}.wallet{font-size:11px;padding-inline:8px}header{gap:8px;padding-inline:10px}header h1{font-size:15px}}
 .offlineError{position:fixed;bottom:96px;left:8px;right:8px;background:var(--amber-100);color:#6A440F;padding:8px;border-radius:10px;pointer-events:none;z-index:6}
+
+.filters button[data-filter=show][aria-pressed=true],.placeCard.show .grade,.showMedal{background:var(--berry-600);border-color:var(--berry-600);color:var(--paper-50)}
+.filters::-webkit-scrollbar{display:none}
+.sheetHead .seg,.passRow .seg{white-space:normal}
+.legend .activityFilter{border-radius:999px;padding:0 10px;min-width:0;height:36px;font-weight:650;font-size:12px;color:var(--berry-600);background:var(--paper-50);border:1px solid var(--gold-400)}
